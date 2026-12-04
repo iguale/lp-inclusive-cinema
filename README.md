@@ -23,7 +23,7 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 - [ ] Publicar como arquivos estáticos na pasta definitiva (provisório: `/inclusivecinema/` de `iguale.com.br`), com HTTPS.
 - [ ] O servidor precisa abrir o `index.html` de cada pasta (`cadastro/`, `privacidade/`, `acessibilidade/`) e redirecionar `/inclusivecinema` para `/inclusivecinema/` (com barra), senão os caminhos relativos quebram.
-- [ ] **Publicar só:** `index.html`, `cadastro/`, `privacidade/`, `acessibilidade/`, `assets/` e `id_a11y/`. **Não publicar:** `.git/`, `CLAUDE.md`, `README.md`, `LEIA-PRIMEIRO.md`, `materiais/`. Opcionais (a página não carrega): os `.png`/`.jpg` de `assets/img/logos/` (servem para o e-mail de confirmação) e `regua-rouanet-cor.*`.
+- [ ] **Publicar só:** `index.html`, `cadastro/`, `privacidade/`, `acessibilidade/`, `assets/` e `id_a11y/`. **Não publicar:** `.git/`, `CLAUDE.md`, `README.md`, `LEIA-PRIMEIRO.md`, `materiais/`, `documentos/` (arquivos de trabalho, como o aviso de privacidade em Word para o jurídico). Opcionais (a página não carrega): os `.png`/`.jpg` de `assets/img/logos/` (servem para o e-mail de confirmação) e `regua-rouanet-cor.*`.
 - [ ] `assets/js/config.js` com cache curto (ou sem cache), para que trocas de configuração apareçam logo.
 - [ ] Se o endereço final não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image` nas quatro páginas.
 
