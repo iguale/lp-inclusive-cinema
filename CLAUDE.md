@@ -20,6 +20,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 |---|---|
 | Papel do cadastro | **cadastro para a sessão, com uma página de cadastro para cada sessão** (`cadastro/papaya/`, `cadastro/nosso-segredo/`); `cadastro/` é a escolha do filme. Para ir a mais de uma sessão, a pessoa faz um cadastro em cada página. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). **O cadastro garante o lugar, e há limite de vagas** por sessão (confirmado em 04/12/2026); capacidade de cada sessão: `[PREENCHER]` |
 | Página de Papaya independente | **por enquanto, `cadastro/papaya/` funciona como página independente, sem vínculo com a LP** (04/12/2026). Já ocultos: cabeçalho (logo e menu), atalho "Ir para o menu", link "Voltar para a página do Inclusive Cinema" e link "Cancelar e voltar". Outros itens podem ser ocultados a pedido. Tudo fica comentado no HTML com a etiqueta `OCULTO-TEMPORARIO`: para voltar, procure a etiqueta e descomente |
+| Caixa 2: autorização do dado de recursos | **na página de Papaya** (04/12/2026): caixa `consentimento_recursos` logo depois dos recursos, que só aparece quando a pessoa marca AD, LSE ou Libras e então é obrigatória. Sem JavaScript, fica sempre visível; o texto começa com "Se indiquei algum recurso…" para funcionar nos dois casos. Texto `[CONFIRMAR com o jurídico]` |
 | Caixa "Receber novidades" | **retirada por enquanto** (04/12/2026); o JSON manda `aceite_novidades: false` |
 | Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
 | CPF | **não coletar** |
@@ -231,6 +232,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco de cada filme: `[P
   "recursos": ["ad", "lse", "libras"],
   "como_soube": "instagram",
   "consentimento_lgpd": true,
+  "consentimento_recursos": true,
   "aceite_novidades": false,
   "origem": "lp-inclusive-cinema",
   "enviado_em": "2026-12-06T14:03:00-03:00"

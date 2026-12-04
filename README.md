@@ -126,6 +126,7 @@ Para testar a troca de sessões, use `?hoje=` em qualquer página, por exemplo `
   "recursos": ["ad", "lse", "libras"],
   "como_soube": "instagram",
   "consentimento_lgpd": true,
+  "consentimento_recursos": true,
   "aceite_novidades": false,
   "origem": "lp-inclusive-cinema",
   "enviado_em": "2026-12-06T14:03:00-03:00"
@@ -141,6 +142,7 @@ O exemplo é fictício e serve só para mostrar o formato.
 - `recursos`: um ou mais entre `ad`, `lse`, `libras`. Quando a pessoa marca "Não preciso de recursos de acessibilidade", vai `["nenhum"]`.
 - `como_soube`: `instagram`, `whatsapp`, `email`, `site_espaco_petrobras`, `instituicao`, `indicacao`, `outro` ou `""` (não respondido).
 - `consentimento_lgpd`: sempre `true` (o formulário não envia sem ele).
+- `consentimento_recursos` (campo novo, 04/12/2026): a "Caixa 2", autorização para o uso da informação sobre recursos de acessibilidade, que pode indicar uma deficiência. Por enquanto só existe na página de Papaya. Ela aparece quando a pessoa marca AD, LSE ou Libras e, nesse caso, é obrigatória. Vai `true` quando marcada e `false` quando a pessoa escolheu "Não preciso" ou quando a página não tem a caixa. O back-end deve gravar esse valor junto com o cadastro. Texto `[CONFIRMAR com o jurídico]`.
 - `aceite_novidades`: a caixa de novidades foi retirada do formulário por enquanto (04/12/2026), então vai sempre `false`. Se ela voltar, vai `true` só quando a pessoa marcar.
 - `enviado_em`: data e hora do navegador, em ISO 8601 com o fuso da pessoa.
 - Não há CPF (decisão de minimização de dados).

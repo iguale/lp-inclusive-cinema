@@ -152,6 +152,33 @@
     });
   });
 
+  /* ---------- Caixa 2: autorização do dado de recursos (só onde existir no HTML) ----------
+   * Aparece quando a pessoa marca AD, LSE ou Libras e some (desmarcada) quando nenhum deles
+   * está marcado. Fica logo depois dos recursos, então surge à frente do foco. */
+  var caixaRecursos = $("consentimento_recursos");
+  var grupoCaixaRecursos = form.querySelector("[data-consentimento-recursos]");
+  var avisoCaixaRecursos = $("aviso-consentimento-recursos");
+  function caixaRecursosVisivel() { return !!grupoCaixaRecursos && !grupoCaixaRecursos.hidden; }
+  function atualizarCaixaRecursos(avisar) {
+    if (!grupoCaixaRecursos) return;
+    var mostrar = outrosRecursos.some(function (r) { return r.checked; });
+    if (grupoCaixaRecursos.hidden === !mostrar) return;
+    grupoCaixaRecursos.hidden = !mostrar;
+    if (!mostrar) caixaRecursos.checked = false;
+    if (avisar && avisoCaixaRecursos) {
+      anunciar(avisoCaixaRecursos, mostrar
+        ? "Abaixo dos recursos, apareceu uma caixa obrigatória de autorização para o uso dessa informação."
+        : "A caixa de autorização dos recursos de acessibilidade foi retirada.");
+    }
+  }
+  if (grupoCaixaRecursos) {
+    grupoCaixaRecursos.hidden = false; // estado inicial conhecido antes do primeiro cálculo
+    atualizarCaixaRecursos(false);
+    recursos.forEach(function (r) {
+      r.addEventListener("change", function () { atualizarCaixaRecursos(true); });
+    });
+  }
+
   /* ---------- Erros ---------- */
   // Campo do servidor -> elemento que recebe o foco e o erro
   function alvoDe(nome) {
@@ -162,7 +189,7 @@
   var ROTULOS = {
     sessoes: "Sessões", nome: "Nome completo", email: "E-mail", telefone: "Telefone",
     recursos: "Recursos de acessibilidade", como_soube: "Como você soube",
-    consentimento_lgpd: "Aviso de privacidade"
+    consentimento_lgpd: "Aviso de privacidade", consentimento_recursos: "Autorização dos recursos de acessibilidade"
   };
 
   function camposDo(nome) {
@@ -249,6 +276,9 @@
     if (!recursos.some(function (r) { return r.checked; }))
       erros.push({ campo: "recursos", mensagem: "Marque pelo menos um recurso de acessibilidade ou a opção “Não preciso de recursos de acessibilidade”." });
 
+    if (caixaRecursosVisivel() && !caixaRecursos.checked)
+      erros.push({ campo: "consentimento_recursos", mensagem: "Como você indicou recursos de acessibilidade, marque a autorização para o uso dessa informação." });
+
     if (!$("consentimento_lgpd").checked)
       erros.push({ campo: "consentimento_lgpd", mensagem: "Para concluir o cadastro, marque que concorda com o aviso de privacidade." });
 
@@ -281,6 +311,7 @@
       recursos: rec,
       como_soube: $("como_soube").value,
       consentimento_lgpd: $("consentimento_lgpd").checked,
+      consentimento_recursos: caixaRecursosVisivel() && caixaRecursos.checked, // Caixa 2; false onde ela não existe
       aceite_novidades: !!($("aceite_novidades") && $("aceite_novidades").checked), // caixa retirada por enquanto: envia false
       origem: "lp-inclusive-cinema",
       enviado_em: agoraComFuso()

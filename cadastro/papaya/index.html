@@ -140,6 +140,17 @@
           <p class="visualmente-oculto" id="aviso-recursos" aria-live="polite"></p>
         </fieldset>
 
+        <!-- Caixa 2: autorização para o dado de recursos de acessibilidade. O inscricao.js
+             só a mostra quando a pessoa marca AD, LSE ou Libras; sem JavaScript, ela fica visível. -->
+        <div class="grupo grupo--consentimento-recursos" data-consentimento-recursos>
+          <div class="opcao">
+            <input type="checkbox" id="consentimento_recursos" name="consentimento_recursos" value="true">
+            <label for="consentimento_recursos">Se indiquei algum recurso de acessibilidade, autorizo o uso dessa informação, que pode indicar uma deficiência, somente para que a equipe prepare o meu atendimento na sessão. <span aria-hidden="true">*</span> <span class="marcador">[CONFIRMAR: texto com o jurídico]</span></label>
+          </div>
+          <p class="erro-campo" id="erro-consentimento_recursos" hidden></p>
+        </div>
+        <p class="visualmente-oculto" id="aviso-consentimento-recursos" aria-live="polite"></p>
+
         <div class="campo">
           <label for="como_soube">Como você soube?</label>
           <select id="como_soube" name="como_soube">
