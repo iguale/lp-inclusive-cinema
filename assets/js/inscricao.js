@@ -250,7 +250,7 @@
       erros.push({ campo: "recursos", mensagem: "Marque pelo menos um recurso de acessibilidade ou a opção “Não preciso de recursos de acessibilidade”." });
 
     if (!$("consentimento_lgpd").checked)
-      erros.push({ campo: "consentimento_lgpd", mensagem: "Para concluir o cadastro, marque que concorda com o aviso de privacidade." });
+      erros.push({ campo: "consentimento_lgpd", mensagem: "Para concluir o cadastro, marque a caixa do aviso de privacidade." });
 
     return erros;
   }

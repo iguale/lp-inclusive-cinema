@@ -27,6 +27,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | CPF | **não coletar** |
 | Telefone | **opcional** (validado só se preenchido) |
 | Horário de retirada dos ingressos | **a partir das 10h** (confirmado em 04/12/2026, como no vídeo convite de Papaya; o release dizia 10h30) |
+| Texto do aceite | **texto final** em 04/12/2026 (Anexo C): "Li e entendi o aviso de privacidade…", cobre o dado de recursos e o cadastro de criança pelo responsável legal |
 | Fonte | **Petrobras Sans**, a do site do cinema, sempre que ficar bom (04/12/2026); corpo em Regular, não Light |
 | Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
@@ -321,9 +322,9 @@ Decisões que mudaram no meio do caminho em Crime Sem Castigo e geraram retrabal
 
 ## Anexo C · LGPD (rascunho de trabalho; revisão jurídica obrigatória antes de ir ao ar)
 
-**Aceite (caixa obrigatória):**
+**Aceite (caixa obrigatória; texto final definido pela Iguale em 04/12/2026):**
 
-> Li e concordo com o aviso de privacidade e autorizo o uso dos meus dados (nome, e-mail, telefone, sessões escolhidas e recursos de acessibilidade) para a organização das sessões do Inclusive Cinema e para o envio de informações sobre elas.
+> Li e entendi o aviso de privacidade. Se indiquei um recurso de acessibilidade, autorizo a Iguale e o Espaço Petrobras de Cinema a usar essa informação só para preparar meu atendimento e para contar o público sem me identificar. Se o cadastro for de uma criança, autorizo como responsável legal.
 
 "aviso de privacidade" é link para `privacidade/`.
 
