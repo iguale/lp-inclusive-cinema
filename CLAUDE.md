@@ -18,7 +18,8 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 
 | Decisão | O que ficou |
 |---|---|
-| Papel do cadastro | **cadastro para a sessão, com uma página de cadastro para cada sessão** (`cadastro/papaya/`, `cadastro/nosso-segredo/`); `cadastro/` é a escolha do filme. Para ir a mais de uma sessão, a pessoa faz um cadastro em cada página. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). Se o cadastro garante lugar e se há limite de vagas: `[CONFIRMAR]` |
+| Papel do cadastro | **cadastro para a sessão, com uma página de cadastro para cada sessão** (`cadastro/papaya/`, `cadastro/nosso-segredo/`); `cadastro/` é a escolha do filme. Para ir a mais de uma sessão, a pessoa faz um cadastro em cada página. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). **O cadastro garante o lugar, e há limite de vagas** por sessão (confirmado em 04/12/2026); capacidade de cada sessão: `[PREENCHER]` |
+| Caixa "Receber novidades" | **retirada por enquanto** (04/12/2026); o JSON manda `aceite_novidades: false` |
 | Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
 | CPF | **não coletar** |
 | Telefone | **opcional** (validado só se preenchido) |
@@ -208,7 +209,7 @@ Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `
 | Quais recursos de acessibilidade você vai utilizar?* (`recursos`) | `fieldset` de checkboxes | Audiodescrição (AD) · Legenda para surdos e ensurdecidos (LSE) · Libras · Não preciso de recursos de acessibilidade; mesma regra de exclusão e `aria-live` do projeto anterior |
 | Como você soube? (`como_soube`) | select, opcional | Instagram · WhatsApp · E-mail · Site do Espaço Petrobras · Instituição ou associação · Indicação · Outro |
 | Aceite de LGPD* (`consentimento_lgpd`) | checkbox | texto do Anexo C, com link para `privacidade/` |
-| Receber novidades (`aceite_novidades`) | checkbox, opcional, desmarcado | "Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema." |
+| Receber novidades (`aceite_novidades`) | **retirada por enquanto** (seção 0) | o envio manda `false`. Texto, se voltar: "Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema." |
 | (anti-spam) `site` | text escondido | como no projeto anterior. Nada de CAPTCHA visual |
 
 **Quadro "Informações importantes"** (antes do botão): data da sessão, às 11h; retirada a partir das 10h30 na bilheteria; entrada gratuita com voucher de pipoca e refrigerante; recursos abertos na tela e no som da sala, sem aplicativo; endereço.
@@ -237,7 +238,7 @@ Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `
 
 - `recursos`: `["nenhum"]` quando a pessoa não precisa de recursos.
 - Respostas: `201 {"status":"ok"}` · `410 {"status":"esgotado","sessoes":["2026-12-12"]}` (sessões sem vaga) · `422 {"status":"invalido","campos":{...}}` · qualquer outra ou falha de rede: **erro**. Duplicidade de e-mail na mesma sessão: o back-end trata como ok (idempotente) `[CONFIRMAR com o desenvolvedor]`.
-- O back-end grava o cadastro, controla vagas por sessão (se houver limite), envia o e-mail de confirmação (Anexo D) e respeita o prazo de guarda do aviso de privacidade.
+- O back-end grava o cadastro, controla as vagas de cada sessão (há limite; o cadastro garante o lugar), envia o e-mail de confirmação (Anexo D) e respeita o prazo de guarda do aviso de privacidade.
 - Exemplo fictício. Documente o contrato no README.
 
 ## 8. Acessibilidade obrigatória (WCAG 2.2 AA)
@@ -326,7 +327,7 @@ Decisões que mudaram no meio do caminho em Crime Sem Castigo e geraram retrabal
 
 1. **Quem trata os dados:** `[PREENCHER: razão social e CNPJ do controlador]`, com a Iguale como responsável pela acessibilidade e pela página.
 2. **Quais dados:** nome, e-mail, telefone, sessões escolhidas, recursos de acessibilidade e como soube da mostra.
-3. **Para quê:** organizar as sessões e a acessibilidade, enviar confirmações e avisos sobre as sessões e, de forma agregada e sem identificar ninguém, medir o público do projeto. Novidades de outras sessões só com a caixa opcional marcada.
+3. **Para quê:** organizar as sessões e a acessibilidade, enviar confirmações e avisos sobre as sessões e, de forma agregada e sem identificar ninguém, medir o público do projeto. (Novidades de outras sessões: caixa retirada por enquanto; se voltar, só com a caixa opcional marcada.)
 4. **Base legal:** consentimento (Lei 13.709/2018, art. 7º, I).
 5. **Compartilhamento:** `[PREENCHER]`. Os dados não são vendidos.
 6. **Por quanto tempo:** `[PREENCHER: prazo de guarda]`.

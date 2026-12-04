@@ -281,7 +281,7 @@
       recursos: rec,
       como_soube: $("como_soube").value,
       consentimento_lgpd: $("consentimento_lgpd").checked,
-      aceite_novidades: $("aceite_novidades").checked,
+      aceite_novidades: !!($("aceite_novidades") && $("aceite_novidades").checked), // caixa retirada por enquanto: envia false
       origem: "lp-inclusive-cinema",
       enviado_em: agoraComFuso()
     };

@@ -37,7 +37,7 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 **Back-end**
 
-- [ ] Implementar o contrato da seção 3 (gravação, vagas por sessão se houver limite e e-mail de confirmação).
+- [ ] Implementar o contrato da seção 3 (gravação, controle das vagas de cada sessão e e-mail de confirmação).
 - [ ] Se o back-end ficar em outro domínio: liberar CORS para o domínio da página (`POST`, cabeçalho `Content-Type`).
 - [ ] Limitar a taxa de envio por IP (o formulário não tem CAPTCHA, só o campo-armadilha `site`).
 - [ ] Respeitar o prazo de guarda definido no aviso de privacidade.
@@ -139,7 +139,7 @@ O exemplo é fictício e serve só para mostrar o formato.
 - `recursos`: um ou mais entre `ad`, `lse`, `libras`. Quando a pessoa marca "Não preciso de recursos de acessibilidade", vai `["nenhum"]`.
 - `como_soube`: `instagram`, `whatsapp`, `email`, `site_espaco_petrobras`, `instituicao`, `indicacao`, `outro` ou `""` (não respondido).
 - `consentimento_lgpd`: sempre `true` (o formulário não envia sem ele).
-- `aceite_novidades`: `true` só se a pessoa marcou a caixa opcional de novidades.
+- `aceite_novidades`: a caixa de novidades foi retirada do formulário por enquanto (04/12/2026), então vai sempre `false`. Se ela voltar, vai `true` só quando a pessoa marcar.
 - `enviado_em`: data e hora do navegador, em ISO 8601 com o fuso da pessoa.
 - Não há CPF (decisão de minimização de dados).
 - **Anti-spam:** campo-armadilha escondido (`site`). Se vier preenchido, o front-end mostra "Cadastro recebido!" e **não envia nada**. Não há CAPTCHA visual.
@@ -155,7 +155,7 @@ O exemplo é fictício e serve só para mostrar o formato.
 
 - No `422`, as chaves de `campos` usam os nomes do JSON (`nome`, `email`, `telefone`, `sessoes`, `recursos`, `consentimento_lgpd`). As mensagens aparecem para a pessoa exatamente como vierem: escreva em português claro, dizendo o que fazer.
 - **Mesmo e-mail na mesma sessão:** tratar como `201` (idempotente), sem duplicar o cadastro `[CONFIRMAR com o desenvolvedor]`.
-- **Responsabilidade do back-end:** gravar o cadastro, controlar as vagas por sessão (se houver limite), enviar o e-mail de confirmação e respeitar o prazo de guarda do aviso de privacidade.
+- **Responsabilidade do back-end:** gravar o cadastro, controlar as vagas de cada sessão (há limite, e o cadastro garante o lugar: ao atingir o limite, responder `410`), enviar o e-mail de confirmação e respeitar o prazo de guarda do aviso de privacidade.
 
 ### E-mail de confirmação
 
@@ -210,7 +210,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Elenco principal de cada filme | `index.html`, `.sessao__elenco` | distribuidoras/produtoras |
 | Classificação de Nosso Segredo (14 anos, a confirmar) | `index.html` (destaque, card e dúvidas) e `cadastro/index.html` | distribuidora |
 | Horário de retirada dos ingressos: 10h30 (release) ou 10h (vídeo convite de Papaya) | `index.html` ("Como participar", dúvidas), `cadastro/index.html` (quadro), `assets/js/inscricao.js` (mensagem de ok) | cliente |
-| Se o cadastro garante lugar e se há limite de vagas por sessão | `index.html`, "Como participar" | cliente |
+| Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
 | ID do vídeo convite de Papaya e descrição visual do vídeo (com a autodescrição do intérprete) | `assets/js/config.js` → `sessoes["2026-12-12"].youtubeId`; `index.html`, janela `#video-papaya` | Iguale |
 | Vídeo convite de Nosso Segredo, se houver (hoje não há botão para ele) | copiar a janela `#video-papaya` | Iguale |
 | Sala de cada sessão, capacidade, espaços para cadeira de rodas | `index.html`, "Local" e dúvidas | cliente |
