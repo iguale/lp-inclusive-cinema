@@ -84,7 +84,7 @@ Abra `http://localhost:8000/`. Todos os caminhos são relativos, então a págin
 
 ### Sessões automáticas
 
-> **Papaya independente por enquanto (04/12/2026):** em `cadastro/papaya/`, o cabeçalho (logo e menu), o atalho "Ir para o menu" e o link "Voltar" estão ocultos, comentados no HTML com a etiqueta `OCULTO-TEMPORARIO`. Para restaurar, procure a etiqueta e descomente. O `<form data-raiz>` mantém os links das mensagens apontando para a página principal.
+> **Papaya independente por enquanto (04/12/2026):** em `cadastro/papaya/`, o cabeçalho (logo e menu), o atalho "Ir para o menu" e os links "Voltar" e "Cancelar e voltar" estão ocultos, comentados no HTML com a etiqueta `OCULTO-TEMPORARIO`. Para restaurar, procure a etiqueta e descomente. O `<form data-raiz>` mantém os links das mensagens apontando para a página principal.
 
 **Cada sessão tem a sua página de cadastro** (decisão de 04/12/2026): `cadastro/papaya/` e `cadastro/nosso-segredo/`, cada uma com o `<form data-sessao="AAAA-MM-DD">` da sua sessão. `cadastro/` é a página de escolha, com um cartão por sessão que leva à página dela. Os botões "Cadastrar para esta sessão" da página principal levam direto à página da sessão; "Fazer cadastro" leva à escolha.
 
