@@ -236,7 +236,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 
 ## 6. Testes feitos
 
-Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas seis páginas (140 verificações automáticas, todas passando):
+Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas seis páginas (138 verificações automáticas, todas passando):
 
 - **axe** (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas): 0 violações nas seis páginas (incluindo a escolha e as duas páginas de sessão), em cada um dos seis modos de contraste, com as opções do painel ligadas (espaçamento, fonte legível, guia de leitura, destaque de links) e no formulário com os erros à mostra.
 - **Reflow:** sem rolagem horizontal em 320, 375, 640 (equivale a 1280 px com zoom de 200%), 768, 1024, 1280 e 1440 px.
