@@ -209,7 +209,6 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Cartaz de Papaya e de Nosso Segredo (e texto alternativo de cada um) | `index.html`, `.sessao__cartaz` (trocar a caixa por `<picture>` com WebP + JPG em `assets/img/filmes/`) | distribuidoras/produtoras; texto alternativo: Iguale |
 | Elenco principal de cada filme | `index.html`, `.sessao__elenco` | distribuidoras/produtoras |
 | Classificação de Nosso Segredo (14 anos, a confirmar) | `index.html` (destaque, card e dúvidas) e `cadastro/index.html` | distribuidora |
-| Horário de retirada dos ingressos: 10h30 (release) ou 10h (vídeo convite de Papaya) | `index.html` ("Como participar", dúvidas), `cadastro/index.html` (quadro), `assets/js/inscricao.js` (mensagem de ok) | cliente |
 | Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
 | ID do vídeo convite de Papaya e descrição visual do vídeo (com a autodescrição do intérprete) | `assets/js/config.js` → `sessoes["2026-12-12"].youtubeId`; `index.html`, janela `#video-papaya` | Iguale |
 | Vídeo convite de Nosso Segredo, se houver (hoje não há botão para ele) | copiar a janela `#video-papaya` | Iguale |

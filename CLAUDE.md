@@ -23,6 +23,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
 | CPF | **não coletar** |
 | Telefone | **opcional** (validado só se preenchido) |
+| Horário de retirada dos ingressos | **a partir das 10h** (confirmado em 04/12/2026, como no vídeo convite de Papaya; o release dizia 10h30) |
 | Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
@@ -32,7 +33,6 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 |---|---|
 | Endereço da LP e quem hospeda | `iguale.com.br/inclusivecinema` `[CONFIRMAR]` (está no `canonical` e no Open Graph das páginas) |
 | Papel da Iguale e onde entra o logo | crédito "Acessibilidade: Iguale" no rodapé, fora da régua oficial `[CONFIRMAR]` |
-| Horário de retirada dos ingressos | 10h30, como no release. O texto do vídeo convite de Papaya diz 10h `[CONFIRMAR]` |
 | Régua: preto e branco ou colorida | preto e branco, como no briefing. A versão colorida também foi enviada e está em `assets/img/logos/regua-rouanet-cor.*` |
 
 ## 1. Contexto
@@ -41,7 +41,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 - **Apresentação:** "Ministério da Cultura e Petrobras apresentam".
 - **Local:** Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP) – CEP 01301-100. Sala de cada sessão: `[PREENCHER]`.
 - **Sessões:** quatro, sempre aos sábados, às 11h, de 28 de novembro a 19 de dezembro de 2026 (tabela na seção 5.2).
-- **Ingresso:** gratuito, com retirada a partir das 10h30 na bilheteria. Ao retirar o ingresso, a pessoa recebe um voucher para uma pipoca e um refrigerante na bombonière.
+- **Ingresso:** gratuito, com retirada a partir das 10h na bilheteria. Ao retirar o ingresso, a pessoa recebe um voucher para uma pipoca e um refrigerante na bombonière.
 - **Recursos:** acessibilidade **aberta** em todas as sessões: audiodescrição no som da sala, legenda para surdos e ensurdecidos (LSE) e janela de Libras na tela. **Não há aplicativo nem fone.** Não mencione MovieReading, aplicativo ou fone na página.
 - **Patrocínio:** Petrobras, pelo programa Petrobras Cultural, via Lei Federal de Incentivo à Cultura (Lei Rouanet).
 - **Prazo:** hoje (04/12/2026) a sessão de 28/11 já aconteceu e a de 05/12 é no dia seguinte. A LP precisa estar no ar a tempo de divulgar as sessões de **12/12 e 19/12**. Calendário proposto: decisões até 05/12, primeira prévia em 07/12, LP no ar até 09/12 `[CONFIRMAR]`.
@@ -142,7 +142,7 @@ HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main
 | 12/12/2026 (sábado) | Papaya | Priscilla Kellen | 2026 · animação infantil · 1h15 | 10 anos |
 | 19/12/2026 (sábado) | Nosso Segredo | Grace Passô | 2026 · drama · 1h48 | 14 anos `[CONFIRMAR]` |
 
-Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `[PREENCHER]`.
+Todas às 11h; retirada de ingressos a partir das 10h. Elenco de cada filme: `[PREENCHER]`.
 
 ### 5.3 Acessibilidade nas sessões
 - `h2`: "Acessibilidade nas sessões"
@@ -156,7 +156,7 @@ Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `
 ### 5.4 Como participar
 - `h2`: "Como participar"
 - "A entrada é gratuita."
-- "Retire seu ingresso na bilheteria do Espaço Petrobras de Cinema a partir das 10h30, no dia da sessão."
+- "Retire seu ingresso na bilheteria do Espaço Petrobras de Cinema a partir das 10h, no dia da sessão."
 - "Ao retirar o ingresso, você recebe um voucher para uma pipoca e um refrigerante na bombonière."
 - Texto e botão do cadastro conforme a decisão da seção 0. Se `inscricoesAbertas` for `false`, o botão some e entra "O cadastro está encerrado."
 
@@ -177,10 +177,10 @@ Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `
 `details` e `summary`, acessíveis por teclado sem JavaScript:
 - **Quem pode participar?** As sessões são abertas a todo o público, com atenção especial às pessoas com deficiência visual e auditiva.
 - **O ingresso tem custo?** Não. A entrada é gratuita.
-- **Como retiro o ingresso?** Na bilheteria do Espaço Petrobras de Cinema, a partir das 10h30, no dia da sessão.
+- **Como retiro o ingresso?** Na bilheteria do Espaço Petrobras de Cinema, a partir das 10h, no dia da sessão.
 - **Preciso fazer cadastro?** `[CONFIRMAR conforme a seção 0]`
 - **Preciso de aplicativo ou fone?** Não. Os recursos de acessibilidade estarão abertos para todo o público, direto na tela e no som da sala.
-- **A que horas devo chegar?** A retirada de ingressos começará às 10h30, e a sessão começará às 11h.
+- **A que horas devo chegar?** A retirada de ingressos começará às 10h, e a sessão começará às 11h.
 - **Qual é a classificação indicativa?** Cada filme tem a sua: veja na programação.
 - **Como recebo a pipoca e o refrigerante?** Ao retirar o ingresso, você recebe um voucher para trocar na bombonière.
 - **O cinema tem espaço para cadeira de rodas?** `[PREENCHER]`
@@ -212,7 +212,7 @@ Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `
 | Receber novidades (`aceite_novidades`) | **retirada por enquanto** (seção 0) | o envio manda `false`. Texto, se voltar: "Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema." |
 | (anti-spam) `site` | text escondido | como no projeto anterior. Nada de CAPTCHA visual |
 
-**Quadro "Informações importantes"** (antes do botão): data da sessão, às 11h; retirada a partir das 10h30 na bilheteria; entrada gratuita com voucher de pipoca e refrigerante; recursos abertos na tela e no som da sala, sem aplicativo; endereço.
+**Quadro "Informações importantes"** (antes do botão): data da sessão, às 11h; retirada a partir das 10h na bilheteria; entrada gratuita (um item); pipoca e refrigerante de graça, com o voucher entregue na retirada do ingresso (outro item); recursos abertos na tela e no som da sala, sem aplicativo; endereço.
 
 **Botões:** "Enviar cadastro" e "Cancelar e voltar". Validação, erros e estados iguais aos de `referencia/crime-sem-castigo/` (ok, esgotado, invalido, erro). Mensagem de ok: "Cadastro recebido! Enviamos um e-mail de confirmação para {email}. Se não encontrar, confira a caixa de spam."
 
@@ -343,7 +343,7 @@ Decisões que mudaram no meio do caminho em Crime Sem Castigo e geraram retrabal
 > Seu cadastro para o Inclusive Cinema está confirmado.
 >
 > **Suas sessões:** {lista: data, filme e classificação}
-> **Horário:** a retirada de ingressos começará às 10h30 na bilheteria, e a sessão começará às 11h.
+> **Horário:** a retirada de ingressos começará às 10h na bilheteria, e a sessão começará às 11h.
 > **Onde:** Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP).
 > **Acessibilidade:** audiodescrição no som da sala, legenda para surdos e ensurdecidos e janela de Libras na tela, abertas para todo o público. Não é preciso aplicativo nem fone.
 > **Ingresso:** gratuito, com voucher de pipoca e refrigerante.

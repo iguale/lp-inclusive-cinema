@@ -338,7 +338,7 @@
     if (tipo === "ok") {
       titulo = "Cadastro recebido!";
       html = "<p>Enviamos um e-mail de confirmação para <strong>" + escapar(dados.email) + "</strong>. Se não encontrar, confira a caixa de spam.</p>" +
-        "<p>" + (sessaoUnica ? "Sessão: " : "Sessões escolhidas: ") + escapar(listaDeSessoes(dados.sessoes)) + ". No dia, retire o seu ingresso na bilheteria a partir das 10h30.</p>" +
+        "<p>" + (sessaoUnica ? "Sessão: " : "Sessões escolhidas: ") + escapar(listaDeSessoes(dados.sessoes)) + ". No dia, retire o seu ingresso na bilheteria a partir das 10h.</p>" +
         (sessaoUnica && outrasDisponiveis(dados.sessoes).length
           ? '<p>Quer ir também a outra sessão? Cada sessão tem o seu cadastro: <a href="../">ver as outras sessões</a>.</p>' : "") +
         '<p><a class="botao botao--secundario" href="' + RAIZ + '">Voltar para a página do Inclusive Cinema</a></p>';
