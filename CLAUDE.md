@@ -1,0 +1,355 @@
+# Landing page – Inclusive Cinema · Espaço Petrobras de Cinema
+
+Instruções para montar o projeto no Claude Code. Versão 2 · 04/12/2026 · Iguale. (A versão 1 veio no kit inicial; a 2 registra as decisões da primeira sessão, seção 0.)
+
+**Como usar:** este arquivo fica na raiz do repositório com o nome `CLAUDE.md`, e o Claude Code o lê no início de cada sessão. Para a primeira sessão, use o prompt do arquivo `LEIA-PRIMEIRO.md`.
+
+**Briefing com comentários da equipe:** https://claude.ai/artifact/EwkrjuPayrMtjZ3i8PwRF2. Se este arquivo e o briefing divergirem, vale a decisão mais recente registrada no briefing ou dita na conversa; atualize este arquivo quando isso acontecer.
+
+**Base:** este projeto parte do código final da LP de *Crime Sem Castigo* (mesmo cinema, mesmo formato), que está em `referencia/crime-sem-castigo/`. Reaproveite a base técnica e de acessibilidade de lá; troque conteúdo, identidade visual e régua. Quando o projeto novo estiver montado, a pasta `referencia/` pode ser apagada.
+
+Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não invente esses dados:** deixe o marcador visível no HTML e liste todos no README.
+
+---
+
+## 0. Decisões
+
+**Decididas em 04/12/2026 (conversa com Murillo, Iguale).** Elas valem sobre os padrões que estavam aqui:
+
+| Decisão | O que ficou |
+|---|---|
+| Papel do cadastro | **cadastro para a sessão**: a pessoa escolhe a(s) sessão(ões) no formulário. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). Se o cadastro garante lugar e se há limite de vagas: `[CONFIRMAR]` |
+| Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
+| CPF | **não coletar** |
+| Telefone | **opcional** (validado só se preenchido) |
+| Endereço do formulário | `cadastro/` |
+| Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
+
+**Ainda em aberto** (com o padrão usado na página):
+
+| Decisão | Padrão até a resposta |
+|---|---|
+| Endereço da LP e quem hospeda | `iguale.com.br/inclusivecinema` `[CONFIRMAR]` (está no `canonical` e no Open Graph das páginas) |
+| Papel da Iguale e onde entra o logo | crédito "Acessibilidade: Iguale" no rodapé, fora da régua oficial `[CONFIRMAR]` |
+| Horário de retirada dos ingressos | 10h30, como no release. O texto do vídeo convite de Papaya diz 10h `[CONFIRMAR]` |
+| Régua: preto e branco ou colorida | preto e branco, como no briefing. A versão colorida também foi enviada e está em `assets/img/logos/regua-rouanet-cor.*` |
+
+## 1. Contexto
+
+- **Projeto:** Inclusive Cinema, dedicado a democratizar a cultura com sessões gratuitas e acessíveis para pessoas com deficiência visual e auditiva.
+- **Apresentação:** "Ministério da Cultura e Petrobras apresentam".
+- **Local:** Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP) – CEP 01301-100. Sala de cada sessão: `[PREENCHER]`.
+- **Sessões:** quatro, sempre aos sábados, às 11h, de 28 de novembro a 19 de dezembro de 2026 (tabela na seção 5.2).
+- **Ingresso:** gratuito, com retirada a partir das 10h30 na bilheteria. Ao retirar o ingresso, a pessoa recebe um voucher para uma pipoca e um refrigerante na bombonière.
+- **Recursos:** acessibilidade **aberta** em todas as sessões: audiodescrição no som da sala, legenda para surdos e ensurdecidos (LSE) e janela de Libras na tela. **Não há aplicativo nem fone.** Não mencione MovieReading, aplicativo ou fone na página.
+- **Patrocínio:** Petrobras, pelo programa Petrobras Cultural, via Lei Federal de Incentivo à Cultura (Lei Rouanet).
+- **Prazo:** hoje (04/12/2026) a sessão de 28/11 já aconteceu e a de 05/12 é no dia seguinte. A LP precisa estar no ar a tempo de divulgar as sessões de **12/12 e 19/12**. Calendário proposto: decisões até 05/12, primeira prévia em 07/12, LP no ar até 09/12 `[CONFIRMAR]`.
+- **Fonte dos dados:** release do projeto, em `materiais/release-inclusive-cinema.md`.
+
+## 2. Escopo técnico
+
+- **Stack:** HTML5, CSS e JavaScript puro, sem framework e sem etapa de build. Funciona como arquivos estáticos dentro da pasta da LP, com caminhos relativos.
+- **Só front-end:** o back-end (gravação dos cadastros e e-mail de confirmação) fica com a equipe de desenvolvimento. O formulário envia para um endpoint configurável e segue o contrato da seção 7.
+- **Configuração em um lugar só:** `assets/js/config.js` reúne `endpoint`, a lista de sessões (data, filme, status), `youtubeId` (se houver vídeo), `icomUrl`, `gtmId` e `inscricoesAbertas`.
+- **Modo de teste:** com `endpoint: "mock"`, o formulário simula as respostas do servidor; `?simular=ok|esgotado|invalido|erro` escolhe qual. `?hoje=AAAA-MM-DDTHH:MM:SS-03:00` simula outra data (para testar a troca de sessões).
+- **Status das sessões automático:** a partir de `inicio` de cada sessão no `config.js`, a sessão que já começou some da programação, do destaque da abertura e do formulário, e a primeira futura ganha "Próxima sessão". Sem sessões pela frente, a página mostra o aviso de encerramento. Não é preciso editar o HTML (decisão da seção 0: sessões passadas não aparecem).
+- **Reaproveitar de `referencia/crime-sem-castigo/` (já testado com axe sem erros):**
+  - barra de acessibilidade e painel "Acessibilidade" completo (tamanho do texto, espaçar o texto, fonte mais legível, guia de leitura, seis contrastes, destacar links, atalhos, "Restaurar tudo"), em `assets/js/barra-acessibilidade.js` e `id_a11y/id_a11y.css`;
+  - VLibras (snippet oficial) e botão do iCom: "Atendimento em Libras pelo iCom (abre em nova aba)" `[PREENCHER: link do iCom da Iguale]`;
+  - formulário acessível (`assets/js/inscricao.js`): validação ao enviar, resumo de erros com foco, `aria-invalid` + `aria-describedby`, regra do "Não preciso", campo-armadilha `site`, botão "Enviando…", estados de resposta;
+  - janela de vídeo que só carrega o YouTube depois do clique (se houver vídeo);
+  - correção de âncoras ao carregar (`corrigirAncoraInicial` em `principal.js`) e **sem `scroll-behavior: smooth`**;
+  - cards de recurso com os ícones oficiais (`assets/img/icones/ad.png`, `lse.png`, `libras.png`, usados como máscara);
+  - selo de classificação indicativa na cor oficial;
+  - seção Local com metrô e ônibus (é o mesmo cinema);
+  - README com checklist de publicação e a bateria de testes.
+- **Não reaproveitar:** bloco do MovieReading (QR Code, download, dicas, `qrcode-generator`), cartaz em camadas, título em Braille, regra do raio, paleta sépia, régua da Lei Paulo Gustavo, campos `necessidades` e `cpf`.
+- **Fontes:** Inter (Google Fonts) no corpo. Títulos em **Petrobras Sans** só se o cliente enviar os arquivos e autorizar o uso (`[PREENCHER: arquivos da Petrobras Sans]`); até lá, Inter também nos títulos, em peso forte.
+- **Analytics:** Google Tag Manager só se `gtmId` estiver preenchido. `[PREENCHER: ID]`.
+
+## 3. Estrutura de pastas
+
+```
+/                              # raiz = pasta publicada da LP
+├── index.html                 # página principal
+├── cadastro/index.html        # formulário
+├── privacidade/index.html     # aviso de privacidade (LGPD)
+├── acessibilidade/index.html  # declaração de acessibilidade da página
+├── assets/
+│   ├── css/estilos.css
+│   ├── js/config.js
+│   ├── js/principal.js
+│   ├── js/inscricao.js
+│   ├── js/barra-acessibilidade.js
+│   ├── img/filmes/            # cartaz de cada filme (WebP + JPG, 2 tamanhos)
+│   ├── img/logos/             # Espaço Petrobras, régua Rouanet, Iguale
+│   └── img/icones/            # AD, LSE, Libras (oficiais), cadeira de rodas, acessibilidade
+├── id_a11y/id_a11y.css        # modos de contraste
+├── materiais/                 # insumos recebidos (não publicar)
+├── referencia/                # projeto Crime Sem Castigo (não publicar; apagar ao final)
+└── README.md                  # publicação, configuração, contrato, pendências, testes
+```
+
+## 4. Identidade visual
+
+O visual segue o site do [Espaço Petrobras de Cinema](https://espacopetrobrasdecinema.com.br/): **tema claro**, fundo cinza-claro, verde e amarelo Petrobras como destaques e azul de apoio. As cores são as variáveis do tema do próprio site (lidas em 04/12/2026), com contraste conferido.
+
+| Token | Cor | Uso e contraste |
+|---|---|---|
+| `--fundo` | `#F2F3F5` | fundo principal; texto `--texto` sobre ele: 14,2:1 |
+| `--branco` | `#FFFFFF` | cards e faixas |
+| `--texto` | `#212326` | texto principal |
+| `--texto-apoio` | `#434549` | texto secundário (9,6:1 sobre branco) |
+| `--verde` | `#008542` | destaque principal. Texto branco sobre ele: 4,7:1. Verde como **texto** só sobre branco, nunca sobre `--fundo` (4,3:1, reprova em texto comum) |
+| `--amarelo` | `#FDC82F` | botões principais, **sempre com texto `--texto`** (10,1:1). O site usa texto branco no amarelo (1,6:1): não repita |
+| `--azul` | `#006298` | links e detalhes; branco sobre ele: 6,6:1 |
+| `--escuro` | `#141617` | rodapé; branco 18,2:1, amarelo 11,7:1; verde só em detalhe (3,8:1) |
+
+**Regras:**
+- Contraste mínimo de 4,5:1 para texto comum e 3:1 para texto grande e ícones. Nenhuma informação depende só da cor.
+- Recalcule o contraste de toda combinação nova antes de usar.
+- Os modos de contraste do painel sobrescrevem tudo.
+- Sem animações chamativas; respeite `prefers-reduced-motion`.
+
+**Logos do Espaço Petrobras de Cinema** (em `materiais/logos/`): horizontal (`epc-horizontal.webp`, uma linha) e empilhada (`epc-empilhado.webp`, três linhas), com "ESPAÇO" e "DE CINEMA" em preto e "PETROBRAS" em verde. Horizontal no cabeçalho; empilhada na seção "Sobre". `[PREENCHER: versão negativa (branca) e arquivos em SVG]`.
+
+## 5. Página principal (`index.html`)
+
+HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main id="conteudo"`, uma `section` com `h2` por bloco, `footer`. Um único `h1`.
+
+**Menu (âncoras):** Programação · Acessibilidade · Como participar · Sobre · Local · Dúvidas. No celular, botão com `aria-expanded`.
+
+### 5.1 Abertura
+- Sobretítulo: "Ministério da Cultura e Petrobras apresentam"
+- `h1`: "Inclusive Cinema"
+- Linha de serviço: "Sábados, às 11h · 28 de novembro a 19 de dezembro de 2026 · Espaço Petrobras de Cinema"
+- Texto: "Sessões gratuitas de filmes brasileiros com audiodescrição, legenda para surdos e ensurdecidos e janela de Libras abertas para todo o público, direto na tela e no som da sala."
+- Selos: AD, LSE e Libras (ícone + texto) · "Entrada gratuita" · "Pipoca e refrigerante grátis"
+- Destaque da próxima sessão (filme, data, classificação), calculado pelo `config.js`.
+- Botões: "Fazer cadastro" (leva a `cadastro/`) e "Ver a programação" (âncora).
+
+### 5.2 Programação
+- `h2`: "Programação"
+- Um card por sessão, em ordem de data, com: data (`<time>`), cartaz (`[PREENCHER: cartaz]`, texto alternativo descritivo `[PREENCHER]`), título, direção, ano · gênero · duração, classificação (selo na cor oficial), sinopse oficial (Anexo A, sem alterar), selos AD, LSE e Libras.
+- Status automático: sessões passadas saem da página (seção 0); "Próxima sessão" em destaque. Só 12/12 e 19/12 estão no HTML.
+
+| Data | Filme | Direção | Ano · gênero · duração | Classificação |
+|---|---|---|---|---|
+| 28/11/2026 (sábado) | Ana, En Passant | Fernanda Salgado | 2026 · animação para adultos · 1h30 | 12 anos |
+| 05/12/2026 (sábado) | Nem toda história de amor acaba em morte | Bruno Costa | 2022 · drama · 1h25 | 16 anos |
+| 12/12/2026 (sábado) | Papaya | Priscilla Kellen | 2026 · animação infantil · 1h15 | 10 anos |
+| 19/12/2026 (sábado) | Nosso Segredo | Grace Passô | 2026 · drama · 1h48 | 14 anos `[CONFIRMAR]` |
+
+Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `[PREENCHER]`.
+
+### 5.3 Acessibilidade nas sessões
+- `h2`: "Acessibilidade nas sessões"
+- Abertura: "Em todas as sessões, audiodescrição, legenda para surdos e ensurdecidos e janela de Libras estarão abertas para todo o público, direto na tela e no som da sala, sem precisar de aplicativos ou fones."
+- Três cards (box com ícone oficial, nome, texto):
+  - **AD · Audiodescrição:** "Narração em áudio na sala que descreve gestos, expressões, figurinos e cenários para pessoas cegas ou com baixa visão."
+  - **LSE · Legenda para Surdos e Ensurdecidos:** "Transcrição na tela com diálogos, identificação de personagens, efeitos sonoros e trilha musical."
+  - **Libras · Janela de Libras:** "Tradução simultânea em Língua Brasileira de Sinais por um intérprete na tela."
+- `[CONFIRMAR: haverá atendimento em Libras ou equipe da Iguale no local? Se sim, bloco "No local".]`
+
+### 5.4 Como participar
+- `h2`: "Como participar"
+- "A entrada é gratuita."
+- "Retire seu ingresso na bilheteria do Espaço Petrobras de Cinema a partir das 10h30, no dia da sessão."
+- "Ao retirar o ingresso, você recebe um voucher para uma pipoca e um refrigerante na bombonière."
+- Texto e botão do cadastro conforme a decisão da seção 0. Se `inscricoesAbertas` for `false`, o botão some e entra "O cadastro está encerrado."
+
+### 5.5 Sobre
+- `h2`: "Sobre"
+- `h3` "Inclusive Cinema" e `h3` "Espaço Petrobras de Cinema", com os textos do Anexo B (montados a partir do release; `[CONFIRMAR: aprovação do cliente]`). Logo empilhado do Espaço Petrobras ao lado do segundo bloco.
+
+### 5.6 Local
+- `h2`: "Local"
+- "Espaço Petrobras de Cinema" · "Rua Augusta, 1475 – Consolação, São Paulo (SP)".
+- `h3` "Como chegar de transporte público", em lista:
+  - **Metrô:** "a estação mais próxima é a Consolação (Linha 2-Verde), a cerca de 250 metros do cinema. A estação Paulista (Linha 4-Amarela) é ligada à Consolação por um corredor subterrâneo." (fonte: Radar 360; `[CONFIRMAR]` com o cinema)
+  - **Ônibus:** "várias linhas passam pela Avenida Paulista e pela Rua da Consolação, perto do cinema." + link "Consultar linhas e itinerários no site da SPTrans (abre em nova aba)" + `[CONFIRMAR: linhas que param mais perto do cinema]`
+- Link "Abrir o endereço no Google Maps (abre em nova aba)".
+- `h3` "Acessibilidade do local": `[PREENCHER: acesso, banheiro, elevador, espaços para cadeira de rodas por sala]`.
+
+### 5.7 Dúvidas frequentes
+`details` e `summary`, acessíveis por teclado sem JavaScript:
+- **Quem pode participar?** As sessões são abertas a todo o público, com atenção especial às pessoas com deficiência visual e auditiva.
+- **O ingresso tem custo?** Não. A entrada é gratuita.
+- **Como retiro o ingresso?** Na bilheteria do Espaço Petrobras de Cinema, a partir das 10h30, no dia da sessão.
+- **Preciso fazer cadastro?** `[CONFIRMAR conforme a seção 0]`
+- **Preciso de aplicativo ou fone?** Não. Os recursos de acessibilidade estarão abertos para todo o público, direto na tela e no som da sala.
+- **A que horas devo chegar?** A retirada de ingressos começará às 10h30, e a sessão começará às 11h.
+- **Qual é a classificação indicativa?** Cada filme tem a sua: veja na programação.
+- **Como recebo a pipoca e o refrigerante?** Ao retirar o ingresso, você recebe um voucher para trocar na bombonière.
+- **O cinema tem espaço para cadeira de rodas?** `[PREENCHER]`
+
+### 5.8 Contato
+- "Ficou com alguma dúvida? Fale com a gente: `[PREENCHER: e-mail e/ou WhatsApp]`"
+- Botão do iCom.
+
+### 5.9 Rodapé
+- **Régua oficial da Lei Rouanet** (`materiais/regua-logos-rouanet-2026.jpg`), aplicada como foi enviada, sem reordenar nem recolorir. Texto alternativo da imagem: "Tem patrocínio Petrobras. Tem Governo do Brasil. Lei Rouanet. Vale-Cultura. Apoio de mídia: Folha de S.Paulo. Patrocínio: Petrobras. Realização: Ministério da Cultura e Governo do Brasil – Do lado do povo brasileiro." `[PREENCHER: régua em SVG/PDF ou PNG 3200 px e manual de aplicação]`
+- Crédito da Iguale fora da régua `[CONFIRMAR]`.
+- "Página desenvolvida pela Iguale Digital" · "Acessibilidade desta página" · "Política de privacidade" · "Voltar ao início da página".
+
+## 6. Página de cadastro (`cadastro/index.html`)
+
+**Topo:** "← Voltar para a página do Inclusive Cinema" · sobretítulo "Inclusive Cinema · Espaço Petrobras de Cinema" · `h1` "Cadastro para as sessões do Inclusive Cinema" · texto conforme a seção 0 · "Campos marcados com * são obrigatórios."
+
+| Campo | Tipo | Regras |
+|---|---|---|
+| Nome completo* (`nome`) | text | `autocomplete="name"`, mínimo de 2 palavras |
+| E-mail* (`email`) | email | `autocomplete="email"` |
+| Telefone com DDD (`telefone`) | tel | opcional (seção 0); envia só números |
+| Em quais sessões você vai?* (`sessoes`) | `fieldset` de checkboxes | só as sessões futuras, geradas a partir do `config.js`; pelo menos uma |
+| Quais recursos de acessibilidade você vai utilizar?* (`recursos`) | `fieldset` de checkboxes | Audiodescrição (AD) · Legenda para surdos e ensurdecidos (LSE) · Libras · Não preciso de recursos de acessibilidade; mesma regra de exclusão e `aria-live` do projeto anterior |
+| Como você soube? (`como_soube`) | select, opcional | Instagram · WhatsApp · E-mail · Site do Espaço Petrobras · Instituição ou associação · Indicação · Outro |
+| Aceite de LGPD* (`consentimento_lgpd`) | checkbox | texto do Anexo C, com link para `privacidade/` |
+| Receber novidades (`aceite_novidades`) | checkbox, opcional, desmarcado | "Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema." |
+| (anti-spam) `site` | text escondido | como no projeto anterior. Nada de CAPTCHA visual |
+
+**Quadro "Informações importantes"** (antes do botão): sábados, às 11h; retirada a partir das 10h30 na bilheteria; entrada gratuita com voucher de pipoca e refrigerante; recursos abertos na tela e no som da sala, sem aplicativo; endereço.
+
+**Botões:** "Enviar cadastro" e "Cancelar e voltar". Validação, erros e estados iguais aos de `referencia/crime-sem-castigo/` (ok, esgotado, invalido, erro). Mensagem de ok: "Cadastro recebido! Enviamos um e-mail de confirmação para {email}. Se não encontrar, confira a caixa de spam."
+
+## 7. Contrato com o back-end
+
+`POST {config.endpoint}` · `Content-Type: application/json`
+
+```json
+{
+  "evento": "inclusive-cinema-2026",
+  "nome": "Maria da Silva",
+  "email": "maria@exemplo.com.br",
+  "telefone": "11999999999",
+  "sessoes": ["2026-12-12", "2026-12-19"],
+  "recursos": ["ad", "lse", "libras"],
+  "como_soube": "instagram",
+  "consentimento_lgpd": true,
+  "aceite_novidades": false,
+  "origem": "lp-inclusive-cinema",
+  "enviado_em": "2026-12-06T14:03:00-03:00"
+}
+```
+
+- `recursos`: `["nenhum"]` quando a pessoa não precisa de recursos.
+- Respostas: `201 {"status":"ok"}` · `410 {"status":"esgotado","sessoes":["2026-12-12"]}` (sessões sem vaga) · `422 {"status":"invalido","campos":{...}}` · qualquer outra ou falha de rede: **erro**. Duplicidade de e-mail na mesma sessão: o back-end trata como ok (idempotente) `[CONFIRMAR com o desenvolvedor]`.
+- O back-end grava o cadastro, controla vagas por sessão (se houver limite), envia o e-mail de confirmação (Anexo D) e respeita o prazo de guarda do aviso de privacidade.
+- Exemplo fictício. Documente o contrato no README.
+
+## 8. Acessibilidade obrigatória (WCAG 2.2 AA)
+
+Tudo o que valia em Crime Sem Castigo continua valendo:
+- `lang="pt-BR"`, `title` específico por página, links de atalho para conteúdo e menu.
+- Títulos sem saltos, landmarks, listas reais; tudo pelo teclado, foco visível (≥ 2 px com contraste), sem armadilha de foco; áreas de toque ≥ 24×24 px (ideal 44×44).
+- Zoom de 200% e tela de 320 px sem rolagem horizontal; confira também 768, 1024, 1280 e 1440 px.
+- Imagens informativas com texto alternativo; decorativas com `alt=""`. Ícones de recurso sempre com texto.
+- Links dizem para onde levam; links que abrem nova aba avisam no texto.
+- Nada pisca mais de 3 vezes por segundo; nada se move sozinho por mais de 5 segundos.
+- Testes: axe sem erros nas páginas e nos seis contrastes e com as opções do painel ligadas; Lighthouse (meta 100); NVDA ou VoiceOver; teclado no formulário inteiro; âncoras pelo endereço.
+
+**Terminologia:** "Libras" (é uma língua), "pessoa com deficiência", "pessoa cega", "pessoa surda", "audiodescrição", "legenda para surdos e ensurdecidos (LSE)" (nome usado pelo cliente). Nunca: "portador de deficiência", "deficiente", "pessoas especiais", "linguagem de sinais". Nada de texto inteiro em caixa alta no HTML (use `text-transform`).
+
+**Escrita:** o que vai acontecer nas sessões fica no futuro ("estarão abertos", "começará"). Use "espaço" ou "cinema", não "casa".
+
+## 9. SEO e compartilhamento
+
+- `title`: "Inclusive Cinema · Sessões acessíveis gratuitas · Espaço Petrobras de Cinema"
+- `meta description` e `og:description`: "Sessões gratuitas de filmes brasileiros com audiodescrição, legenda para surdos e ensurdecidos e janela de Libras abertas, aos sábados, às 11h, no Espaço Petrobras de Cinema. Programação até 19/12/2026."
+- Open Graph e Twitter Card com imagem 1200×630 `[PREENCHER: arte de divulgação ou montagem com os cartazes]` e `og:image:alt`.
+- Favicon `[PREENCHER]`.
+
+## 10. Pendências que ficam como marcador
+
+| Marcador | O que falta | Quem envia |
+|---|---|---|
+| Decisões da seção 0 | papel do cadastro, endereço, CPF, papel da Iguale | Iguale e cliente |
+| Cartazes e elenco | um por filme, em boa resolução | distribuidoras/produtoras |
+| Texto alternativo dos cartazes | descrição de cada cartaz | Iguale |
+| Classificação de Nosso Segredo | confirmar 14 anos | distribuidora |
+| Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |
+| Acessibilidade do local; linhas de ônibus | dados do cinema | cliente |
+| Logos do Espaço Petrobras em SVG e negativo | arquivos | cliente |
+| Petrobras Sans | arquivos e autorização | cliente |
+| Régua Rouanet em vetor e manual | arquivos | cliente |
+| Aprovação dos textos "Sobre" | revisão | cliente |
+| Controlador, encarregado e prazo de guarda (LGPD) | dados jurídicos | jurídico |
+| Revisão do aceite e do aviso de privacidade | texto final | jurídico |
+| Contato para dúvidas | e-mail e/ou WhatsApp | cliente |
+| Link do iCom, ID do GTM | URL e ID | Iguale |
+| Endpoint do back-end | URL | desenvolvedor |
+| Texto final do e-mail de confirmação | Anexo D | Iguale |
+
+## 11. Lições do projeto anterior
+
+Decisões que mudaram no meio do caminho em Crime Sem Castigo e geraram retrabalho. Aqui elas já nascem definidas:
+- Como cada recurso chega ao público (tela, som da sala, app) definido antes de escrever qualquer texto: muda metadados, cards, dúvidas, formulário e e-mail.
+- Imagens com transparência de verdade (o PNG "transparente" com o quadriculado gravado deu trabalho); logos em versão negativa para fundos escuros.
+- Botões com texto escuro sobre o amarelo; nenhum texto colorido sem contraste conferido.
+- Âncoras do endereço testadas (link de e-mail marketing), sem rolagem suave.
+- Textos no futuro para o dia do evento.
+- Cada mudança: commit, push, prévia atualizada e testes (axe, telas, formulário).
+
+---
+
+## Anexo A · Sinopses oficiais (do release, sem alteração)
+
+- **Ana, En Passant:** Depois da morte de sua avó, Ana, uma jovem mulher negra franco-brasileira, se vê à deriva na cidade em que nasceu e sempre viveu, isolando-se cada vez mais em seu próprio luto. Seguindo pistas deixadas pela avó, viaja a Belo Horizonte, no Brasil, e lá encontra Alice morando no antigo apartamento de sua avó. No decifrar da cartografia afetiva da cidade e de memórias e conexões ancestrais que as atravessam e são por elas atravessadas, Ana e Alice desvendarão o que significa se tornar quem são.
+- **Nem toda história de amor acaba em morte:** Lola é uma jovem surda que se divide entre manter sua companhia de teatro ativa, cuidar da filha e viver seu relacionamento com Sol. No entanto, quando Lola passa a frequentar a casa onde Sol ainda mora com o ex-marido, as coisas entre as duas se tornam um pouco mais complexas. Agora, presos em um triângulo amoroso, os três precisam lidar com as inseguranças e diferenças, além de deixar o orgulho de lado para encontrar uma forma de conviver.
+- **Papaya:** Papaya é uma pequena semente de mamão que sonha em voar e viver livre, longe do destino que parece reservado a ela: tornar-se uma árvore como sua mãe. Na tentativa de não criar raízes, ela precisa se movimentar constantemente, embarcando em uma jornada com muitas cores e descobertas. Porém, ao descobrir um segredo da natureza que transforma sua maneira de enxergar o mundo, Papaya fica cara a cara com desafios que colocam seus sonhos à prova. Aos poucos, a sementinha descobre que suas raízes não representam uma prisão, mas podem ser caminhos capazes de conectar vidas e transformar profundamente o mundo ao seu redor.
+- **Nosso Segredo:** Uma família negra tenta reconstruir sua rotina após uma perda recente. Enquanto cada um foge do luto à sua maneira, o filho caçula guarda um segredo capaz de encarar as raízes de suas dores e, juntos, descobrirem um novo caminho.
+
+## Anexo B · Textos da seção "Sobre" (montados com frases do release; aprovação do cliente pendente)
+
+**Inclusive Cinema**
+
+> O Inclusive Cinema é um projeto dedicado a democratizar a cultura com sessões gratuitas e acessíveis para pessoas com deficiência visual e auditiva. Os filmes da mostra contam com acessibilidade aberta: todos os recursos funcionam direto na tela e no som da sala, sem precisar de aplicativos ou fones individuais. O Inclusive Cinema elimina barreiras e garante uma experiência completa de autonomia e acolhimento para o público e seus familiares.
+
+**Espaço Petrobras de Cinema**
+
+> O Espaço Petrobras de Cinema foi inaugurado em 1993 por Adhemar Oliveira e por 30 anos recebeu o patrocínio de instituições financeiras. Desde sua criação, o cinema aposta na exibição de cinematografias independentes do mundo todo, investindo na formação de público e da cinefilia paulistana. Ao longo de sua trajetória, o cinema contabilizou 14 milhões de espectadores, incluindo eventos de pré-estreias e dos projetos Escola no Cinema e Clube do Professor, tornando-se ponto de referência de cinéfilos e vitrine para o audiovisual brasileiro.
+>
+> A programação do Espaço Petrobras de Cinema mescla filmes alternativos e comerciais, cinema brasileiro e internacional, festivais, pré-estreias e produções premiadas. O cinema conta com o patrocínio da Petrobras, que, por meio do programa Petrobras Cultural, via Lei Federal de Incentivo à Cultura, aposta na cultura como um dos motores da economia do país, no cinema brasileiro e na importância dos festivais.
+
+## Anexo C · LGPD (rascunho de trabalho; revisão jurídica obrigatória antes de ir ao ar)
+
+**Aceite (caixa obrigatória):**
+
+> Li e concordo com o aviso de privacidade e autorizo o uso dos meus dados (nome, e-mail, telefone, sessões escolhidas e recursos de acessibilidade) para a organização das sessões do Inclusive Cinema e para o envio de informações sobre elas.
+
+"aviso de privacidade" é link para `privacidade/`.
+
+**Aviso de privacidade (`privacidade/index.html`):**
+
+1. **Quem trata os dados:** `[PREENCHER: razão social e CNPJ do controlador]`, com a Iguale como responsável pela acessibilidade e pela página.
+2. **Quais dados:** nome, e-mail, telefone, sessões escolhidas, recursos de acessibilidade e como soube da mostra.
+3. **Para quê:** organizar as sessões e a acessibilidade, enviar confirmações e avisos sobre as sessões e, de forma agregada e sem identificar ninguém, medir o público do projeto. Novidades de outras sessões só com a caixa opcional marcada.
+4. **Base legal:** consentimento (Lei 13.709/2018, art. 7º, I).
+5. **Compartilhamento:** `[PREENCHER]`. Os dados não são vendidos.
+6. **Por quanto tempo:** `[PREENCHER: prazo de guarda]`.
+7. **Direitos:** acesso, correção, exclusão e retirada do consentimento a qualquer momento, pelo contato `[PREENCHER: e-mail do encarregado]`.
+
+## Anexo D · E-mail de confirmação (proposta para o back-end; `[CONFIRMAR]`)
+
+**Assunto:** Cadastro confirmado: Inclusive Cinema no Espaço Petrobras de Cinema
+**Pré-cabeçalho:** Sessões gratuitas e acessíveis, aos sábados, às 11h
+
+> Olá, {nome}!
+>
+> Seu cadastro para o Inclusive Cinema está confirmado.
+>
+> **Suas sessões:** {lista: data, filme e classificação}
+> **Horário:** a retirada de ingressos começará às 10h30 na bilheteria, e a sessão começará às 11h.
+> **Onde:** Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP).
+> **Acessibilidade:** audiodescrição no som da sala, legenda para surdos e ensurdecidos e janela de Libras na tela, abertas para todo o público. Não é preciso aplicativo nem fone.
+> **Ingresso:** gratuito, com voucher de pipoca e refrigerante.
+>
+> Mais informações em `[PREENCHER: endereço da LP]`.
+> Dúvidas: `[PREENCHER: contato]`.
+>
+> Esperamos você!
+> Espaço Petrobras de Cinema e Iguale
+>
+> `[régua de logos com texto alternativo]`
+
+Envie em texto real, com versão em texto simples, uma coluna, corpo com pelo menos 14 px e links descritivos.

@@ -1,0 +1,240 @@
+# Landing page · Inclusive Cinema · Espaço Petrobras de Cinema
+
+Página das sessões acessíveis e gratuitas do **Inclusive Cinema**, aos sábados, às 11h, no Espaço Petrobras de Cinema (Rua Augusta, 1475, São Paulo). "Ministério da Cultura e Petrobras apresentam". A página mostra as sessões que ainda vão acontecer (hoje, **Papaya** em 12/12 e **Nosso Segredo** em 19/12) e leva ao cadastro.
+
+| Página | Endereço provisório `[CONFIRMAR]` |
+|---|---|
+| Principal | `iguale.com.br/inclusivecinema/` |
+| Cadastro | `iguale.com.br/inclusivecinema/cadastro/` |
+| Aviso de privacidade | `iguale.com.br/inclusivecinema/privacidade/` |
+| Declaração de acessibilidade | `iguale.com.br/inclusivecinema/acessibilidade/` |
+
+HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificações estão no `CLAUDE.md` (seção 0 com as decisões já tomadas). Base técnica e de acessibilidade: LP de *Crime Sem Castigo* (`iguale/lp-crimesemcastigo`, commit `929ceec`).
+
+---
+
+## 0. Checklist de publicação (para o desenvolvedor)
+
+> ⚠️ **Antes de tudo:** o formulário está em **modo de teste** (`endpoint: "mock"` em `assets/js/config.js`). Nesse modo, **nenhum cadastro é gravado**: a página só simula a resposta. Não publique para o público sem trocar o `endpoint` pela URL real do back-end (contrato na seção 3).
+
+**Servidor**
+
+- [ ] Publicar como arquivos estáticos na pasta definitiva (provisório: `/inclusivecinema/` de `iguale.com.br`), com HTTPS.
+- [ ] O servidor precisa abrir o `index.html` de cada pasta (`cadastro/`, `privacidade/`, `acessibilidade/`) e redirecionar `/inclusivecinema` para `/inclusivecinema/` (com barra), senão os caminhos relativos quebram.
+- [ ] **Publicar só:** `index.html`, `cadastro/`, `privacidade/`, `acessibilidade/`, `assets/` e `id_a11y/`. **Não publicar:** `.git/`, `CLAUDE.md`, `README.md`, `LEIA-PRIMEIRO.md`, `materiais/`. Opcionais (a página não carrega): os `.png`/`.jpg` de `assets/img/logos/` (servem para o e-mail de confirmação) e `regua-rouanet-cor.*`.
+- [ ] `assets/js/config.js` com cache curto (ou sem cache), para que trocas de configuração apareçam logo.
+- [ ] Se o endereço final não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image` nas quatro páginas.
+
+**Configuração (`assets/js/config.js`, seção 2)**
+
+- [ ] `endpoint`: URL real do back-end. Teste os retornos do contrato (201, 410, 422 e erro) antes de abrir para o público.
+- [ ] Conferir `sessoes`: datas, `inicio` e `esgotada`.
+- [ ] `inscricoesAbertas`: `true` enquanto houver cadastro; `false` para encerrar.
+- [ ] Preencher o que já estiver disponível: `youtubeId` de cada sessão, `icomUrl`, `gtmId`. Cada um, quando preenchido, faz sumir o marcador correspondente.
+- [ ] Deixar `hoje: ""` (só serve para testes).
+
+**Back-end**
+
+- [ ] Implementar o contrato da seção 3 (gravação, vagas por sessão se houver limite e e-mail de confirmação).
+- [ ] Se o back-end ficar em outro domínio: liberar CORS para o domínio da página (`POST`, cabeçalho `Content-Type`).
+- [ ] Limitar a taxa de envio por IP (o formulário não tem CAPTCHA, só o campo-armadilha `site`).
+- [ ] Respeitar o prazo de guarda definido no aviso de privacidade.
+
+**Serviços externos que a página carrega** (libere-os se o servidor usar Content-Security-Policy)
+
+| Serviço | Para quê | Domínios |
+|---|---|---|
+| Google Fonts | Inter, e Atkinson Hyperlegible só quando ativada no painel | `fonts.googleapis.com`, `fonts.gstatic.com` |
+| VLibras | tradução para Libras (plugin oficial) | `vlibras.gov.br`. O plugin baixa partes adicionais ao abrir; se houver CSP, teste no ar e libere o que aparecer bloqueado no console |
+| YouTube | vídeo convite, só depois do clique | `www.youtube-nocookie.com` (frame) |
+| Google Tag Manager | analytics, só se `gtmId` estiver preenchido | `www.googletagmanager.com` |
+| Back-end dos cadastros | envio do formulário | domínio do `endpoint` (`connect-src`) |
+
+**Depois de publicar**
+
+- [ ] Abrir as 4 páginas no ar e conferir que nenhum arquivo dá erro 404.
+- [ ] Testar as âncoras de divulgação, por exemplo `.../inclusivecinema/#programacao` e `.../cadastro/?sessao=2026-12-12` (já marca Papaya).
+- [ ] Conferir a prévia de compartilhamento (Open Graph) no depurador do Facebook/WhatsApp e no LinkedIn Post Inspector.
+- [ ] Fazer um cadastro real de teste e confirmar a gravação e o e-mail.
+- [ ] Testes manuais que faltam (seção 6): Lighthouse, NVDA ou VoiceOver, celulares reais (incluindo VLibras).
+
+---
+
+## 1. Como testar localmente
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra `http://localhost:8000/`. Todos os caminhos são relativos, então a página funciona em qualquer pasta.
+
+## 2. Configuração (`assets/js/config.js`)
+
+| Chave | O que é | Valor atual |
+|---|---|---|
+| `endpoint` | URL do back-end que recebe os cadastros. `"mock"` simula as respostas | `"mock"` · `[PREENCHER]` |
+| `evento` | identificador enviado no campo `evento` | `"inclusive-cinema-2026"` |
+| `sessoes` | uma entrada por sessão, com a data `AAAA-MM-DD` como chave: `filme`, `inicio` (data e hora com fuso), `esgotada` e `youtubeId` (só o ID do vídeo convite) | 12/12 Papaya e 19/12 Nosso Segredo, nenhuma esgotada, sem vídeo |
+| `icomUrl` | link do atendimento em Libras pelo iCom | `""` · `[PREENCHER]` |
+| `gtmId` | ID do Google Tag Manager (`GTM-XXXXXXX`). Vazio = sem analytics | `""` · `[PREENCHER]` |
+| `inscricoesAbertas` | `false` esconde os botões de cadastro e o formulário e mostra "O cadastro está encerrado." | `true` |
+| `hoje` | só para testes: simula outra data e hora | `""` |
+
+### Sessões automáticas
+
+Os cards de programação, o destaque da abertura e as opções do formulário estão no HTML com o atributo `data-sessao="AAAA-MM-DD"`. O `principal.js` cruza com o `config.js`:
+
+- quando chega o `inicio` de uma sessão, ela some da programação, do destaque e do formulário, e a seguinte vira **"Próxima sessão"** (destaque na abertura e borda verde no card);
+- `esgotada: true` mostra "Vagas esgotadas" no card e no destaque, esconde o botão de cadastro dela e desativa a opção no formulário;
+- sem nenhuma sessão pela frente, a programação mostra "As sessões do Inclusive Cinema 2026 terminaram" e o formulário dá lugar ao mesmo aviso;
+- no formulário, com uma única sessão disponível, ela já vem marcada; com `?sessao=AAAA-MM-DD` na URL, a sessão pedida vem marcada (os botões "Cadastrar para esta sessão" usam isso).
+
+Por decisão de 04/12/2026, as sessões já realizadas (28/11 e 05/12) não aparecem na página. Para incluir uma sessão nova: acrescente a entrada em `sessoes`, um card em `index.html` (`.sessao`), um bloco de destaque (`.destaque`) e uma opção em `cadastro/index.html` (`.opcao-sessao`), copiando os existentes.
+
+### Modo de teste
+
+Com `endpoint: "mock"`, o formulário não envia nada: espera 1,2 segundo e devolve a resposta escolhida na URL. O JSON que seria enviado aparece no console (`[mock] dados enviados`).
+
+| URL | Resposta simulada |
+|---|---|
+| `cadastro/` ou `cadastro/?simular=ok` | 201 · cadastro recebido |
+| `cadastro/?simular=esgotado` | 410 · a primeira sessão marcada esgotou (se houver outra livre, o formulário continua para escolher outra) |
+| `cadastro/?simular=invalido` | 422 · erro de validação no e-mail, vindo do servidor |
+| `cadastro/?simular=erro` | 500 · falha (o formulário continua preenchido) |
+
+Para testar a troca de sessões, use `?hoje=` em qualquer página, por exemplo `?hoje=2026-12-12T11:00:00-03:00` (Papaya sai, Nosso Segredo vira a próxima) ou `?hoje=2026-12-19T11:00:00-03:00` (aviso de encerramento). Dá para combinar: `cadastro/?simular=esgotado&hoje=2026-12-08T10:00:00-03:00`.
+
+## 3. Contrato com o back-end (para a equipe de desenvolvimento)
+
+`POST {config.endpoint}` · `Content-Type: application/json`
+
+```json
+{
+  "evento": "inclusive-cinema-2026",
+  "nome": "Maria da Silva",
+  "email": "maria@exemplo.com.br",
+  "telefone": "11999999999",
+  "sessoes": ["2026-12-12", "2026-12-19"],
+  "recursos": ["ad", "lse", "libras"],
+  "como_soube": "instagram",
+  "consentimento_lgpd": true,
+  "aceite_novidades": false,
+  "origem": "lp-inclusive-cinema",
+  "enviado_em": "2026-12-06T14:03:00-03:00"
+}
+```
+
+O exemplo é fictício e serve só para mostrar o formato.
+
+**Campos:**
+
+- `telefone`: **opcional**. Vai só com números, ou `""` quando não preenchido.
+- `sessoes`: uma ou mais datas `AAAA-MM-DD`, só de sessões futuras e não esgotadas.
+- `recursos`: um ou mais entre `ad`, `lse`, `libras`. Quando a pessoa marca "Não preciso de recursos de acessibilidade", vai `["nenhum"]`.
+- `como_soube`: `instagram`, `whatsapp`, `email`, `site_espaco_petrobras`, `instituicao`, `indicacao`, `outro` ou `""` (não respondido).
+- `consentimento_lgpd`: sempre `true` (o formulário não envia sem ele).
+- `aceite_novidades`: `true` só se a pessoa marcou a caixa opcional de novidades.
+- `enviado_em`: data e hora do navegador, em ISO 8601 com o fuso da pessoa.
+- Não há CPF (decisão de minimização de dados).
+- **Anti-spam:** campo-armadilha escondido (`site`). Se vier preenchido, o front-end mostra "Cadastro recebido!" e **não envia nada**. Não há CAPTCHA visual.
+
+**Respostas esperadas:**
+
+| Status | Corpo | O que a página faz |
+|---|---|---|
+| `201` | `{"status":"ok"}` | mostra "Cadastro recebido!" com o e-mail e as sessões escolhidas |
+| `410` | `{"status":"esgotado","sessoes":["2026-12-12"]}` | diz quais sessões esgotaram, desmarca e desativa essas opções; se houver outra sessão livre, o formulário continua para a pessoa escolher outra |
+| `422` | `{"status":"invalido","campos":{"email":"mensagem"}}` | volta ao formulário e mostra as mensagens no resumo de erros, ligadas aos campos |
+| qualquer outro, ou falha de rede | — | mostra o erro genérico, com o formulário ainda preenchido |
+
+- No `422`, as chaves de `campos` usam os nomes do JSON (`nome`, `email`, `telefone`, `sessoes`, `recursos`, `consentimento_lgpd`). As mensagens aparecem para a pessoa exatamente como vierem: escreva em português claro, dizendo o que fazer.
+- **Mesmo e-mail na mesma sessão:** tratar como `201` (idempotente), sem duplicar o cadastro `[CONFIRMAR com o desenvolvedor]`.
+- **Responsabilidade do back-end:** gravar o cadastro, controlar as vagas por sessão (se houver limite), enviar o e-mail de confirmação e respeitar o prazo de guarda do aviso de privacidade.
+
+### E-mail de confirmação
+
+Proposta no Anexo D do `CLAUDE.md` `[CONFIRMAR]`. Envie em texto real, com versão em texto simples, uma coluna, corpo com pelo menos 14 px e links descritivos. Para os logos, use os PNG de `assets/img/logos/` (funcionam melhor que WebP em clientes de e-mail), com texto alternativo.
+
+## 4. Estrutura
+
+```
+├── index.html                  # página principal
+├── cadastro/index.html         # formulário de cadastro
+├── privacidade/index.html      # aviso de privacidade (rascunho, revisão jurídica pendente)
+├── acessibilidade/index.html   # declaração de acessibilidade
+├── assets/
+│   ├── css/estilos.css         # tema claro (cores do site do Espaço Petrobras)
+│   ├── js/config.js            # configuração (seção 2)
+│   ├── js/principal.js         # sessões automáticas, menu, vídeo em janela, cadastro aberto/encerrado, iCom, âncoras, GTM
+│   ├── js/inscricao.js         # sessões no formulário, validação, envio, estados, modo de teste
+│   ├── js/barra-acessibilidade.js  # barra da Iguale Digital e painel "Acessibilidade" (igual ao de Crime Sem Castigo)
+│   ├── img/logos/              # Espaço Petrobras (horizontal, horizontal branco, empilhado), régua Rouanet (P&B e cor), Iguale
+│   ├── img/icones/             # AD, LSE e Libras (oficiais, usados como máscara), cadeira de rodas, acessibilidade
+│   └── img/og/                 # imagem de compartilhamento 1200×630 (provisória)
+├── id_a11y/id_a11y.css         # modos de contraste e opções do painel
+├── materiais/                  # insumos recebidos (release, logos, régua). Não publicar
+├── CLAUDE.md                   # instruções do projeto
+└── LEIA-PRIMEIRO.md            # guia do kit inicial
+```
+
+A pasta `referencia/` do kit inicial (código de Crime Sem Castigo) não foi incluída no repositório: o código está em `iguale/lp-crimesemcastigo`, e o próprio kit diz que ela pode ser apagada depois da montagem.
+
+### Identidade visual
+
+Paleta e regras na seção 4 do `CLAUDE.md`. Escolhas feitas na montagem:
+
+- **Verde como texto sobre o cinza-claro:** o verde Petrobras (`#008542`) dá 4,3:1 sobre `#F2F3F5` e reprova em texto comum. Para texto verde sobre o fundo (sobretítulos), a página usa `--verde-escuro` `#006B35` (6,0:1). O verde Petrobras fica em fundos com texto branco (4,7:1), bordas e ícones.
+- **Botões:** amarelo `#FDC82F` sempre com texto escuro `#212326` (10,1:1); secundários brancos com borda verde.
+- **Classificação indicativa:** cores oficiais com a cor de texto que passa no contraste: 10 anos azul `#0072B9` com branco (5,1:1); 14 anos laranja `#E67824` com texto escuro (5,3:1). O CSS já tem L, 12, 16 e 18. O número do selo fica escondido do leitor de tela; a idade aparece sempre em texto ao lado.
+- **Marcadores `[PREENCHER]`:** caixa amarela tracejada com texto marrom (7,6:1), para chamar atenção sem confundir com o conteúdo.
+- **Logos do Espaço Petrobras:** horizontal (do kit) no cabeçalho; empilhado na seção "Sobre" (gerado a partir do JPG do Drive, com o fundo branco tirado); versão branca do horizontal no rodapé escuro, gerada a partir do original (`[PREENCHER: versão negativa oficial]`). Nos modos alto contraste e preto e amarelo, o logo vira branco automaticamente.
+- **Régua:** a oficial em preto e branco, como enviada, numa faixa com o mesmo cinza do fundo da imagem (`#F7F7F7`). A versão colorida também está no repositório, caso o manual peça cor.
+- **Fonte:** Inter em tudo. A pilha de títulos já começa por "Petrobras Sans": quando os arquivos chegarem, basta acrescentar o `@font-face`.
+- **Imagem de compartilhamento:** `og-inclusive-cinema-1200x630.jpg`, montagem provisória só com texto e o logo do cinema, para o link não ficar sem imagem. Trocar pela arte de divulgação quando houver.
+
+## 5. Pendências (`[PREENCHER]` e `[CONFIRMAR]`)
+
+Todos os marcadores aparecem na página, com borda tracejada, até serem trocados.
+
+| Marcador | Onde trocar | Quem envia |
+|---|---|---|
+| Cartaz de Papaya e de Nosso Segredo (e texto alternativo de cada um) | `index.html`, `.sessao__cartaz` (trocar a caixa por `<picture>` com WebP + JPG em `assets/img/filmes/`) | distribuidoras/produtoras; texto alternativo: Iguale |
+| Elenco principal de cada filme | `index.html`, `.sessao__elenco` | distribuidoras/produtoras |
+| Classificação de Nosso Segredo (14 anos, a confirmar) | `index.html` (destaque, card e dúvidas) e `cadastro/index.html` | distribuidora |
+| Horário de retirada dos ingressos: 10h30 (release) ou 10h (vídeo convite de Papaya) | `index.html` ("Como participar", dúvidas), `cadastro/index.html` (quadro), `assets/js/inscricao.js` (mensagem de ok) | cliente |
+| Se o cadastro garante lugar e se há limite de vagas por sessão | `index.html`, "Como participar" | cliente |
+| ID do vídeo convite de Papaya e descrição visual do vídeo (com a autodescrição do intérprete) | `assets/js/config.js` → `sessoes["2026-12-12"].youtubeId`; `index.html`, janela `#video-papaya` | Iguale |
+| Vídeo convite de Nosso Segredo, se houver (hoje não há botão para ele) | copiar a janela `#video-papaya` | Iguale |
+| Sala de cada sessão, capacidade, espaços para cadeira de rodas | `index.html`, "Local" e dúvidas | cliente |
+| Acesso, banheiro acessível e elevador; linhas de ônibus mais próximas | `index.html`, "Local" | cliente |
+| Recepção ou atendimento em Libras no local; bate-papo depois de alguma sessão | `index.html`, "Acessibilidade nas sessões" | Iguale e cliente |
+| Aprovação dos textos "Sobre" | `index.html`, "Sobre" | cliente |
+| Papel da Iguale e crédito | `index.html`, rodapé | Iguale e cliente |
+| Logos do Espaço Petrobras em SVG e versão negativa oficial | `assets/img/logos/` | cliente |
+| Petrobras Sans (arquivos e autorização) | `assets/css/estilos.css` (`@font-face`) | cliente |
+| Régua Rouanet em vetor (SVG/PDF) ou PNG de 3200 px e manual de aplicação | `assets/img/logos/regua-rouanet-*` | cliente |
+| Controlador dos dados, compartilhamento, prazo de guarda e contato do encarregado | `privacidade/index.html` | jurídico |
+| Revisão do aceite e do aviso de privacidade | `cadastro/index.html` (aceite), `privacidade/index.html` | jurídico |
+| Contato para dúvidas (e-mail e/ou WhatsApp) | `index.html` (Contato), `acessibilidade/index.html`, `assets/js/inscricao.js` (constante `CONTATO`) | cliente |
+| Link do iCom; ID do Google Tag Manager | `assets/js/config.js` | Iguale |
+| Endpoint do back-end | `assets/js/config.js` | desenvolvedor |
+| Endereço final da página | `canonical`, `og:url`, `og:image` nas quatro páginas | Iguale e cliente |
+| Favicon | `<head>` das quatro páginas (linha comentada) | Iguale |
+| Arte de compartilhamento definitiva | `assets/img/og/` | Iguale |
+| Texto final do e-mail de confirmação | `CLAUDE.md`, Anexo D → back-end | Iguale |
+| Resultado dos testes com NVDA e VoiceOver | `acessibilidade/index.html` | Iguale |
+
+## 6. Testes feitos
+
+Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas quatro páginas (94 verificações automáticas, todas passando):
+
+- **axe** (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas): 0 violações nas quatro páginas, em cada um dos seis modos de contraste, com as opções do painel ligadas (espaçamento, fonte legível, guia de leitura, destaque de links) e no formulário com os erros à mostra.
+- **Reflow:** sem rolagem horizontal em 320, 375, 640 (equivale a 1280 px com zoom de 200%), 768, 1024, 1280 e 1440 px.
+- **Sessões automáticas:** em 08/12, duas sessões com Papaya como próxima; em 12/12 às 11h, Papaya sai e Nosso Segredo vira a próxima (programação, destaque e formulário); em 19/12 às 11h, aviso de encerramento na página e no cadastro; `?sessao=` marca a sessão pedida.
+- **Formulário:** envio vazio (resumo com foco e 5 erros, `aria-invalid`, `aria-describedby`, link do resumo leva ao campo), regra "Não preciso" nos dois sentidos, telefone opcional mas validado se preenchido, botão "Enviando…" desabilitado, estados ok, esgotado (com outra sessão livre), inválido (422) e erro, e o JSON conferido contra o contrato (sem CPF).
+- **Configuração:** `inscricoesAbertas: false`, `esgotada: true`, `icomUrl`, `youtubeId` (o `iframe` do `youtube-nocookie.com` só aparece depois do clique; Esc e "Fechar" devolvem o foco ao botão e param o vídeo).
+- **Âncoras e teclado:** `#programacao`, `#como-participar` e `#duvidas` abertas pelo endereço param no lugar certo no celular; menu do celular com `aria-expanded` e Esc.
+- **Terminologia:** nenhuma ocorrência de "deficiente", "portador", "pessoas especiais", "linguagem de sinais", "MovieReading" ou "casa abre".
+- **Revisão visual:** computador, celular, cadastro e alto contraste.
+
+**Ainda falta fazer (manual):** Lighthouse, NVDA ou VoiceOver, e teste em celulares reais, incluindo o widget do VLibras (que é de terceiros e foi bloqueado nos testes automáticos).
