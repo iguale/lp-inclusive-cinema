@@ -24,9 +24,9 @@
   var avisoRecursos = document.getElementById("aviso-recursos");
   var CONTATO = '<span class="marcador">[PREENCHER: contato]</span>';
   var sessoesConfig = config.sessoes || {};
-  // Endereço da página principal, relativo a esta (o link "Voltar" do topo já o tem)
+  // Endereço da página principal, relativo a esta (data-raiz do <form>, ou o link "Voltar" do topo)
   var voltar = document.querySelector("a.voltar");
-  var RAIZ = voltar ? voltar.getAttribute("href") : "../";
+  var RAIZ = form.getAttribute("data-raiz") || (voltar ? voltar.getAttribute("href") : "../");
 
   function $(id) { return document.getElementById(id); }
   function soNumeros(v) { return (v || "").replace(/\D/g, ""); }
