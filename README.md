@@ -176,6 +176,7 @@ Proposta no Anexo D do `CLAUDE.md` `[CONFIRMAR]`. Envie em texto real, com vers�
 ├── acessibilidade/index.html   # declaração de acessibilidade
 ├── assets/
 │   ├── css/estilos.css         # tema claro (cores do site do Espaço Petrobras)
+│   ├── fonts/                  # Petrobras Sans (Regular, Bold, ExtraBold), arquivos originais do site do cinema
 │   ├── js/config.js            # configuração (seção 2)
 │   ├── js/principal.js         # sessões automáticas, menu, vídeo em janela, cadastro aberto/encerrado, iCom, âncoras, GTM
 │   ├── js/inscricao.js         # sessões no formulário, validação, envio, estados, modo de teste
@@ -201,7 +202,7 @@ Paleta e regras na seção 4 do `CLAUDE.md`. Escolhas feitas na montagem:
 - **Marcadores `[PREENCHER]`:** caixa amarela tracejada com texto marrom (7,6:1), para chamar atenção sem confundir com o conteúdo.
 - **Logos do Espaço Petrobras:** horizontal (do kit) no cabeçalho; empilhado na seção "Sobre" (gerado a partir do JPG do Drive, com o fundo branco tirado); versão branca do horizontal no rodapé escuro, gerada a partir do original (`[PREENCHER: versão negativa oficial]`). Nos modos alto contraste e preto e amarelo, o logo vira branco automaticamente.
 - **Régua:** a oficial em preto e branco, como enviada, numa faixa com o mesmo cinza do fundo da imagem (`#F7F7F7`). A versão colorida também está no repositório, caso o manual peça cor.
-- **Fonte:** Inter em tudo. A pilha de títulos já começa por "Petrobras Sans": quando os arquivos chegarem, basta acrescentar o `@font-face`.
+- **Fonte:** Petrobras Sans, a mesma do site do Espaço Petrobras de Cinema (decisão de 04/12/2026: usar as fontes do cliente sempre que ficar bom). Arquivos `.ttf` originais em `assets/fonts/` (Regular 400, Bold 700, ExtraBold 800), baixados do site do cinema e **sem conversão nem recorte**: a licença proíbe modificá-los sem autorização por escrito da Petrobras. O site usa a Light no corpo; aqui o corpo fica na Regular, mais legível em tela e com baixa visão. Inter fica como reserva (Google Fonts) e cobre a seta "←", que não existe na Petrobras Sans. A opção "Fonte mais legível" do painel continua trocando tudo pela Atkinson Hyperlegible. **Publique a pasta `assets/fonts/`.** Autorização de uso da fonte nesta página: `[CONFIRMAR com o cliente]`.
 - **Imagem de compartilhamento:** `og-inclusive-cinema-1200x630.jpg`, montagem provisória só com texto e o logo do cinema, para o link não ficar sem imagem. Trocar pela arte de divulgação quando houver.
 
 ## 5. Pendências (`[PREENCHER]` e `[CONFIRMAR]`)
@@ -222,7 +223,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Aprovação dos textos "Sobre" | `index.html`, "Sobre" | cliente |
 | Papel da Iguale e crédito | `index.html`, rodapé | Iguale e cliente |
 | Logos do Espaço Petrobras em SVG e versão negativa oficial | `assets/img/logos/` | cliente |
-| Petrobras Sans (arquivos e autorização) | `assets/css/estilos.css` (`@font-face`) | cliente |
+| Petrobras Sans: autorização de uso nesta página (os arquivos já estão em `assets/fonts/`) | `assets/css/estilos.css` (`@font-face`) | cliente |
 | Régua Rouanet em vetor (SVG/PDF) ou PNG de 3200 px e manual de aplicação | `assets/img/logos/regua-rouanet-*` | cliente |
 | Controlador dos dados, compartilhamento, prazo de guarda e contato do encarregado | `privacidade/index.html` | jurídico |
 | Revisão do aceite e do aviso de privacidade | `cadastro/index.html` (aceite), `privacidade/index.html` | jurídico |

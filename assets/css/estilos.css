@@ -5,6 +5,16 @@
    e sobrescrevem tudo. Contrastes conferidos (WCAG) ao lado de cada cor.
    ========================================================================== */
 
+/* Petrobras Sans, a fonte do site do Espaço Petrobras de Cinema (lá: Light no corpo,
+   ExtraBold nos títulos, Bold nos botões). Arquivos .ttf originais, sem conversão nem recorte:
+   a licença proíbe modificá-los sem autorização por escrito da Petrobras. Autorização de uso
+   nesta página: [CONFIRMAR] (README, pendências). Não usamos a Light: no corpo, ela afina
+   demais o traço e piora a leitura; o corpo fica na Regular. A seta ← não existe na fonte e
+   sai da fonte seguinte da lista. */
+@font-face { font-family: "Petrobras Sans"; src: url("../fonts/PetrobrasSans_Rg.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Petrobras Sans"; src: url("../fonts/PetrobrasSans_Bd.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Petrobras Sans"; src: url("../fonts/PetrobrasSans_XBd.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+
 :root {
   --fundo: #F2F3F5;            /* texto --texto sobre ele: 14,2:1 */
   --branco: #FFFFFF;
@@ -31,8 +41,8 @@
   --foco: #212326;
   --foco-halo: #FDC82F;
 
-  /* Petrobras Sans entra na frente quando o cliente enviar os arquivos (README, pendências) */
-  --fonte-corpo: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Inter (Google Fonts) fica de reserva, caso a Petrobras Sans não carregue */
+  --fonte-corpo: "Petrobras Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --fonte-titulo: "Petrobras Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --largura: 72rem;

@@ -27,6 +27,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | CPF | **não coletar** |
 | Telefone | **opcional** (validado só se preenchido) |
 | Horário de retirada dos ingressos | **a partir das 10h** (confirmado em 04/12/2026, como no vídeo convite de Papaya; o release dizia 10h30) |
+| Fonte | **Petrobras Sans**, a do site do cinema, sempre que ficar bom (04/12/2026); corpo em Regular, não Light |
 | Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
@@ -68,7 +69,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
   - seção Local com metrô e ônibus (é o mesmo cinema);
   - README com checklist de publicação e a bateria de testes.
 - **Não reaproveitar:** bloco do MovieReading (QR Code, download, dicas, `qrcode-generator`), cartaz em camadas, título em Braille, regra do raio, paleta sépia, régua da Lei Paulo Gustavo, campos `necessidades` e `cpf`.
-- **Fontes:** Inter (Google Fonts) no corpo. Títulos em **Petrobras Sans** só se o cliente enviar os arquivos e autorizar o uso (`[PREENCHER: arquivos da Petrobras Sans]`); até lá, Inter também nos títulos, em peso forte.
+- **Fontes:** **Petrobras Sans**, a do site do Espaço Petrobras de Cinema, em títulos (ExtraBold), botões (Bold) e corpo (Regular, não a Light do site, por legibilidade). Decisão de 04/12/2026: usar as fontes do cliente sempre que possível e ficar bom, não como regra. Arquivos `.ttf` originais em `assets/fonts/`, sem conversão nem recorte (a licença proíbe modificar sem autorização da Petrobras). Inter fica como reserva. Autorização de uso nesta página: `[CONFIRMAR com o cliente]`.
 - **Analytics:** Google Tag Manager só se `gtmId` estiver preenchido. `[PREENCHER: ID]`.
 
 ## 3. Estrutura de pastas
@@ -279,7 +280,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |
 | Acessibilidade do local; linhas de ônibus | dados do cinema | cliente |
 | Logos do Espaço Petrobras em SVG e negativo | arquivos | cliente |
-| Petrobras Sans | arquivos e autorização | cliente |
+| Petrobras Sans | autorização de uso (arquivos já no projeto) | cliente |
 | Régua Rouanet em vetor e manual | arquivos | cliente |
 | Aprovação dos textos "Sobre" | revisão | cliente |
 | Controlador, encarregado e prazo de guarda (LGPD) | dados jurídicos | jurídico |
