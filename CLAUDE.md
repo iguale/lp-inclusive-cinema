@@ -20,7 +20,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 |---|---|
 | Papel do cadastro | **cadastro para a sessão, com uma página de cadastro para cada sessão** (`cadastro/papaya/`, `cadastro/nosso-segredo/`); `cadastro/` é a escolha do filme. Para ir a mais de uma sessão, a pessoa faz um cadastro em cada página. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). **O cadastro garante o lugar, e há limite de vagas** por sessão (confirmado em 04/12/2026); capacidade de cada sessão: `[PREENCHER]` |
 | Página de Papaya independente | **por enquanto, `cadastro/papaya/` funciona como página independente, sem vínculo com a LP** (04/12/2026). Já ocultos: cabeçalho (logo e menu), atalho "Ir para o menu", link "Voltar para a página do Inclusive Cinema" e link "Cancelar e voltar". Outros itens podem ser ocultados a pedido. Tudo fica comentado no HTML com a etiqueta `OCULTO-TEMPORARIO`: para voltar, procure a etiqueta e descomente |
-| Caixa 2: autorização do dado de recursos | **nas páginas de Papaya e de Nosso Segredo** (04/12/2026): caixa `consentimento_recursos` logo depois dos recursos, que só aparece quando a pessoa marca AD, LSE ou Libras e então é obrigatória. Sem JavaScript, fica sempre visível; o texto começa com "Se indiquei algum recurso…" para funcionar nos dois casos. Texto `[CONFIRMAR com o jurídico]` |
+| Caixa 2 (autorização do dado de recursos) | **não existe mais** (decidido em 04/12/2026, depois de ter sido feita). O formulário tem só o aceite de LGPD; o JSON não tem `consentimento_recursos` |
 | Nome da legenda | **"legenda para surdos e ensurdecidos (LSE)"** em todo o site (confirmado em 04/12/2026). Não usar "legendas descritivas" |
 | Caixa "Receber novidades" | **retirada por enquanto** (04/12/2026); o JSON manda `aceite_novidades: false` |
 | Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
@@ -211,7 +211,6 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco de cada filme: `[P
 | Telefone com DDD (`telefone`) | tel | opcional (seção 0), sem "(opcional)" no rótulo; envia só números |
 | Sessão (`sessoes`) | campo escondido | a data da sessão da página (`<form data-sessao>`); o JSON continua com a lista `sessoes`, com um item |
 | Quais recursos de acessibilidade você vai utilizar?* (`recursos`) | `fieldset` de checkboxes | Audiodescrição (AD) · Legenda para surdos e ensurdecidos (LSE) · Libras · Não preciso de recursos de acessibilidade; mesma regra de exclusão e `aria-live` do projeto anterior |
-| Autorização do dado de recursos (`consentimento_recursos`, Caixa 2) | checkbox | logo depois dos recursos; só aparece com AD, LSE ou Libras marcados e então é obrigatória (seção 0) |
 | Como você soube? (`como_soube`) | select, opcional, sem "(opcional)" no rótulo | Instagram · WhatsApp · E-mail · Site do Espaço Petrobras · Instituição ou associação · Indicação · Outro |
 | Aceite de LGPD* (`consentimento_lgpd`) | checkbox | texto do Anexo C, com link para `privacidade/` |
 | Receber novidades (`aceite_novidades`) | **retirada por enquanto** (seção 0) | o envio manda `false`. Texto, se voltar: "Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema." |
@@ -235,7 +234,6 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco de cada filme: `[P
   "recursos": ["ad", "lse", "libras"],
   "como_soube": "instagram",
   "consentimento_lgpd": true,
-  "consentimento_recursos": true,
   "aceite_novidades": false,
   "origem": "lp-inclusive-cinema",
   "enviado_em": "2026-12-06T14:03:00-03:00"
