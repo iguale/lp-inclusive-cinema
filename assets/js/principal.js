@@ -64,10 +64,33 @@
       }
     });
 
-    // Nenhuma sessão pela frente: troca a programação pelo aviso de encerramento
-    var semSessoes = cards.length > 0 && !proxima;
+    // Página de escolha do cadastro (cadastro/): cada sessão leva à sua página
+    document.querySelectorAll(".escolha[data-sessao]").forEach(function (item) {
+      var data = item.getAttribute("data-sessao");
+      if (!sessoesConfig[data] || passou(data)) { item.hidden = true; return; }
+      if (esgotada(data)) {
+        item.classList.add("escolha--esgotada");
+        item.querySelectorAll("[data-esgotada-aviso]").forEach(function (el) { el.hidden = false; });
+        item.querySelectorAll("[data-sessao-cadastro]").forEach(function (el) { el.hidden = true; });
+      }
+    });
+
+    // Nenhuma sessão pela frente: troca a programação (ou a escolha) pelo aviso de encerramento
+    var semSessoes = !Object.keys(sessoesConfig).some(function (d) { return !passou(d); });
     document.querySelectorAll("[data-com-sessoes]").forEach(function (el) { el.hidden = semSessoes; });
     document.querySelectorAll("[data-sem-sessoes]").forEach(function (el) { el.hidden = !semSessoes; });
+  }
+
+  /* ---------- Links antigos (cadastro/?sessao=AAAA-MM-DD) levam à página da sessão ---------- */
+  function redirecionarSessaoAntiga() {
+    var params = new URLSearchParams(location.search);
+    var pedida = params.get("sessao");
+    if (!pedida) return;
+    var link = document.querySelector('.escolha[data-sessao="' + pedida.replace(/[^0-9-]/g, "") + '"] a[data-sessao-cadastro]');
+    if (!link) return;
+    params.delete("sessao");
+    var resto = params.toString();
+    location.replace(link.getAttribute("href") + (resto ? "?" + resto : "") + location.hash);
   }
 
   /* ---------- Menu no celular ---------- */
@@ -220,6 +243,7 @@
   }
 
   function iniciar() {
+    redirecionarSessaoAntiga();
     iniciarSessoes();
     iniciarMenu();
     iniciarVideos();

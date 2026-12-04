@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastro · Inclusive Cinema · Espaço Petrobras de Cinema</title>
+  <title>Cadastro: escolha a sessão · Inclusive Cinema · Espaço Petrobras de Cinema</title>
   <meta name="description" content="Faça seu cadastro gratuito para as sessões acessíveis do Inclusive Cinema, aos sábados, às 11h, no Espaço Petrobras de Cinema, com audiodescrição, legenda para surdos e ensurdecidos e janela de Libras.">
   <link rel="canonical" href="https://iguale.com.br/inclusivecinema/cadastro/">
   <meta name="theme-color" content="#F2F3F5">
@@ -25,7 +25,6 @@
   <script src="../assets/js/config.js"></script>
   <script src="../assets/js/barra-acessibilidade.js"></script>
   <script src="../assets/js/principal.js" defer></script>
-  <script src="../assets/js/inscricao.js" defer></script>
 </head>
 <body>
   <div id="topo" class="barra-a11y" role="region" aria-label="Barra de acessibilidade">
@@ -71,127 +70,32 @@
     <div data-cadastro-encerrado hidden>
       <p class="aviso-encerradas">O cadastro está encerrado.</p>
     </div>
-    <div data-sem-sessoes-cadastro hidden>
+    <div data-sem-sessoes hidden>
       <p class="aviso-encerradas">As sessões do Inclusive Cinema 2026 terminaram. Obrigado pelo interesse!</p>
     </div>
 
     <div data-cadastro-aberto>
-      <p>Faça o seu cadastro gratuito para garantir o seu lugar. Cada pessoa faz o próprio cadastro, e você recebe um e-mail de confirmação.</p>
-      <p class="obrigatorios">Campos marcados com <span aria-hidden="true">*</span><span class="visualmente-oculto">asterisco</span> são obrigatórios.</p>
-
-      <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" hidden>
-        <h2 id="resumo-titulo">Corrija os campos abaixo</h2>
-        <ul></ul>
+      <div data-com-sessoes>
+        <p>A entrada é gratuita, com cadastro prévio. Cada sessão tem o seu próprio cadastro: escolha o filme abaixo. Para ir a mais de uma sessão, faça o cadastro de cada uma.</p>
+        <ul class="escolhas">
+        <li class="escolha" data-sessao="2026-12-12">
+          <h2 class="escolha__filme" id="escolha-papaya">Papaya</h2>
+          <p class="escolha__data"><time datetime="2026-12-12T11:00-03:00">Sábado, 12 de dezembro, às 11h</time></p>
+          <p class="escolha__ficha">Animação infantil · 1h15 · direção de Priscilla Kellen</p>
+          <p class="escolha__classificacao"><span class="classificacao classificacao--10" aria-hidden="true">10</span>Classificação indicativa: 10 anos</p>
+          <p class="escolha__esgotada" data-esgotada-aviso hidden>Vagas esgotadas para esta sessão.</p>
+          <a class="botao botao--primario" href="papaya/" data-sessao-cadastro>Fazer cadastro<span class="visualmente-oculto"> para Papaya, 12 de dezembro</span></a>
+        </li>
+        <li class="escolha" data-sessao="2026-12-19">
+          <h2 class="escolha__filme" id="escolha-nosso-segredo">Nosso Segredo</h2>
+          <p class="escolha__data"><time datetime="2026-12-19T11:00-03:00">Sábado, 19 de dezembro, às 11h</time></p>
+          <p class="escolha__ficha">Drama · 1h48 · direção de Grace Passô</p>
+          <p class="escolha__classificacao"><span class="classificacao classificacao--14" aria-hidden="true">14</span>Classificação indicativa: 14 anos <span class="marcador">[CONFIRMAR: classificação]</span></p>
+          <p class="escolha__esgotada" data-esgotada-aviso hidden>Vagas esgotadas para esta sessão.</p>
+          <a class="botao botao--primario" href="nosso-segredo/" data-sessao-cadastro>Fazer cadastro<span class="visualmente-oculto"> para Nosso Segredo, 19 de dezembro</span></a>
+        </li>
+        </ul>
       </div>
-
-      <div id="estado" class="estado" hidden></div>
-
-      <form id="formulario" class="formulario" action="#" method="post" novalidate>
-        <fieldset class="grupo" id="grupo-sessoes">
-          <legend>Em quais sessões você vai? <span aria-hidden="true">*</span><span class="visualmente-oculto">(obrigatório)</span></legend>
-          <span class="campo__dica" id="dica-sessoes">Marque uma ou mais sessões. Todas são aos sábados, às 11h.</span>
-          <div class="opcao opcao-sessao" data-sessao="2026-12-12">
-            <input type="checkbox" id="sessao-2026-12-12" name="sessoes" value="2026-12-12" aria-describedby="dica-sessoes">
-            <label for="sessao-2026-12-12">
-              <span class="opcao-sessao__filme">Papaya</span>
-              <span class="opcao-sessao__detalhe">Sábado, 12 de dezembro, às 11h · animação infantil · classificação indicativa: 10 anos</span>
-              <span class="opcao-sessao__esgotada" data-esgotada-aviso hidden>Vagas esgotadas</span>
-            </label>
-          </div>
-          <div class="opcao opcao-sessao" data-sessao="2026-12-19">
-            <input type="checkbox" id="sessao-2026-12-19" name="sessoes" value="2026-12-19" aria-describedby="dica-sessoes">
-            <label for="sessao-2026-12-19">
-              <span class="opcao-sessao__filme">Nosso Segredo</span>
-              <span class="opcao-sessao__detalhe">Sábado, 19 de dezembro, às 11h · drama · classificação indicativa: 14 anos <span class="marcador">[CONFIRMAR: classificação]</span></span>
-              <span class="opcao-sessao__esgotada" data-esgotada-aviso hidden>Vagas esgotadas</span>
-            </label>
-          </div>
-          <p class="erro-campo" id="erro-sessoes" hidden></p>
-        </fieldset>
-
-        <div class="campo">
-          <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
-          <input type="text" id="nome" name="nome" autocomplete="name" required>
-          <p class="erro-campo" id="erro-nome" hidden></p>
-        </div>
-
-        <div class="campo">
-          <label for="email">E-mail <span aria-hidden="true">*</span></label>
-          <span class="campo__dica" id="dica-email">A confirmação do cadastro chega neste e-mail.</span>
-          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="dica-email" required>
-          <p class="erro-campo" id="erro-email" hidden></p>
-        </div>
-
-        <div class="campo">
-          <label for="telefone">Telefone com DDD (opcional)</label>
-          <span class="campo__dica" id="dica-telefone">Somente números, com DDD.</span>
-          <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" aria-describedby="dica-telefone">
-          <p class="erro-campo" id="erro-telefone" hidden></p>
-        </div>
-
-        <fieldset class="grupo" id="grupo-recursos">
-          <legend>Quais recursos de acessibilidade você vai utilizar? <span aria-hidden="true">*</span><span class="visualmente-oculto">(obrigatório)</span></legend>
-          <span class="campo__dica" id="dica-recursos">Marque pelo menos uma opção. Os recursos estarão abertos para todo o público; a resposta ajuda a equipe a receber você.</span>
-          <div class="opcao"><input type="checkbox" id="recurso-ad" name="recursos" value="ad" aria-describedby="dica-recursos"><label for="recurso-ad">Audiodescrição (AD)</label></div>
-          <div class="opcao"><input type="checkbox" id="recurso-lse" name="recursos" value="lse" aria-describedby="dica-recursos"><label for="recurso-lse">Legenda para surdos e ensurdecidos (LSE)</label></div>
-          <div class="opcao"><input type="checkbox" id="recurso-libras" name="recursos" value="libras" aria-describedby="dica-recursos"><label for="recurso-libras">Libras</label></div>
-          <div class="opcao opcao--destaque"><input type="checkbox" id="recurso-nenhum" name="recursos" value="nenhum" aria-describedby="dica-recursos"><label for="recurso-nenhum">Não preciso de recursos de acessibilidade</label></div>
-          <p class="erro-campo" id="erro-recursos" hidden></p>
-          <p class="visualmente-oculto" id="aviso-recursos" aria-live="polite"></p>
-        </fieldset>
-
-        <div class="campo">
-          <label for="como_soube">Como você soube? (opcional)</label>
-          <select id="como_soube" name="como_soube">
-            <option value="">Selecione uma opção</option>
-            <option value="instagram">Instagram</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="email">E-mail</option>
-            <option value="site_espaco_petrobras">Site do Espaço Petrobras</option>
-            <option value="instituicao">Instituição ou associação</option>
-            <option value="indicacao">Indicação</option>
-            <option value="outro">Outro</option>
-          </select>
-        </div>
-
-        <div class="grupo">
-          <div class="opcao">
-            <input type="checkbox" id="consentimento_lgpd" name="consentimento_lgpd" value="true" required>
-            <label for="consentimento_lgpd">Li e concordo com o <a href="../privacidade/">aviso de privacidade</a> e autorizo o uso dos meus dados (nome, e-mail, telefone, sessões escolhidas e recursos de acessibilidade) para a organização das sessões do Inclusive Cinema e para o envio de informações sobre elas. <span aria-hidden="true">*</span> <span class="marcador">[CONFIRMAR: texto com o jurídico]</span></label>
-          </div>
-          <p class="erro-campo" id="erro-consentimento_lgpd" hidden></p>
-        </div>
-
-        <div class="grupo">
-          <div class="opcao">
-            <input type="checkbox" id="aceite_novidades" name="aceite_novidades" value="true">
-            <label for="aceite_novidades">Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema. (opcional)</label>
-          </div>
-        </div>
-
-        <div class="armadilha" aria-hidden="true">
-          <label for="site">Não preencha este campo</label>
-          <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
-        </div>
-
-        <section class="quadro" aria-labelledby="titulo-informacoes">
-          <h2 id="titulo-informacoes">Informações importantes</h2>
-          <ul>
-            <li>As sessões serão aos sábados, às 11h.</li>
-            <li>No dia, retire o seu ingresso na bilheteria a partir das 10h30. <span class="marcador">[CONFIRMAR: horário de retirada]</span></li>
-            <li>A entrada é gratuita, e o ingresso vem com um voucher de pipoca e refrigerante.</li>
-            <li>Audiodescrição, legenda para surdos e ensurdecidos e janela de Libras estarão abertas na tela e no som da sala, sem aplicativo nem fone.</li>
-            <li>Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP).</li>
-            <li>Você recebe um e-mail confirmando o cadastro. Se não encontrar, confira a caixa de spam.</li>
-          </ul>
-        </section>
-
-        <div class="acoes">
-          <button type="submit" class="botao botao--primario" id="enviar">Enviar cadastro</button>
-          <a class="link-cancelar" href="../">Cancelar e voltar</a>
-        </div>
-        <p class="status-envio" id="status-envio" aria-live="polite"></p>
-      </form>
     </div>
   </main>
 

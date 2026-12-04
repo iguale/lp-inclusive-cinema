@@ -18,11 +18,11 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 
 | Decisão | O que ficou |
 |---|---|
-| Papel do cadastro | **cadastro para a sessão**: a pessoa escolhe a(s) sessão(ões) no formulário. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). Se o cadastro garante lugar e se há limite de vagas: `[CONFIRMAR]` |
+| Papel do cadastro | **cadastro para a sessão, com uma página de cadastro para cada sessão** (`cadastro/papaya/`, `cadastro/nosso-segredo/`); `cadastro/` é a escolha do filme. Para ir a mais de uma sessão, a pessoa faz um cadastro em cada página. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). Se o cadastro garante lugar e se há limite de vagas: `[CONFIRMAR]` |
 | Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
 | CPF | **não coletar** |
 | Telefone | **opcional** (validado só se preenchido) |
-| Endereço do formulário | `cadastro/` |
+| Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto** (com o padrão usado na página):
@@ -72,7 +72,8 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 ```
 /                              # raiz = pasta publicada da LP
 ├── index.html                 # página principal
-├── cadastro/index.html        # formulário
+├── cadastro/index.html        # escolha da sessão
+├── cadastro/<filme>/index.html  # formulário de cada sessão
 ├── privacidade/index.html     # aviso de privacidade (LGPD)
 ├── acessibilidade/index.html  # declaração de acessibilidade da página
 ├── assets/
@@ -192,23 +193,25 @@ Todas às 11h; retirada de ingressos a partir das 10h30. Elenco de cada filme: `
 - Crédito da Iguale fora da régua `[CONFIRMAR]`.
 - "Página desenvolvida pela Iguale Digital" · "Acessibilidade desta página" · "Política de privacidade" · "Voltar ao início da página".
 
-## 6. Página de cadastro (`cadastro/index.html`)
+## 6. Páginas de cadastro (`cadastro/<filme>/index.html`, uma por sessão)
 
-**Topo:** "← Voltar para a página do Inclusive Cinema" · sobretítulo "Inclusive Cinema · Espaço Petrobras de Cinema" · `h1` "Cadastro para as sessões do Inclusive Cinema" · texto conforme a seção 0 · "Campos marcados com * são obrigatórios."
+**Escolha (`cadastro/index.html`):** `h1` "Cadastro para as sessões do Inclusive Cinema", texto "Cada sessão tem o seu próprio cadastro" e um cartão por sessão futura (filme, data, ficha, classificação, botão "Fazer cadastro"). Links antigos `cadastro/?sessao=AAAA-MM-DD` redirecionam para a página da sessão.
+
+**Página da sessão — topo:** "← Voltar para a página do Inclusive Cinema" · sobretítulo "Inclusive Cinema · Espaço Petrobras de Cinema" · `h1` "Cadastro para a sessão de {filme}" · resumo da sessão (data, filme, ficha, classificação, recursos, link "Ver as outras sessões") · texto conforme a seção 0 · "Campos marcados com * são obrigatórios." Se a sessão já começou ou esgotou, o formulário dá lugar ao aviso, com link para as sessões ainda abertas.
 
 | Campo | Tipo | Regras |
 |---|---|---|
 | Nome completo* (`nome`) | text | `autocomplete="name"`, mínimo de 2 palavras |
 | E-mail* (`email`) | email | `autocomplete="email"` |
 | Telefone com DDD (`telefone`) | tel | opcional (seção 0); envia só números |
-| Em quais sessões você vai?* (`sessoes`) | `fieldset` de checkboxes | só as sessões futuras, geradas a partir do `config.js`; pelo menos uma |
+| Sessão (`sessoes`) | campo escondido | a data da sessão da página (`<form data-sessao>`); o JSON continua com a lista `sessoes`, com um item |
 | Quais recursos de acessibilidade você vai utilizar?* (`recursos`) | `fieldset` de checkboxes | Audiodescrição (AD) · Legenda para surdos e ensurdecidos (LSE) · Libras · Não preciso de recursos de acessibilidade; mesma regra de exclusão e `aria-live` do projeto anterior |
 | Como você soube? (`como_soube`) | select, opcional | Instagram · WhatsApp · E-mail · Site do Espaço Petrobras · Instituição ou associação · Indicação · Outro |
 | Aceite de LGPD* (`consentimento_lgpd`) | checkbox | texto do Anexo C, com link para `privacidade/` |
 | Receber novidades (`aceite_novidades`) | checkbox, opcional, desmarcado | "Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema." |
 | (anti-spam) `site` | text escondido | como no projeto anterior. Nada de CAPTCHA visual |
 
-**Quadro "Informações importantes"** (antes do botão): sábados, às 11h; retirada a partir das 10h30 na bilheteria; entrada gratuita com voucher de pipoca e refrigerante; recursos abertos na tela e no som da sala, sem aplicativo; endereço.
+**Quadro "Informações importantes"** (antes do botão): data da sessão, às 11h; retirada a partir das 10h30 na bilheteria; entrada gratuita com voucher de pipoca e refrigerante; recursos abertos na tela e no som da sala, sem aplicativo; endereço.
 
 **Botões:** "Enviar cadastro" e "Cancelar e voltar". Validação, erros e estados iguais aos de `referencia/crime-sem-castigo/` (ok, esgotado, invalido, erro). Mensagem de ok: "Cadastro recebido! Enviamos um e-mail de confirmação para {email}. Se não encontrar, confira a caixa de spam."
 

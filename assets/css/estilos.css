@@ -923,6 +923,40 @@ kbd {
 .opcao-sessao--esgotada { border-style: dashed; background: var(--fundo); }
 .opcao-sessao--esgotada label { cursor: not-allowed; }
 
+/* Página de cada sessão: resumo da sessão escolhida */
+.sessao-resumo {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--verde);
+  border-radius: calc(var(--raio) * 2);
+  background: var(--branco);
+}
+.sessao-resumo p { margin: 0; }
+.sessao-resumo p + p { margin-top: 0.375rem; }
+.sessao-resumo__data { font-weight: 700; color: var(--texto-apoio); }
+.sessao-resumo__filme { font-size: 1.75rem; font-weight: 800; line-height: 1.2; color: var(--texto); }
+.sessao-resumo__ficha { color: var(--texto-apoio); }
+.sessao-resumo__classificacao, .escolha__classificacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-weight: 500; }
+.sessao-resumo__outras { padding-top: 0.5rem; }
+[data-sessao-indisponivel] > * + * { margin-top: 1.25rem; }
+
+/* Página de escolha do cadastro: um cartão por sessão */
+.escolhas { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.escolha {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--linha-forte);
+  border-top: 6px solid var(--verde);
+  border-radius: var(--raio);
+  background: var(--branco);
+}
+.escolha p { margin: 0 0 0.375rem; }
+.pagina-interna .escolha__filme { margin: 0 0 0.25rem; font-size: 1.5rem; }
+.escolha__data { font-weight: 700; color: var(--texto-apoio); }
+.escolha__ficha { color: var(--texto-apoio); }
+.escolha .botao { margin-top: 0.75rem; }
+.escolha__esgotada { display: inline-block; padding: 0.25rem 0.75rem; border: 2px solid var(--texto); border-radius: var(--raio); font-weight: 700; }
+.escolha--esgotada { border-top-style: dashed; background: var(--fundo); }
+
 .erro-campo {
   display: block;
   width: fit-content;

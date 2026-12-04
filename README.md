@@ -5,7 +5,9 @@ Página das sessões acessíveis e gratuitas do **Inclusive Cinema**, aos sábad
 | Página | Endereço provisório `[CONFIRMAR]` |
 |---|---|
 | Principal | `iguale.com.br/inclusivecinema/` |
-| Cadastro | `iguale.com.br/inclusivecinema/cadastro/` |
+| Cadastro: escolha da sessão | `iguale.com.br/inclusivecinema/cadastro/` |
+| Cadastro: Papaya (12/12) | `iguale.com.br/inclusivecinema/cadastro/papaya/` |
+| Cadastro: Nosso Segredo (19/12) | `iguale.com.br/inclusivecinema/cadastro/nosso-segredo/` |
 | Aviso de privacidade | `iguale.com.br/inclusivecinema/privacidade/` |
 | Declaração de acessibilidade | `iguale.com.br/inclusivecinema/acessibilidade/` |
 
@@ -53,7 +55,7 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 **Depois de publicar**
 
 - [ ] Abrir as 4 páginas no ar e conferir que nenhum arquivo dá erro 404.
-- [ ] Testar as âncoras de divulgação, por exemplo `.../inclusivecinema/#programacao` e `.../cadastro/?sessao=2026-12-12` (já marca Papaya).
+- [ ] Testar as âncoras de divulgação, por exemplo `.../inclusivecinema/#programacao` e `.../cadastro/papaya/` e `.../cadastro/nosso-segredo/` (e o link antigo `.../cadastro/?sessao=2026-12-12`, que deve levar à página de Papaya).
 - [ ] Conferir a prévia de compartilhamento (Open Graph) no depurador do Facebook/WhatsApp e no LinkedIn Post Inspector.
 - [ ] Fazer um cadastro real de teste e confirmar a gravação e o e-mail.
 - [ ] Testes manuais que faltam (seção 6): Lighthouse, NVDA ou VoiceOver, celulares reais (incluindo VLibras).
@@ -82,14 +84,16 @@ Abra `http://localhost:8000/`. Todos os caminhos são relativos, então a págin
 
 ### Sessões automáticas
 
-Os cards de programação, o destaque da abertura e as opções do formulário estão no HTML com o atributo `data-sessao="AAAA-MM-DD"`. O `principal.js` cruza com o `config.js`:
+**Cada sessão tem a sua página de cadastro** (decisão de 04/12/2026): `cadastro/papaya/` e `cadastro/nosso-segredo/`, cada uma com o `<form data-sessao="AAAA-MM-DD">` da sua sessão. `cadastro/` é a página de escolha, com um cartão por sessão que leva à página dela. Os botões "Cadastrar para esta sessão" da página principal levam direto à página da sessão; "Fazer cadastro" leva à escolha.
 
-- quando chega o `inicio` de uma sessão, ela some da programação, do destaque e do formulário, e a seguinte vira **"Próxima sessão"** (destaque na abertura e borda verde no card);
-- `esgotada: true` mostra "Vagas esgotadas" no card e no destaque, esconde o botão de cadastro dela e desativa a opção no formulário;
-- sem nenhuma sessão pela frente, a programação mostra "As sessões do Inclusive Cinema 2026 terminaram" e o formulário dá lugar ao mesmo aviso;
-- no formulário, com uma única sessão disponível, ela já vem marcada; com `?sessao=AAAA-MM-DD` na URL, a sessão pedida vem marcada (os botões "Cadastrar para esta sessão" usam isso).
+Os cards de programação, o destaque da abertura, os cartões da escolha e os formulários estão no HTML com o atributo `data-sessao="AAAA-MM-DD"`. O `principal.js` e o `inscricao.js` cruzam com o `config.js`:
 
-Por decisão de 04/12/2026, as sessões já realizadas (28/11 e 05/12) não aparecem na página. Para incluir uma sessão nova: acrescente a entrada em `sessoes`, um card em `index.html` (`.sessao`), um bloco de destaque (`.destaque`) e uma opção em `cadastro/index.html` (`.opcao-sessao`), copiando os existentes.
+- quando chega o `inicio` de uma sessão, ela some da programação, do destaque e da escolha do cadastro, a página dela troca o formulário por "Esta sessão já aconteceu" (com link para as outras), e a seguinte vira **"Próxima sessão"** (destaque na abertura e borda verde no card);
+- `esgotada: true` mostra "Vagas esgotadas" no card, no destaque e na escolha, esconde os botões de cadastro dela e troca o formulário da página dela pelo aviso, com link para as sessões ainda abertas;
+- sem nenhuma sessão pela frente, a programação, a escolha e as páginas das sessões mostram "As sessões do Inclusive Cinema 2026 terminaram";
+- links antigos no formato `cadastro/?sessao=AAAA-MM-DD` são redirecionados para a página da sessão.
+
+Por decisão de 04/12/2026, as sessões já realizadas (28/11 e 05/12) não aparecem na página. Para incluir uma sessão nova: acrescente a entrada em `sessoes`, um card em `index.html` (`.sessao`), um bloco de destaque (`.destaque`), um cartão em `cadastro/index.html` (`.escolha`) e uma pasta `cadastro/<filme>/` copiando a de outra sessão e trocando `title`, `canonical`, Open Graph, `h1`, o resumo da sessão, o `data-sessao` do `<form>`, o `value` do campo escondido `sessoes` e a data do quadro "Informações importantes".
 
 ### Modo de teste
 
@@ -97,12 +101,14 @@ Com `endpoint: "mock"`, o formulário não envia nada: espera 1,2 segundo e devo
 
 | URL | Resposta simulada |
 |---|---|
-| `cadastro/` ou `cadastro/?simular=ok` | 201 · cadastro recebido |
-| `cadastro/?simular=esgotado` | 410 · a primeira sessão marcada esgotou (se houver outra livre, o formulário continua para escolher outra) |
-| `cadastro/?simular=invalido` | 422 · erro de validação no e-mail, vindo do servidor |
-| `cadastro/?simular=erro` | 500 · falha (o formulário continua preenchido) |
+| `cadastro/papaya/` ou `cadastro/papaya/?simular=ok` | 201 · cadastro recebido |
+| `cadastro/papaya/?simular=esgotado` | 410 · a sessão esgotou (o formulário dá lugar ao aviso, com link para as outras sessões) |
+| `cadastro/papaya/?simular=invalido` | 422 · erro de validação no e-mail, vindo do servidor |
+| `cadastro/papaya/?simular=erro` | 500 · falha (o formulário continua preenchido) |
 
-Para testar a troca de sessões, use `?hoje=` em qualquer página, por exemplo `?hoje=2026-12-12T11:00:00-03:00` (Papaya sai, Nosso Segredo vira a próxima) ou `?hoje=2026-12-19T11:00:00-03:00` (aviso de encerramento). Dá para combinar: `cadastro/?simular=esgotado&hoje=2026-12-08T10:00:00-03:00`.
+Vale o mesmo em `cadastro/nosso-segredo/`.
+
+Para testar a troca de sessões, use `?hoje=` em qualquer página, por exemplo `?hoje=2026-12-12T11:00:00-03:00` (Papaya sai, Nosso Segredo vira a próxima) ou `?hoje=2026-12-19T11:00:00-03:00` (aviso de encerramento). Dá para combinar: `cadastro/papaya/?simular=esgotado&hoje=2026-12-08T10:00:00-03:00`.
 
 ## 3. Contrato com o back-end (para a equipe de desenvolvimento)
 
@@ -142,8 +148,8 @@ O exemplo é fictício e serve só para mostrar o formato.
 
 | Status | Corpo | O que a página faz |
 |---|---|---|
-| `201` | `{"status":"ok"}` | mostra "Cadastro recebido!" com o e-mail e as sessões escolhidas |
-| `410` | `{"status":"esgotado","sessoes":["2026-12-12"]}` | diz quais sessões esgotaram, desmarca e desativa essas opções; se houver outra sessão livre, o formulário continua para a pessoa escolher outra |
+| `201` | `{"status":"ok"}` | mostra "Cadastro recebido!" com o e-mail e a sessão, e oferece as outras sessões abertas |
+| `410` | `{"status":"esgotado","sessoes":["2026-12-12"]}` | diz que a sessão esgotou, esconde o formulário e mostra o link para as sessões ainda abertas |
 | `422` | `{"status":"invalido","campos":{"email":"mensagem"}}` | volta ao formulário e mostra as mensagens no resumo de erros, ligadas aos campos |
 | qualquer outro, ou falha de rede | — | mostra o erro genérico, com o formulário ainda preenchido |
 
@@ -159,7 +165,9 @@ Proposta no Anexo D do `CLAUDE.md` `[CONFIRMAR]`. Envie em texto real, com vers�
 
 ```
 ├── index.html                  # página principal
-├── cadastro/index.html         # formulário de cadastro
+├── cadastro/index.html         # escolha da sessão (um cartão por sessão)
+├── cadastro/papaya/index.html  # formulário da sessão de 12/12
+├── cadastro/nosso-segredo/index.html  # formulário da sessão de 19/12
 ├── privacidade/index.html      # aviso de privacidade (rascunho, revisão jurídica pendente)
 ├── acessibilidade/index.html   # declaração de acessibilidade
 ├── assets/
@@ -226,15 +234,15 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 
 ## 6. Testes feitos
 
-Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas quatro páginas (94 verificações automáticas, todas passando):
+Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas seis páginas (134 verificações automáticas, todas passando):
 
-- **axe** (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas): 0 violações nas quatro páginas, em cada um dos seis modos de contraste, com as opções do painel ligadas (espaçamento, fonte legível, guia de leitura, destaque de links) e no formulário com os erros à mostra.
+- **axe** (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas): 0 violações nas seis páginas (incluindo a escolha e as duas páginas de sessão), em cada um dos seis modos de contraste, com as opções do painel ligadas (espaçamento, fonte legível, guia de leitura, destaque de links) e no formulário com os erros à mostra.
 - **Reflow:** sem rolagem horizontal em 320, 375, 640 (equivale a 1280 px com zoom de 200%), 768, 1024, 1280 e 1440 px.
-- **Sessões automáticas:** em 08/12, duas sessões com Papaya como próxima; em 12/12 às 11h, Papaya sai e Nosso Segredo vira a próxima (programação, destaque e formulário); em 19/12 às 11h, aviso de encerramento na página e no cadastro; `?sessao=` marca a sessão pedida.
-- **Formulário:** envio vazio (resumo com foco e 5 erros, `aria-invalid`, `aria-describedby`, link do resumo leva ao campo), regra "Não preciso" nos dois sentidos, telefone opcional mas validado se preenchido, botão "Enviando…" desabilitado, estados ok, esgotado (com outra sessão livre), inválido (422) e erro, e o JSON conferido contra o contrato (sem CPF).
-- **Configuração:** `inscricoesAbertas: false`, `esgotada: true`, `icomUrl`, `youtubeId` (o `iframe` do `youtube-nocookie.com` só aparece depois do clique; Esc e "Fechar" devolvem o foco ao botão e param o vídeo).
+- **Sessões automáticas:** em 08/12, duas sessões com Papaya como próxima; em 12/12 às 11h, Papaya sai e Nosso Segredo vira a próxima (programação, destaque e formulário); em 19/12 às 11h, aviso de encerramento na página e no cadastro; na escolha do cadastro, a sessão passada some; na página de uma sessão passada, o formulário dá lugar ao aviso com link para as outras; o link antigo `cadastro/?sessao=` leva à página da sessão.
+- **Formulário:** página de cada sessão (h1 com o filme, sem caixas de sessão, envia `sessoes` só com a data dela), envio vazio (resumo com foco e 4 erros, `aria-invalid`, `aria-describedby`, link do resumo leva ao campo), regra "Não preciso" nos dois sentidos, telefone opcional mas validado se preenchido, botão "Enviando…" desabilitado, estados ok (com link para as outras sessões), esgotado (formulário some, link para as outras sessões), inválido (422) e erro, e o JSON conferido contra o contrato (sem CPF).
+- **Configuração:** `inscricoesAbertas: false` (também na escolha), `esgotada: true` (card, escolha sem botão e página da sessão com aviso, com axe), `icomUrl`, `youtubeId` (o `iframe` do `youtube-nocookie.com` só aparece depois do clique; Esc e "Fechar" devolvem o foco ao botão e param o vídeo).
 - **Âncoras e teclado:** `#programacao`, `#como-participar` e `#duvidas` abertas pelo endereço param no lugar certo no celular; menu do celular com `aria-expanded` e Esc.
 - **Terminologia:** nenhuma ocorrência de "deficiente", "portador", "pessoas especiais", "linguagem de sinais", "MovieReading" ou "casa abre".
-- **Revisão visual:** computador, celular, cadastro e alto contraste.
+- **Revisão visual:** computador, celular, escolha do cadastro, página de Papaya (computador e celular) e alto contraste.
 
 **Ainda falta fazer (manual):** Lighthouse, NVDA ou VoiceOver, e teste em celulares reais, incluindo o widget do VLibras (que é de terceiros e foi bloqueado nos testes automáticos).

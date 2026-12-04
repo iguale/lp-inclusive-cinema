@@ -1,6 +1,9 @@
 /*
- * Formulário de cadastro: sessões (passadas somem, esgotadas ficam desativadas,
- * ?sessao= já marca a escolhida), validação, regra do "Não preciso",
+ * Formulário de cadastro. Cada sessão tem a sua página (cadastro/<filme>/): o
+ * <form data-sessao="AAAA-MM-DD"> diz qual é. Sessão que já começou ou esgotada:
+ * o formulário dá lugar ao aviso, com link para as outras sessões abertas.
+ * (Sem data-sessao, o formulário mostra caixas de sessão, como na versão anterior.)
+ * Também: validação, regra do "Não preciso",
  * envio para config.endpoint (contrato no README) e estados de resposta.
  * Com endpoint "mock", ?simular=ok|esgotado|invalido|erro escolhe a resposta.
  */
@@ -21,6 +24,9 @@
   var avisoRecursos = document.getElementById("aviso-recursos");
   var CONTATO = '<span class="marcador">[PREENCHER: contato]</span>';
   var sessoesConfig = config.sessoes || {};
+  // Endereço da página principal, relativo a esta (o link "Voltar" do topo já o tem)
+  var voltar = document.querySelector("a.voltar");
+  var RAIZ = voltar ? voltar.getAttribute("href") : "../";
 
   function $(id) { return document.getElementById(id); }
   function soNumeros(v) { return (v || "").replace(/\D/g, ""); }
@@ -35,6 +41,43 @@
   }
 
   /* ---------- Sessões ---------- */
+  var sessaoUnica = form.getAttribute("data-sessao") || "";
+
+  // Outras sessões com cadastro possível (não começaram e não estão esgotadas)
+  function outrasDisponiveis(exceto) {
+    return Object.keys(sessoesConfig).filter(function (d) {
+      return exceto.indexOf(d) === -1 && !IC.passou(d) && !IC.esgotada(d);
+    });
+  }
+  function mostrarOutras() {
+    var tem = outrasDisponiveis([sessaoUnica]).length > 0;
+    document.querySelectorAll("[data-outras-sessoes]").forEach(function (el) { el.hidden = !tem; });
+    return tem;
+  }
+
+  // Página de uma sessão só: troca o formulário por um aviso se ela passou ou esgotou
+  function prepararSessaoUnica() {
+    var bloco = document.querySelector("[data-cadastro-aberto]");
+    var aviso = document.querySelector("[data-sessao-indisponivel]");
+    var tem = mostrarOutras();
+    var motivo = "";
+    if (!sessoesConfig[sessaoUnica] || IC.passou(sessaoUnica)) {
+      motivo = tem ? "Esta sessão já aconteceu. Veja as próximas sessões e faça o cadastro."
+                   : "As sessões do Inclusive Cinema 2026 terminaram. Obrigado pelo interesse!";
+    } else if (IC.esgotada(sessaoUnica)) {
+      motivo = "As vagas para esta sessão estão esgotadas." + (tem ? " Veja as outras sessões com cadastro aberto." : " Obrigado pelo interesse!");
+    }
+    if (!motivo) return;
+    if (bloco) {
+      bloco.removeAttribute("data-cadastro-aberto"); // o principal.js não reabre
+      bloco.hidden = true;
+    }
+    if (aviso) {
+      aviso.querySelector("[data-indisponivel-texto]").textContent = motivo;
+      aviso.hidden = false;
+    }
+  }
+
   var opcoesSessao = Array.prototype.slice.call(form.querySelectorAll(".opcao-sessao[data-sessao]"));
   var sessoes = [];
 
@@ -74,7 +117,7 @@
       var bloco = document.querySelector("[data-cadastro-aberto]");
       var semSessoes = document.querySelector("[data-sem-sessoes-cadastro]");
       if (temEsgotada) {
-        estado.innerHTML = '<h2 id="estado-titulo" tabindex="-1">Vagas esgotadas</h2><p>As vagas para as próximas sessões estão esgotadas. Obrigado pelo interesse!</p><p><a href="../">Voltar para a página do Inclusive Cinema</a></p>';
+        estado.innerHTML = '<h2 id="estado-titulo" tabindex="-1">Vagas esgotadas</h2><p>As vagas para as próximas sessões estão esgotadas. Obrigado pelo interesse!</p><p><a href="' + RAIZ + '">Voltar para a página do Inclusive Cinema</a></p>';
         estado.hidden = false;
         form.hidden = true;
         document.querySelectorAll(".obrigatorios").forEach(function (el) { el.hidden = true; });
@@ -86,7 +129,8 @@
       }
     }
   }
-  prepararSessoes();
+  if (sessaoUnica) prepararSessaoUnica();
+  else prepararSessoes();
 
   /* ---------- Recursos: "Não preciso" exclui os outros ---------- */
   var nenhum = $("recurso-nenhum");
@@ -185,7 +229,7 @@
   /* ---------- Validação (ao enviar, não a cada tecla) ---------- */
   function validar() {
     var erros = [];
-    if (!sessoes.some(function (s) { return s.checked; }))
+    if (!sessaoUnica && !sessoes.some(function (s) { return s.checked; }))
       erros.push({ campo: "sessoes", mensagem: "Marque pelo menos uma sessão." });
 
     var nome = $("nome").value.trim();
@@ -233,7 +277,7 @@
       nome: $("nome").value.trim().replace(/\s+/g, " "),
       email: $("email").value.trim(),
       telefone: soNumeros($("telefone").value),
-      sessoes: marcados("sessoes"),
+      sessoes: sessaoUnica ? [sessaoUnica] : marcados("sessoes"),
       recursos: rec,
       como_soube: $("como_soube").value,
       consentimento_lgpd: $("consentimento_lgpd").checked,
@@ -294,15 +338,23 @@
     if (tipo === "ok") {
       titulo = "Cadastro recebido!";
       html = "<p>Enviamos um e-mail de confirmação para <strong>" + escapar(dados.email) + "</strong>. Se não encontrar, confira a caixa de spam.</p>" +
-        "<p>Sessões escolhidas: " + escapar(listaDeSessoes(dados.sessoes)) + ". No dia, retire o seu ingresso na bilheteria a partir das 10h30.</p>" +
-        '<p><a class="botao botao--secundario" href="../">Voltar para a página do Inclusive Cinema</a></p>';
+        "<p>" + (sessaoUnica ? "Sessão: " : "Sessões escolhidas: ") + escapar(listaDeSessoes(dados.sessoes)) + ". No dia, retire o seu ingresso na bilheteria a partir das 10h30.</p>" +
+        (sessaoUnica && outrasDisponiveis(dados.sessoes).length
+          ? '<p>Quer ir também a outra sessão? Cada sessão tem o seu cadastro: <a href="../">ver as outras sessões</a>.</p>' : "") +
+        '<p><a class="botao botao--secundario" href="' + RAIZ + '">Voltar para a página do Inclusive Cinema</a></p>';
+    } else if (tipo === "esgotado" && sessaoUnica) {
+      var temOutras = outrasDisponiveis([sessaoUnica]).length > 0;
+      titulo = "Vagas esgotadas";
+      html = "<p>As vagas para " + escapar(nomeSessao(sessaoUnica)) + " estão esgotadas. O seu cadastro não foi concluído.</p>" +
+        (temOutras ? '<p><a class="botao botao--primario" href="../">Ver as sessões com cadastro aberto</a></p>' : "<p>Obrigado pelo interesse!</p>") +
+        '<p><a href="' + RAIZ + '">Voltar para a página do Inclusive Cinema</a></p>';
     } else if (tipo === "esgotado") {
       var semVaga = (corpo && Array.isArray(corpo.sessoes) && corpo.sessoes.length) ? corpo.sessoes : dados.sessoes;
       var outras = sessoes.filter(function (s) { return semVaga.indexOf(s.value) === -1; });
       titulo = "Vagas esgotadas";
       html = "<p>As vagas para " + escapar(listaDeSessoes(semVaga)) + " estão esgotadas. O seu cadastro não foi concluído.</p>" +
         (outras.length ? "<p>Você pode escolher outra sessão no formulário abaixo e enviar de novo.</p>" : "<p>Obrigado pelo interesse!</p>") +
-        '<p><a href="../">Voltar para a página do Inclusive Cinema</a></p>';
+        '<p><a href="' + RAIZ + '">Voltar para a página do Inclusive Cinema</a></p>';
       // desmarca e desativa as sessões sem vaga, para a pessoa escolher outra
       semVaga.forEach(function (data) {
         var input = $("sessao-" + data);
