@@ -142,7 +142,7 @@ O exemplo é fictício e serve só para mostrar o formato.
 - `recursos`: um ou mais entre `ad`, `lse`, `libras`. Quando a pessoa marca "Não preciso de recursos de acessibilidade", vai `["nenhum"]`.
 - `como_soube`: `instagram`, `whatsapp`, `email`, `site_espaco_petrobras`, `instituicao`, `indicacao`, `outro` ou `""` (não respondido).
 - `consentimento_lgpd`: sempre `true` (o formulário não envia sem ele).
-- `consentimento_recursos` (campo novo, 04/12/2026): a "Caixa 2", autorização para o uso da informação sobre recursos de acessibilidade, que pode indicar uma deficiência. Por enquanto só existe na página de Papaya. Ela aparece quando a pessoa marca AD, LSE ou Libras e, nesse caso, é obrigatória. Vai `true` quando marcada e `false` quando a pessoa escolheu "Não preciso" ou quando a página não tem a caixa. O back-end deve gravar esse valor junto com o cadastro. Texto `[CONFIRMAR com o jurídico]`.
+- `consentimento_recursos` (campo novo, 04/12/2026): a "Caixa 2", autorização para o uso da informação sobre recursos de acessibilidade, que pode indicar uma deficiência. Existe nas páginas de Papaya e de Nosso Segredo. Ela aparece quando a pessoa marca AD, LSE ou Libras e, nesse caso, é obrigatória. Vai `true` quando marcada e `false` quando a pessoa escolheu "Não preciso" ou quando a página não tem a caixa. O back-end deve gravar esse valor junto com o cadastro. Texto `[CONFIRMAR com o jurídico]`.
 - `aceite_novidades`: a caixa de novidades foi retirada do formulário por enquanto (04/12/2026), então vai sempre `false`. Se ela voltar, vai `true` só quando a pessoa marcar.
 - `enviado_em`: data e hora do navegador, em ISO 8601 com o fuso da pessoa.
 - Não há CPF (decisão de minimização de dados).
@@ -237,7 +237,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 
 ## 6. Testes feitos
 
-Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas seis páginas (134 verificações automáticas, todas passando):
+Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas seis páginas (140 verificações automáticas, todas passando):
 
 - **axe** (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas): 0 violações nas seis páginas (incluindo a escolha e as duas páginas de sessão), em cada um dos seis modos de contraste, com as opções do painel ligadas (espaçamento, fonte legível, guia de leitura, destaque de links) e no formulário com os erros à mostra.
 - **Reflow:** sem rolagem horizontal em 320, 375, 640 (equivale a 1280 px com zoom de 200%), 768, 1024, 1280 e 1440 px.

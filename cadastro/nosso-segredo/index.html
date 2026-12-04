@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastro · Nosso Segredo (19/12) · Inclusive Cinema · Espaço Petrobras de Cinema</title>
+  <title>Cadastro para a sessão acessível de Nosso Segredo (19/12) · Inclusive Cinema · Espaço Petrobras de Cinema</title>
   <meta name="description" content="Faça seu cadastro gratuito para a sessão acessível de Nosso Segredo no sábado, 19 de dezembro, às 11h, no Espaço Petrobras de Cinema, com audiodescrição, legenda para surdos e ensurdecidos e janela de Libras.">
   <link rel="canonical" href="https://iguale.com.br/inclusivecinema/cadastro/nosso-segredo/">
   <meta name="theme-color" content="#F2F3F5">
@@ -66,7 +66,7 @@
   <main id="conteudo" class="pagina-interna" tabindex="-1">
     <p><a class="voltar" href="../../"><span aria-hidden="true">←&nbsp;</span>Voltar para a página do Inclusive Cinema</a></p>
     <p class="sobretitulo">Inclusive Cinema · Espaço Petrobras de Cinema</p>
-    <h1>Cadastro para a sessão de Nosso Segredo</h1>
+    <h1>Cadastro para a sessão acessível de Nosso Segredo</h1>
 
     <section class="sessao-resumo" aria-labelledby="titulo-sessao">
       <h2 id="titulo-sessao" class="visualmente-oculto">Sessão</h2>
@@ -74,7 +74,7 @@
       <p class="sessao-resumo__filme">Nosso Segredo</p>
       <p class="sessao-resumo__ficha">Drama · 1h48 · direção de Grace Passô</p>
       <p class="sessao-resumo__classificacao"><span class="classificacao classificacao--14" aria-hidden="true">14</span>Classificação indicativa: 14 anos <span class="marcador">[CONFIRMAR: classificação]</span></p>
-      <p class="sessao-resumo__recursos">Com audiodescrição, legenda para surdos e ensurdecidos e janela de Libras.</p>
+      <p class="sessao-resumo__recursos">Audiodescrição aberta no som da sala. Janela de Libras e legenda para surdos e ensurdecidos (LSE) na tela.</p>
       <!-- Oculto por enquanto (pedido de 04/12/2026). Para voltar, descomente:
       <p class="sessao-resumo__outras" data-outras-sessoes hidden><a href="../">Ver as outras sessões</a></p> -->
     </section>
@@ -89,7 +89,8 @@
     </div>
 
     <div data-cadastro-aberto>
-      <p>Faça o seu cadastro gratuito para esta sessão. As vagas são limitadas, e o cadastro garante o seu lugar. Cada pessoa faz o próprio cadastro, e você recebe um e-mail de confirmação.</p>
+      <p>Faça o seu cadastro gratuito para esta sessão. As vagas são limitadas, e o cadastro garante o seu lugar.</p>
+      <p>Cada pessoa faz o próprio cadastro, e você recebe um e-mail de confirmação.</p>
       <p class="obrigatorios">Campos marcados com <span aria-hidden="true">*</span><span class="visualmente-oculto">asterisco</span> são obrigatórios.</p>
 
       <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" hidden>
@@ -116,7 +117,7 @@
         </div>
 
         <div class="campo">
-          <label for="telefone">Telefone com DDD (opcional)</label>
+          <label for="telefone">Telefone com DDD</label>
           <span class="campo__dica" id="dica-telefone">Somente números, com DDD.</span>
           <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" aria-describedby="dica-telefone">
           <p class="erro-campo" id="erro-telefone" hidden></p>
@@ -133,8 +134,19 @@
           <p class="visualmente-oculto" id="aviso-recursos" aria-live="polite"></p>
         </fieldset>
 
+        <!-- Caixa 2: autorização para o dado de recursos de acessibilidade. O inscricao.js
+             só a mostra quando a pessoa marca AD, LSE ou Libras; sem JavaScript, ela fica visível. -->
+        <div class="grupo grupo--consentimento-recursos" data-consentimento-recursos>
+          <div class="opcao">
+            <input type="checkbox" id="consentimento_recursos" name="consentimento_recursos" value="true">
+            <label for="consentimento_recursos">Se indiquei algum recurso de acessibilidade, autorizo o uso dessa informação, que pode indicar uma deficiência, somente para que a equipe prepare o meu atendimento na sessão. <span aria-hidden="true">*</span> <span class="marcador">[CONFIRMAR: texto com o jurídico]</span></label>
+          </div>
+          <p class="erro-campo" id="erro-consentimento_recursos" hidden></p>
+        </div>
+        <p class="visualmente-oculto" id="aviso-consentimento-recursos" aria-live="polite"></p>
+
         <div class="campo">
-          <label for="como_soube">Como você soube? (opcional)</label>
+          <label for="como_soube">Como você soube?</label>
           <select id="como_soube" name="como_soube">
             <option value="">Selecione uma opção</option>
             <option value="instagram">Instagram</option>
@@ -169,10 +181,9 @@
             <li>No dia, retire o seu ingresso na bilheteria a partir das 10h.</li>
             <li>A entrada é gratuita.</li>
             <li>Pipoca e refrigerante de graça: ao retirar o ingresso, você recebe um voucher para trocar na bombonière.</li>
-            <li>A audiodescrição estará aberta no som da sala. A janela de Libras e a legenda para surdos e ensurdecidos (LSE) estarão na tela. Não é preciso aplicativo nem fone.</li>
-            <li>Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP).</li>
+            <li>A audiodescrição estará aberta no som da sala. A janela de Libras e a legenda para surdos e ensurdecidos (LSE) estarão na tela.</li>
             <li>Você recebe um e-mail confirmando o cadastro. Se não encontrar, confira a caixa de spam.</li>
-            <li>Cada sessão tem o seu cadastro. Para ir a outra sessão, faça o cadastro dela também.</li>
+            <li>Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP).</li>
           </ul>
         </section>
 

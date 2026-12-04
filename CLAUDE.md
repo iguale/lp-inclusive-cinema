@@ -20,7 +20,8 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 |---|---|
 | Papel do cadastro | **cadastro para a sessão, com uma página de cadastro para cada sessão** (`cadastro/papaya/`, `cadastro/nosso-segredo/`); `cadastro/` é a escolha do filme. Para ir a mais de uma sessão, a pessoa faz um cadastro em cada página. Os textos dizem "cadastro prévio" (como no vídeo convite de Papaya). **O cadastro garante o lugar, e há limite de vagas** por sessão (confirmado em 04/12/2026); capacidade de cada sessão: `[PREENCHER]` |
 | Página de Papaya independente | **por enquanto, `cadastro/papaya/` funciona como página independente, sem vínculo com a LP** (04/12/2026). Já ocultos: cabeçalho (logo e menu), atalho "Ir para o menu", link "Voltar para a página do Inclusive Cinema" e link "Cancelar e voltar". Outros itens podem ser ocultados a pedido. Tudo fica comentado no HTML com a etiqueta `OCULTO-TEMPORARIO`: para voltar, procure a etiqueta e descomente |
-| Caixa 2: autorização do dado de recursos | **na página de Papaya** (04/12/2026): caixa `consentimento_recursos` logo depois dos recursos, que só aparece quando a pessoa marca AD, LSE ou Libras e então é obrigatória. Sem JavaScript, fica sempre visível; o texto começa com "Se indiquei algum recurso…" para funcionar nos dois casos. Texto `[CONFIRMAR com o jurídico]` |
+| Caixa 2: autorização do dado de recursos | **nas páginas de Papaya e de Nosso Segredo** (04/12/2026): caixa `consentimento_recursos` logo depois dos recursos, que só aparece quando a pessoa marca AD, LSE ou Libras e então é obrigatória. Sem JavaScript, fica sempre visível; o texto começa com "Se indiquei algum recurso…" para funcionar nos dois casos. Texto `[CONFIRMAR com o jurídico]` |
+| Nome da legenda | **"legenda para surdos e ensurdecidos (LSE)"** em todo o site (confirmado em 04/12/2026). Não usar "legendas descritivas" |
 | Caixa "Receber novidades" | **retirada por enquanto** (04/12/2026); o JSON manda `aceite_novidades: false` |
 | Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
 | CPF | **não coletar** |
@@ -200,23 +201,24 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco de cada filme: `[P
 
 **Escolha (`cadastro/index.html`):** `h1` "Cadastro para as sessões do Inclusive Cinema", texto "Cada sessão tem o seu próprio cadastro" e um cartão por sessão futura (filme, data, ficha, classificação, botão "Fazer cadastro"). Links antigos `cadastro/?sessao=AAAA-MM-DD` redirecionam para a página da sessão.
 
-**Página da sessão — topo:** "← Voltar para a página do Inclusive Cinema" · sobretítulo "Inclusive Cinema · Espaço Petrobras de Cinema" · `h1` "Cadastro para a sessão de {filme}" · resumo da sessão (data, filme, ficha, classificação, recursos, link "Ver as outras sessões") · texto conforme a seção 0 · "Campos marcados com * são obrigatórios." Se a sessão já começou ou esgotou, o formulário dá lugar ao aviso, com link para as sessões ainda abertas.
+**Página da sessão — topo:** "← Voltar para a página do Inclusive Cinema" (oculto em Papaya, seção 0) · sobretítulo "Inclusive Cinema · Espaço Petrobras de Cinema" · `h1` "Cadastro para a sessão acessível de {filme}" · resumo da sessão (data, filme, ficha, classificação e "Audiodescrição aberta no som da sala. Janela de Libras e legenda para surdos e ensurdecidos (LSE) na tela."; o link "Ver as outras sessões" está oculto) · dois parágrafos: "Faça o seu cadastro gratuito para esta sessão. As vagas são limitadas, e o cadastro garante o seu lugar." e "Cada pessoa faz o próprio cadastro, e você recebe um e-mail de confirmação." · "Campos marcados com * são obrigatórios." Se a sessão já começou ou esgotou, o formulário dá lugar ao aviso, com link para as sessões ainda abertas.
 
 | Campo | Tipo | Regras |
 |---|---|---|
 | Nome completo* (`nome`) | text | `autocomplete="name"`, mínimo de 2 palavras |
 | E-mail* (`email`) | email | `autocomplete="email"` |
-| Telefone com DDD (`telefone`) | tel | opcional (seção 0); envia só números |
+| Telefone com DDD (`telefone`) | tel | opcional (seção 0), sem "(opcional)" no rótulo; envia só números |
 | Sessão (`sessoes`) | campo escondido | a data da sessão da página (`<form data-sessao>`); o JSON continua com a lista `sessoes`, com um item |
 | Quais recursos de acessibilidade você vai utilizar?* (`recursos`) | `fieldset` de checkboxes | Audiodescrição (AD) · Legenda para surdos e ensurdecidos (LSE) · Libras · Não preciso de recursos de acessibilidade; mesma regra de exclusão e `aria-live` do projeto anterior |
-| Como você soube? (`como_soube`) | select, opcional | Instagram · WhatsApp · E-mail · Site do Espaço Petrobras · Instituição ou associação · Indicação · Outro |
+| Autorização do dado de recursos (`consentimento_recursos`, Caixa 2) | checkbox | logo depois dos recursos; só aparece com AD, LSE ou Libras marcados e então é obrigatória (seção 0) |
+| Como você soube? (`como_soube`) | select, opcional, sem "(opcional)" no rótulo | Instagram · WhatsApp · E-mail · Site do Espaço Petrobras · Instituição ou associação · Indicação · Outro |
 | Aceite de LGPD* (`consentimento_lgpd`) | checkbox | texto do Anexo C, com link para `privacidade/` |
 | Receber novidades (`aceite_novidades`) | **retirada por enquanto** (seção 0) | o envio manda `false`. Texto, se voltar: "Quero receber novidades sobre outras sessões acessíveis do Espaço Petrobras de Cinema." |
 | (anti-spam) `site` | text escondido | como no projeto anterior. Nada de CAPTCHA visual |
 
-**Quadro "Informações importantes"** (antes do botão): data da sessão, às 11h; retirada a partir das 10h na bilheteria; entrada gratuita (um item); pipoca e refrigerante de graça, com o voucher entregue na retirada do ingresso (outro item); recursos abertos na tela e no som da sala, sem aplicativo; endereço.
+**Quadro "Informações importantes"** (antes do botão), nesta ordem: data da sessão, às 11h; retirada a partir das 10h na bilheteria; "A entrada é gratuita."; pipoca e refrigerante de graça, com o voucher entregue na retirada do ingresso; "A audiodescrição estará aberta no som da sala. A janela de Libras e a legenda para surdos e ensurdecidos (LSE) estarão na tela."; e-mail de confirmação e caixa de spam; endereço (sempre o último).
 
-**Botões:** "Enviar cadastro" e "Cancelar e voltar". Validação, erros e estados iguais aos de `referencia/crime-sem-castigo/` (ok, esgotado, invalido, erro). Mensagem de ok: "Cadastro recebido! Enviamos um e-mail de confirmação para {email}. Se não encontrar, confira a caixa de spam."
+**Botões:** "Enviar cadastro" e "Cancelar e voltar" (oculto em Papaya). Validação, erros e estados iguais aos de `referencia/crime-sem-castigo/` (ok, esgotado, invalido, erro). Mensagem de ok: "Cadastro recebido! Enviamos um e-mail de confirmação para {email}. Se não encontrar, confira a caixa de spam."
 
 ## 7. Contrato com o back-end
 
