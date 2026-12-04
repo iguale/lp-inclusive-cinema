@@ -15,6 +15,20 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 ---
 
+## Entrega de 04/12/2026
+
+Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do repositório `iguale/lp-inclusive-cinema`. O pacote `.zip` traz a pasta `site/` (exatamente o que vai para o servidor) e este README.
+
+**O que está pronto:** as seis páginas, com acessibilidade testada (axe sem erros nos seis contrastes, telas de 320 a 1440 px, teclado, formulário, âncoras). A página de cadastro de **Papaya** funciona sozinha, sem vínculo com a principal (cabeçalho e links de volta ocultos, seção 0 do `CLAUDE.md`), e é a que está mais perto de ir ao ar.
+
+**O que impede abrir ao público** (o desenvolvedor resolve os dois primeiros; os outros dependem da Iguale e do cliente):
+
+1. **Back-end e `endpoint`.** Sem eles, o formulário só simula o envio e nenhum cadastro é gravado (seções 2 e 3).
+2. **Endereço definitivo.** Se não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image`.
+3. **Aviso de privacidade** (`privacidade/`, link obrigatório do aceite): ainda com controlador, compartilhamento, prazo de guarda e encarregado `[PREENCHER]`, em revisão jurídica. O texto do aceite no formulário já é o final.
+4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Na página de Papaya só resta o link do iCom, que some ao preencher `icomUrl`. A página principal ainda tem cerca de 20 (cartazes, elenco, contato, sala etc.).
+5. **Autorização de uso da fonte Petrobras Sans** pelo cliente (seção 4).
+
 ## 0. Checklist de publicação (para o desenvolvedor)
 
 > ⚠️ **Antes de tudo:** o formulário está em **modo de teste** (`endpoint: "mock"` em `assets/js/config.js`). Nesse modo, **nenhum cadastro é gravado**: a página só simula a resposta. Não publique para o público sem trocar o `endpoint` pela URL real do back-end (contrato na seção 3).
@@ -25,7 +39,7 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 - [ ] O servidor precisa abrir o `index.html` de cada pasta (`cadastro/`, `privacidade/`, `acessibilidade/`) e redirecionar `/inclusivecinema` para `/inclusivecinema/` (com barra), senão os caminhos relativos quebram.
 - [ ] **Publicar só:** `index.html`, `cadastro/`, `privacidade/`, `acessibilidade/`, `assets/` e `id_a11y/`. **Não publicar:** `.git/`, `CLAUDE.md`, `README.md`, `LEIA-PRIMEIRO.md`, `materiais/`, `documentos/` (arquivos de trabalho, como o aviso de privacidade em Word para o jurídico). Opcionais (a página não carrega): os `.png`/`.jpg` de `assets/img/logos/` (servem para o e-mail de confirmação) e `regua-rouanet-cor.*`.
 - [ ] `assets/js/config.js` com cache curto (ou sem cache), para que trocas de configuração apareçam logo.
-- [ ] Se o endereço final não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image` nas quatro páginas.
+- [ ] Se o endereço final não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image` nas seis páginas.
 
 **Configuração (`assets/js/config.js`, seção 2)**
 
@@ -46,7 +60,7 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 | Serviço | Para quê | Domínios |
 |---|---|---|
-| Google Fonts | Inter, e Atkinson Hyperlegible só quando ativada no painel | `fonts.googleapis.com`, `fonts.gstatic.com` |
+| Google Fonts | Inter (reserva da Petrobras Sans, que vem da própria pasta `assets/fonts/`), e Atkinson Hyperlegible só quando ativada no painel | `fonts.googleapis.com`, `fonts.gstatic.com` |
 | VLibras | tradução para Libras (plugin oficial) | `vlibras.gov.br`. O plugin baixa partes adicionais ao abrir; se houver CSP, teste no ar e libere o que aparecer bloqueado no console |
 | YouTube | vídeo convite, só depois do clique | `www.youtube-nocookie.com` (frame) |
 | Google Tag Manager | analytics, só se `gtmId` estiver preenchido | `www.googletagmanager.com` |
@@ -54,7 +68,7 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 **Depois de publicar**
 
-- [ ] Abrir as 4 páginas no ar e conferir que nenhum arquivo dá erro 404.
+- [ ] Abrir as 6 páginas no ar e conferir que nenhum arquivo dá erro 404.
 - [ ] Testar as âncoras de divulgação, por exemplo `.../inclusivecinema/#programacao` e `.../cadastro/papaya/` e `.../cadastro/nosso-segredo/` (e o link antigo `.../cadastro/?sessao=2026-12-12`, que deve levar à página de Papaya).
 - [ ] Conferir a prévia de compartilhamento (Open Graph) no depurador do Facebook/WhatsApp e no LinkedIn Post Inspector.
 - [ ] Fazer um cadastro real de teste e confirmar a gravação e o e-mail.
