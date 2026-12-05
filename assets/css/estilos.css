@@ -150,6 +150,8 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 .icone.icone--ad, .icone.icone--lse { width: 2.25em; }
 .icone--lse { --icone: url("../img/icones/lse.png"); }
 .icone--libras { --icone: url("../img/icones/libras.png"); }
+.icone--ingresso { --icone: url("../img/icones/ingresso.svg"); }
+.icone--pipoca { --icone: url("../img/icones/pipoca-refrigerante.svg"); }
 .icone--cadeira { --icone: url("../img/icones/cadeira-de-rodas.svg"); }
 .icone--acessibilidade { --icone: url("../img/icones/acessibilidade.svg"); }
 
@@ -447,20 +449,6 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 .selo .icone { width: 1.6em; height: 1.6em; color: var(--verde); }
 .selo .icone--ad, .selo .icone--lse { width: 2.2em; }
 .selo--gratuito { border-color: var(--verde); }
-.selo__check {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 1.375rem;
-  height: 1.375rem;
-  border-radius: 50%;
-  background: var(--verde);
-  color: var(--branco);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.selo__check::before { content: "✓"; }
 
 /* Destaque da próxima sessão */
 .destaque {
@@ -559,10 +547,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 .sessao__filme { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 1rem; }
 .sessao__classificacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-weight: 500; }
 .sessao__sinopse { max-width: 44rem; }
-.sessao__recursos { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; margin: 0 0 1rem; list-style: none; font-size: 1rem; font-weight: 500; }
-.sessao__recursos li { display: inline-flex; align-items: center; gap: 0.5rem; }
-.sessao__recursos .icone { color: var(--verde); width: 1.5em; height: 1.5em; }
-.sessao__recursos .icone--ad, .sessao__recursos .icone--lse { width: 2.1em; }
+.sessao__recursos { margin: 0 0 1.25rem; }
 .sessao__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
 .sessao--esgotada .sessao__corpo { border-style: dashed; }
 

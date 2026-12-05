@@ -34,6 +34,8 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Elenco e vídeo convite na página | **retirados** (05/12/2026): sem linha de elenco nos cards e sem botão/janela do vídeo convite. O código da janela de vídeo (CSS e `iniciarVideos`) continua, para o caso de voltar; a janela está no histórico do Git (commit `ba98f93`) |
 | Visual | **só a listra verde** (amarela retirada em todo o site), **com o comprimento do texto do título** e **botões retangulares com canto arredondado** (`--raio`, 0,5rem), não mais em pílula (05/12/2026). Selos e etiquetas continuam arredondados |
 | Página de obrigado | **sim** (05/12/2026): `cadastro/<filme>/obrigado/`, aberta depois do envio aceito (`data-obrigado` no `<form>`), com `noindex`. Mostra o e-mail informado (passado pelo `sessionStorage` e apagado em seguida, nunca no endereço), o resumo da sessão e "Para o dia da sessão". Em Papaya, os links para a LP ficam `OCULTO-TEMPORARIO` |
+| Horário genérico | **retirado** (05/12/2026): sem "Sessões aos sábados, às 11h" na abertura da Programação nem nos metadados (descrição e Open Graph), porque pode haver sessões em outros horários. A data e a hora ficam só em cada sessão |
+| Selos e recursos | ícone de ingresso em "Entrada gratuita" e de pipoca e refrigerante (desenhos próprios, `assets/img/icones/`); nos cards, cada recurso fica num box, no mesmo padrão dos selos da abertura (05/12/2026) |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto** (com o padrão usado na página):
