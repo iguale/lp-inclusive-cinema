@@ -333,6 +333,18 @@
     return nomes.slice(0, -1).join(", ") + " e " + nomes[nomes.length - 1];
   }
 
+  /* Cadastro recebido: vai para a página de obrigado (data-obrigado no <form>), que conta
+   * como página vista no analytics. O e-mail passa pela sessão do navegador, não pelo endereço.
+   * Sem data-obrigado, a mensagem aparece no próprio formulário. */
+  function concluir(dados) {
+    var obrigado = form.getAttribute("data-obrigado");
+    if (!obrigado) { mostrarEstado("ok", dados); return; }
+    try { sessionStorage.setItem("ic-email-confirmado", dados.email); } catch (e) { /* segue sem o e-mail */ }
+    botaoEnviar.disabled = true; // evita um segundo envio enquanto a página troca
+    anunciar(statusEnvio, "Cadastro recebido. Abrindo a página de confirmação.");
+    location.assign(obrigado + location.search);
+  }
+
   function mostrarEstado(tipo, dados, corpo) {
     var titulo, html;
     if (tipo === "ok") {
@@ -401,7 +413,7 @@
 
     // Campo-armadilha preenchido: robô. Simula sucesso sem enviar.
     if ($("site").value) {
-      mostrarEstado("ok", dados);
+      concluir(dados);
       return;
     }
 
@@ -424,7 +436,8 @@
         mostrarErros(lista);
         return;
       }
-      mostrarEstado(tipo, dados, r.corpo);
+      if (tipo === "ok") concluir(dados);
+      else mostrarEstado(tipo, dados, r.corpo);
     });
   });
 })();

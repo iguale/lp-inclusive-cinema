@@ -8,6 +8,7 @@ Página das sessões acessíveis e gratuitas do **Inclusive Cinema**, aos sábad
 | Cadastro: escolha da sessão | `iguale.com.br/inclusivecinema/cadastro/` |
 | Cadastro: Papaya (12/12) | `iguale.com.br/inclusivecinema/cadastro/papaya/` |
 | Cadastro: Nosso Segredo (19/12) | `iguale.com.br/inclusivecinema/cadastro/nosso-segredo/` |
+| Cadastro recebido (obrigado), uma por sessão | `.../cadastro/papaya/obrigado/` e `.../cadastro/nosso-segredo/obrigado/` (fora dos buscadores, `noindex`) |
 | Aviso de privacidade | `iguale.com.br/inclusivecinema/privacidade/` |
 | Declaração de acessibilidade | `iguale.com.br/inclusivecinema/acessibilidade/` |
 
@@ -19,7 +20,7 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do repositório `iguale/lp-inclusive-cinema`. O pacote `.zip` traz a pasta `site/` (exatamente o que vai para o servidor) e este README.
 
-**O que está pronto:** as seis páginas, com acessibilidade testada (axe sem erros nos seis contrastes, telas de 320 a 1440 px, teclado, formulário, âncoras). A página de cadastro de **Papaya** funciona sozinha, sem vínculo com a principal (cabeçalho e links de volta ocultos, seção 0 do `CLAUDE.md`), e é a que está mais perto de ir ao ar.
+**O que está pronto:** as oito páginas (seis mais as duas de "cadastro recebido"), com acessibilidade testada (axe sem erros nos seis contrastes, telas de 320 a 1440 px, teclado, formulário, âncoras). A página de cadastro de **Papaya** funciona sozinha, sem vínculo com a principal (cabeçalho e links de volta ocultos, seção 0 do `CLAUDE.md`), e é a que está mais perto de ir ao ar.
 
 **O que impede abrir ao público** (o desenvolvedor resolve os dois primeiros; os outros dependem da Iguale e do cliente):
 
@@ -39,7 +40,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 - [ ] O servidor precisa abrir o `index.html` de cada pasta (`cadastro/`, `privacidade/`, `acessibilidade/`) e redirecionar `/inclusivecinema` para `/inclusivecinema/` (com barra), senão os caminhos relativos quebram.
 - [ ] **Publicar só:** `index.html`, `cadastro/`, `privacidade/`, `acessibilidade/`, `assets/` e `id_a11y/`. **Não publicar:** `.git/`, `CLAUDE.md`, `README.md`, `LEIA-PRIMEIRO.md`, `materiais/`, `documentos/` (arquivos de trabalho, como o aviso de privacidade em Word para o jurídico). Opcionais (a página não carrega): os `.png`/`.jpg` de `assets/img/logos/` (servem para o e-mail de confirmação) e `regua-rouanet-cor.*`.
 - [ ] `assets/js/config.js` com cache curto (ou sem cache), para que trocas de configuração apareçam logo.
-- [ ] Se o endereço final não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image` nas seis páginas.
+- [ ] Se o endereço final não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image` nas oito páginas.
 
 **Configuração (`assets/js/config.js`, seção 2)**
 
@@ -68,7 +69,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 
 **Depois de publicar**
 
-- [ ] Abrir as 6 páginas no ar e conferir que nenhum arquivo dá erro 404.
+- [ ] Abrir as 8 páginas no ar e conferir que nenhum arquivo dá erro 404.
 - [ ] Testar as âncoras de divulgação, por exemplo `.../inclusivecinema/#programacao` e `.../cadastro/papaya/` e `.../cadastro/nosso-segredo/` (e o link antigo `.../cadastro/?sessao=2026-12-12`, que deve levar à página de Papaya).
 - [ ] Conferir a prévia de compartilhamento (Open Graph) no depurador do Facebook/WhatsApp e no LinkedIn Post Inspector.
 - [ ] Fazer um cadastro real de teste e confirmar a gravação e o e-mail.
@@ -250,7 +251,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 
 ## 6. Testes feitos
 
-Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas seis páginas (138 verificações automáticas, todas passando):
+Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas oito páginas (170 verificações automáticas, todas passando):
 
 - **axe** (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas): 0 violações nas seis páginas (incluindo a escolha e as duas páginas de sessão), em cada um dos seis modos de contraste, com as opções do painel ligadas (espaçamento, fonte legível, guia de leitura, destaque de links) e no formulário com os erros à mostra.
 - **Reflow:** sem rolagem horizontal em 320, 375, 640 (equivale a 1280 px com zoom de 200%), 768, 1024, 1280 e 1440 px.

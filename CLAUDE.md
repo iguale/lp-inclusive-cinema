@@ -30,6 +30,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Texto do aceite | **texto final** em 04/12/2026 (Anexo C): "Li e entendi o aviso de privacidade…", cobre o dado de recursos e o cadastro de criança pelo responsável legal |
 | Fonte | **Petrobras Sans**, a do site do cinema, sempre que ficar bom (04/12/2026); corpo em Regular, não Light |
 | Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
+| Página de obrigado | **sim** (05/12/2026): `cadastro/<filme>/obrigado/`, aberta depois do envio aceito (`data-obrigado` no `<form>`), com `noindex`. Mostra o e-mail informado (passado pelo `sessionStorage` e apagado em seguida, nunca no endereço), o resumo da sessão e "Para o dia da sessão". Em Papaya, os links para a LP ficam `OCULTO-TEMPORARIO` |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto** (com o padrão usado na página):

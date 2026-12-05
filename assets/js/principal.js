@@ -193,6 +193,18 @@
   }
 
   /* ---------- Link do iCom ---------- */
+  /* Página de obrigado: mostra o e-mail que o formulário guardou na sessão do navegador
+   * (sessionStorage, nunca no endereço) e apaga o dado logo depois de usar. */
+  function preencherEmailConfirmado() {
+    var alvo = document.querySelector("[data-email-confirmado]");
+    if (!alvo) return;
+    try {
+      var email = sessionStorage.getItem("ic-email-confirmado");
+      if (email) alvo.textContent = email;
+      sessionStorage.removeItem("ic-email-confirmado");
+    } catch (e) { /* sem sessionStorage: fica o texto genérico */ }
+  }
+
   function iniciarIcom() {
     var url = (config.icomUrl || "").trim();
     document.querySelectorAll("[data-icom]").forEach(function (link) {
@@ -249,6 +261,7 @@
     iniciarVideos();
     iniciarCadastro();
     iniciarIcom();
+    preencherEmailConfirmado();
     abrirDetalhesDaAncora();
     corrigirAncoraInicial();
     window.addEventListener("hashchange", abrirDetalhesDaAncora);

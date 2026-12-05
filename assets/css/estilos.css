@@ -948,6 +948,12 @@ kbd {
 .sessao-resumo__ficha { color: var(--texto-apoio); }
 .sessao-resumo__classificacao, .escolha__classificacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-weight: 500; }
 .sessao-resumo__outras { padding-top: 0.5rem; }
+
+/* Página de obrigado (cadastro/<filme>/obrigado/) */
+.sessao-resumo__titulo { margin: 0 0 0.5rem; font-size: 1.125rem; }
+.obrigado__email { font-size: 1.125rem; }
+.obrigado__links { margin: 1.5rem 0 0; padding-left: 1.25rem; }
+.obrigado__links li + li { margin-top: 0.5rem; }
 [data-sessao-indisponivel] > * + * { margin-top: 1.25rem; }
 
 /* Página de escolha do cadastro: um cartão por sessão */
