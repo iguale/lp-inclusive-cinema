@@ -542,8 +542,9 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   background: var(--branco);
 }
 .sessao--proxima .sessao__corpo { border: 3px solid var(--verde); }
-.sessao__cartaz { aspect-ratio: 2 / 3; width: 100%; max-width: 18rem; }
-.sessao__cartaz img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--raio); }
+.sessao__cartaz { display: block; width: 100%; max-width: 18rem; }
+.sessao__cartaz.marcador-caixa { aspect-ratio: 2 / 3; }
+.sessao__cartaz img { display: block; width: 100%; height: auto; border-radius: var(--raio); }
 .sessao__selo-proxima {
   display: inline-block;
   margin: 0 0 0.75rem;

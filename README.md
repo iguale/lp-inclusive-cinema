@@ -27,7 +27,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 1. **Back-end e `endpoint`.** Sem eles, o formulário só simula o envio e nenhum cadastro é gravado (seções 2 e 3).
 2. **Endereço definitivo.** Se não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image`.
 3. **Aviso de privacidade** (`privacidade/`, link obrigatório do aceite): ainda com controlador, compartilhamento, prazo de guarda e encarregado `[PREENCHER]`, em revisão jurídica. O texto do aceite no formulário já é o final.
-4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Na página de Papaya só resta o link do iCom, que some ao preencher `icomUrl`. A página principal ainda tem cerca de 15 (cartazes, contato, sala etc.).
+4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Na página de Papaya só resta o link do iCom, que some ao preencher `icomUrl`. A página principal ainda tem cerca de 13 (contato, sala etc.).
 5. **Autorização de uso da fonte Petrobras Sans** pelo cliente (seção 4).
 
 ## 0. Checklist de publicação (para o desenvolvedor)
@@ -224,7 +224,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 
 | Marcador | Onde trocar | Quem envia |
 |---|---|---|
-| Cartaz de Papaya e de Nosso Segredo (e texto alternativo de cada um) | `index.html`, `.sessao__cartaz` (trocar a caixa por `<picture>` com WebP + JPG em `assets/img/filmes/`) | distribuidoras/produtoras; texto alternativo: Iguale |
+| Cartaz de Papaya em resolução maior (o recebido tem 463×662 px; no card fica bom, mas em tela de alta densidade perde nitidez) | `assets/img/filmes/papaya-*` (gerar 320 e 640 px de largura, WebP + JPG, e trocar o `srcset` em `index.html`) | distribuidora/produtora |
 | Classificação de Nosso Segredo (14 anos, a confirmar) | `index.html` (destaque, card e dúvidas) e `cadastro/index.html` | distribuidora |
 | Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
 | Sala de cada sessão, capacidade, espaços para cadeira de rodas | `index.html`, "Local" e dúvidas | cliente |

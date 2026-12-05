@@ -141,7 +141,7 @@ HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main
 
 ### 5.2 Programação
 - `h2`: "Programação"
-- Um card por sessão, em ordem de data, com: data (`<time>`), cartaz (`[PREENCHER: cartaz]`, texto alternativo descritivo `[PREENCHER]`), título, direção, ano · gênero · duração, classificação (selo na cor oficial), sinopse oficial (Anexo A, sem alterar), selos AD, LSE e Libras.
+- Um card por sessão, em ordem de data, com: data (`<time>`), cartaz (recebidos em 05/12/2026, em `assets/img/filmes/`, WebP + JPG em 2 tamanhos, com texto alternativo descritivo), título, direção, ano · gênero · duração, classificação (selo na cor oficial), sinopse oficial (Anexo A, sem alterar), selos AD, LSE e Libras.
 - Status automático: sessões passadas saem da página (seção 0); "Próxima sessão" em destaque. Só 12/12 e 19/12 estão no HTML.
 
 | Data | Filme | Direção | Ano · gênero · duração | Classificação |
@@ -277,8 +277,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Marcador | O que falta | Quem envia |
 |---|---|---|
 | Decisões da seção 0 | papel do cadastro, endereço, CPF, papel da Iguale | Iguale e cliente |
-| Cartazes | um por filme, em boa resolução (Papaya: pedir versão maior que 463×662 px) | distribuidoras/produtoras |
-| Texto alternativo dos cartazes | descrição de cada cartaz | Iguale |
+| Cartaz de Papaya em resolução maior | o recebido tem 463×662 px (já está na página); Nosso Segredo chegou em boa resolução | distribuidora |
 | Classificação de Nosso Segredo | confirmar 14 anos | distribuidora |
 | Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |
 | Acessibilidade do local; linhas de ônibus | dados do cinema | cliente |
