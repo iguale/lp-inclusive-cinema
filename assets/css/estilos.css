@@ -391,11 +391,13 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   letter-spacing: -0.01em;
   margin-bottom: 1.5rem;
   text-wrap: balance;
+  width: fit-content; /* a faixa acompanha o comprimento do título (05/12/2026) */
+  max-width: 100%;
 }
 .secao__titulo::after {
   content: "";
   display: block;
-  width: 4.5rem;
+  width: 100%;
   height: 6px;
   margin-top: 0.625rem;
   border-radius: 3px;
