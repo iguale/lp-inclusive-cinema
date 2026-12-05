@@ -32,6 +32,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Fonte | **Petrobras Sans**, a do site do cinema, sempre que ficar bom (04/12/2026); corpo em Regular, não Light |
 | Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
 | Elenco e vídeo convite na página | **retirados** (05/12/2026): sem linha de elenco nos cards e sem botão/janela do vídeo convite. O código da janela de vídeo (CSS e `iniciarVideos`) continua, para o caso de voltar; a janela está no histórico do Git (commit `ba98f93`) |
+| Visual | **só a listra verde** (amarela retirada em todo o site) e **botões retangulares com canto arredondado** (`--raio`, 0,5rem), não mais em pílula (05/12/2026). Selos e etiquetas continuam arredondados |
 | Página de obrigado | **sim** (05/12/2026): `cadastro/<filme>/obrigado/`, aberta depois do envio aceito (`data-obrigado` no `<form>`), com `noindex`. Mostra o e-mail informado (passado pelo `sessionStorage` e apagado em seguida, nunca no endereço), o resumo da sessão e "Para o dia da sessão". Em Papaya, os links para a LP ficam `OCULTO-TEMPORARIO` |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 

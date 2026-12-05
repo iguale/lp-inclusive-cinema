@@ -345,7 +345,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   min-height: 3rem;
   padding: 0.625rem 1.5rem;
   border: 2px solid var(--texto);
-  border-radius: 999px;
+  border-radius: var(--raio); /* retangular com canto arredondado (05/12/2026) */
   font-weight: 700;
   font-size: 1.0625rem;
   line-height: 1.25;
@@ -729,7 +729,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   gap: 0.75rem;
   max-width: 100%;
   padding: 0.75rem 1.25rem;
-  border-radius: 999px;
+  border-radius: var(--raio); /* retangular com canto arredondado (05/12/2026) */
   background: var(--amarelo);
   color: var(--texto);
   font-weight: 700;
@@ -769,7 +769,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   min-height: 2.75rem;
   padding: 0.25rem 1rem;
   border: 2px solid var(--texto);
-  border-radius: 999px;
+  border-radius: var(--raio); /* retangular com canto arredondado (05/12/2026) */
   background: var(--branco);
   color: var(--texto);
   font-weight: 700;
@@ -811,7 +811,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   min-height: 3rem;
   padding: 0.5rem 1rem;
   border: 2px solid var(--branco);
-  border-radius: 999px;
+  border-radius: var(--raio); /* retangular com canto arredondado (05/12/2026) */
   background: var(--escuro);
   color: var(--branco);
   font-weight: 700;
