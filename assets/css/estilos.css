@@ -554,7 +554,6 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 .sessao__filme { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 1rem; }
 .sessao__classificacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-weight: 500; }
 .sessao__sinopse { max-width: 44rem; }
-.sessao__elenco { color: var(--texto-apoio); }
 .sessao__recursos { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; margin: 0 0 1rem; list-style: none; font-size: 1rem; font-weight: 500; }
 .sessao__recursos li { display: inline-flex; align-items: center; gap: 0.5rem; }
 .sessao__recursos .icone { color: var(--verde); width: 1.5em; height: 1.5em; }

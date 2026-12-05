@@ -31,6 +31,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Texto do aceite | **texto final** em 04/12/2026 (Anexo C): "Li e entendi o aviso de privacidade…", cobre o dado de recursos e o cadastro de criança pelo responsável legal |
 | Fonte | **Petrobras Sans**, a do site do cinema, sempre que ficar bom (04/12/2026); corpo em Regular, não Light |
 | Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
+| Elenco e vídeo convite na página | **retirados** (05/12/2026): sem linha de elenco nos cards e sem botão/janela do vídeo convite. O código da janela de vídeo (CSS e `iniciarVideos`) continua, para o caso de voltar; a janela está no histórico do Git (commit `ba98f93`) |
 | Página de obrigado | **sim** (05/12/2026): `cadastro/<filme>/obrigado/`, aberta depois do envio aceito (`data-obrigado` no `<form>`), com `noindex`. Mostra o e-mail informado (passado pelo `sessionStorage` e apagado em seguida, nunca no endereço), o resumo da sessão e "Para o dia da sessão". Em Papaya, os links para a LP ficam `OCULTO-TEMPORARIO` |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
@@ -149,7 +150,7 @@ HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main
 | 12/12/2026 (sábado) | Papaya | Priscilla Kellen | 2026 · animação infantil · 1h15 | livre (confirmado pela Iguale em 05/12/2026; o release dizia 10 anos) |
 | 19/12/2026 (sábado) | Nosso Segredo | Grace Passô | 2026 · drama · 1h48 | 14 anos `[CONFIRMAR]` |
 
-Todas às 11h; retirada de ingressos a partir das 10h. Elenco de cada filme: `[PREENCHER]`.
+Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da página** (05/12/2026).
 
 ### 5.3 Acessibilidade nas sessões
 - `h2`: "Acessibilidade nas sessões"
@@ -275,7 +276,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Marcador | O que falta | Quem envia |
 |---|---|---|
 | Decisões da seção 0 | papel do cadastro, endereço, CPF, papel da Iguale | Iguale e cliente |
-| Cartazes e elenco | um por filme, em boa resolução | distribuidoras/produtoras |
+| Cartazes | um por filme, em boa resolução (Papaya: pedir versão maior que 463×662 px) | distribuidoras/produtoras |
 | Texto alternativo dos cartazes | descrição de cada cartaz | Iguale |
 | Classificação de Nosso Segredo | confirmar 14 anos | distribuidora |
 | Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |

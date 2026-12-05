@@ -27,7 +27,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 1. **Back-end e `endpoint`.** Sem eles, o formulário só simula o envio e nenhum cadastro é gravado (seções 2 e 3).
 2. **Endereço definitivo.** Se não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image`.
 3. **Aviso de privacidade** (`privacidade/`, link obrigatório do aceite): ainda com controlador, compartilhamento, prazo de guarda e encarregado `[PREENCHER]`, em revisão jurídica. O texto do aceite no formulário já é o final.
-4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Na página de Papaya só resta o link do iCom, que some ao preencher `icomUrl`. A página principal ainda tem cerca de 20 (cartazes, elenco, contato, sala etc.).
+4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Na página de Papaya só resta o link do iCom, que some ao preencher `icomUrl`. A página principal ainda tem cerca de 15 (cartazes, contato, sala etc.).
 5. **Autorização de uso da fonte Petrobras Sans** pelo cliente (seção 4).
 
 ## 0. Checklist de publicação (para o desenvolvedor)
@@ -47,7 +47,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 - [ ] `endpoint`: URL real do back-end. Teste os retornos do contrato (201, 410, 422 e erro) antes de abrir para o público.
 - [ ] Conferir `sessoes`: datas, `inicio` e `esgotada`.
 - [ ] `inscricoesAbertas`: `true` enquanto houver cadastro; `false` para encerrar.
-- [ ] Preencher o que já estiver disponível: `youtubeId` de cada sessão, `icomUrl`, `gtmId`. Cada um, quando preenchido, faz sumir o marcador correspondente.
+- [ ] Preencher o que já estiver disponível: `icomUrl`, `gtmId` (o `youtubeId` não tem efeito: o vídeo convite saiu da página em 05/12/2026). Cada um, quando preenchido, faz sumir o marcador correspondente.
 - [ ] Deixar `hoje: ""` (só serve para testes).
 
 **Back-end**
@@ -225,11 +225,8 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Marcador | Onde trocar | Quem envia |
 |---|---|---|
 | Cartaz de Papaya e de Nosso Segredo (e texto alternativo de cada um) | `index.html`, `.sessao__cartaz` (trocar a caixa por `<picture>` com WebP + JPG em `assets/img/filmes/`) | distribuidoras/produtoras; texto alternativo: Iguale |
-| Elenco principal de cada filme | `index.html`, `.sessao__elenco` | distribuidoras/produtoras |
 | Classificação de Nosso Segredo (14 anos, a confirmar) | `index.html` (destaque, card e dúvidas) e `cadastro/index.html` | distribuidora |
 | Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
-| ID do vídeo convite de Papaya e descrição visual do vídeo (com a autodescrição do intérprete) | `assets/js/config.js` → `sessoes["2026-12-12"].youtubeId`; `index.html`, janela `#video-papaya` | Iguale |
-| Vídeo convite de Nosso Segredo, se houver (hoje não há botão para ele) | copiar a janela `#video-papaya` | Iguale |
 | Sala de cada sessão, capacidade, espaços para cadeira de rodas | `index.html`, "Local" e dúvidas | cliente |
 | Acesso, banheiro acessível e elevador; linhas de ônibus mais próximas | `index.html`, "Local" | cliente |
 | Recepção ou atendimento em Libras no local; bate-papo depois de alguma sessão | `index.html`, "Acessibilidade nas sessões" | Iguale e cliente |
@@ -251,7 +248,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 
 ## 6. Testes feitos
 
-Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas oito páginas (170 verificações automáticas, todas passando):
+Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas oito páginas (166 verificações automáticas, todas passando):
 
 - **axe** (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas): 0 violações nas oito páginas (incluindo a escolha, as duas páginas de sessão e as duas de obrigado), em cada um dos seis modos de contraste, com as opções do painel ligadas (espaçamento, fonte legível, guia de leitura, destaque de links) e no formulário com os erros à mostra.
 - **Reflow:** sem rolagem horizontal em 320, 375, 640 (equivale a 1280 px com zoom de 200%), 768, 1024, 1280 e 1440 px.
