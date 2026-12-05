@@ -159,7 +159,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
   - **AD · Audiodescrição:** "Narração em áudio na sala que descreve gestos, expressões, figurinos e cenários para pessoas cegas ou com baixa visão."
   - **LSE · Legenda para Surdos e Ensurdecidos:** "Transcrição na tela com diálogos, identificação de personagens, efeitos sonoros e trilha musical."
   - **Libras · Janela de Libras:** "Tradução simultânea em Língua Brasileira de Sinais por um intérprete na tela."
-- `[CONFIRMAR: haverá atendimento em Libras ou equipe da Iguale no local? Se sim, bloco "No local".]`
+- `h3` "No local": "Haverá uma equipe de recepção para o público e atendimento em Libras no cinema." (confirmado em 05/12/2026; **não haverá bate-papo**)
 
 ### 5.4 Como participar
 - `h2`: "Como participar"
@@ -170,7 +170,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 
 ### 5.5 Sobre
 - `h2`: "Sobre"
-- `h3` "Inclusive Cinema" e `h3` "Espaço Petrobras de Cinema", com os textos do Anexo B (montados a partir do release; `[CONFIRMAR: aprovação do cliente]`). Logo empilhado do Espaço Petrobras ao lado do segundo bloco.
+- `h3` "Inclusive Cinema" e `h3` "Espaço Petrobras de Cinema", com os textos do Anexo B (montados a partir do release; `[CONFIRMAR: aprovação do cliente]`). Sem logo e sem link para o site do cinema nesse bloco (retirados em 05/12/2026).
 
 ### 5.6 Local
 - `h2`: "Local"

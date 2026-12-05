@@ -229,7 +229,6 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
 | Sala de cada sessão, capacidade, espaços para cadeira de rodas | `index.html`, "Local" e dúvidas | cliente |
 | Acesso, banheiro acessível e elevador; linhas de ônibus mais próximas | `index.html`, "Local" | cliente |
-| Recepção ou atendimento em Libras no local; bate-papo depois de alguma sessão | `index.html`, "Acessibilidade nas sessões" | Iguale e cliente |
 | Aprovação dos textos "Sobre" | `index.html`, "Sobre" | cliente |
 | Papel da Iguale e crédito | `index.html`, rodapé | Iguale e cliente |
 | Logos do Espaço Petrobras em SVG e versão negativa oficial | `assets/img/logos/` | cliente |

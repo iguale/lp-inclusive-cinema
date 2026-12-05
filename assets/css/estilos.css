@@ -132,6 +132,8 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   text-align: center;
 }
 .nota-pendente { margin-top: 1.5rem; }
+.no-local { margin-top: 2rem; }
+.no-local p { margin-bottom: 0; }
 
 /* ---------- Ícones (máscara pintada com a cor do texto) ---------- */
 .icone {
@@ -637,7 +639,6 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 .sobre__bloco { padding: 1.75rem; border-radius: calc(var(--raio) * 2); background: var(--branco); border: 1px solid var(--linha); }
 .sobre__bloco .subtitulo { margin-top: 0; }
 .sobre__bloco p:last-child { margin-bottom: 0; }
-.sobre__logo { width: 11rem; margin-bottom: 1.25rem; }
 .link-seta { font-weight: 700; }
 @media (min-width: 56em) {
   .sobre { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
