@@ -131,7 +131,7 @@ HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main
 ### 5.1 Abertura
 - Sobretítulo: "Ministério da Cultura e Petrobras apresentam"
 - `h1`: "Inclusive Cinema"
-- Linha de serviço: "Sábados, às 11h · 28 de novembro a 19 de dezembro de 2026 · Espaço Petrobras de Cinema"
+- Linha de serviço ("Sábados, às 11h · 28 de novembro a 19 de dezembro de 2026 · Espaço Petrobras de Cinema"): **retirada** a pedido (05/12/2026)
 - Texto: "Sessões gratuitas de filmes brasileiros com audiodescrição, legenda para surdos e ensurdecidos e janela de Libras abertas para todo o público, direto na tela e no som da sala."
 - Selos: AD, LSE e Libras (ícone + texto) · "Entrada gratuita" · "Pipoca e refrigerante grátis"
 - Destaque da próxima sessão (filme, data, classificação), calculado pelo `config.js`.
