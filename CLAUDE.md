@@ -36,6 +36,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Página de obrigado | **sim** (05/12/2026): `cadastro/<filme>/obrigado/`, aberta depois do envio aceito (`data-obrigado` no `<form>`), com `noindex`. Mostra o e-mail informado (passado pelo `sessionStorage` e apagado em seguida, nunca no endereço), o resumo da sessão e "Para o dia da sessão". Em Papaya, os links para a LP ficam `OCULTO-TEMPORARIO` |
 | Horário genérico | **retirado** (05/12/2026): sem "Sessões aos sábados, às 11h" na abertura da Programação nem nos metadados (descrição e Open Graph), porque pode haver sessões em outros horários. A data e a hora ficam só em cada sessão |
 | Selos e recursos | ícone de ingresso em "Entrada gratuita" e de pipoca e refrigerante (desenhos próprios, `assets/img/icones/`); nos cards, cada recurso fica num box, no mesmo padrão dos selos da abertura (05/12/2026) |
+| Régua oficial | **versão colorida** (05/12/2026), `assets/img/logos/regua-rouanet-cor.*`. A preto e branco continua em `regua-rouanet-pb.*` |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto** (com o padrão usado na página):
@@ -44,7 +45,6 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 |---|---|
 | Endereço da LP e quem hospeda | `iguale.com.br/inclusivecinema` `[CONFIRMAR]` (está no `canonical` e no Open Graph das páginas) |
 | Papel da Iguale e onde entra o logo | crédito "Acessibilidade: Iguale" no rodapé, fora da régua oficial `[CONFIRMAR]` |
-| Régua: preto e branco ou colorida | preto e branco, como no briefing. A versão colorida também foi enviada e está em `assets/img/logos/regua-rouanet-cor.*` |
 
 ## 1. Contexto
 
