@@ -26,6 +26,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Sessões já realizadas (28/11 e 05/12) | **não aparecem**. A página mostra só as sessões futuras; cada uma sai da programação e do formulário quando chega a hora de início |
 | CPF | **não coletar** |
 | Telefone | **opcional** (validado só se preenchido) |
+| Classificação de Papaya | **livre** (confirmado em 05/12/2026; o release dizia 10 anos). Selo "L" na cor oficial |
 | Horário de retirada dos ingressos | **a partir das 10h** (confirmado em 04/12/2026, como no vídeo convite de Papaya; o release dizia 10h30) |
 | Texto do aceite | **texto final** em 04/12/2026 (Anexo C): "Li e entendi o aviso de privacidade…", cobre o dado de recursos e o cadastro de criança pelo responsável legal |
 | Fonte | **Petrobras Sans**, a do site do cinema, sempre que ficar bom (04/12/2026); corpo em Regular, não Light |
@@ -145,7 +146,7 @@ HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main
 |---|---|---|---|---|
 | 28/11/2026 (sábado) | Ana, En Passant | Fernanda Salgado | 2026 · animação para adultos · 1h30 | 12 anos |
 | 05/12/2026 (sábado) | Nem toda história de amor acaba em morte | Bruno Costa | 2022 · drama · 1h25 | 16 anos |
-| 12/12/2026 (sábado) | Papaya | Priscilla Kellen | 2026 · animação infantil · 1h15 | 10 anos |
+| 12/12/2026 (sábado) | Papaya | Priscilla Kellen | 2026 · animação infantil · 1h15 | livre (confirmado pela Iguale em 05/12/2026; o release dizia 10 anos) |
 | 19/12/2026 (sábado) | Nosso Segredo | Grace Passô | 2026 · drama · 1h48 | 14 anos `[CONFIRMAR]` |
 
 Todas às 11h; retirada de ingressos a partir das 10h. Elenco de cada filme: `[PREENCHER]`.
