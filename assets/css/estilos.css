@@ -399,7 +399,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   height: 6px;
   margin-top: 0.625rem;
   border-radius: 3px;
-  background: linear-gradient(to right, var(--verde) 0 50%, var(--amarelo) 50% 100%);
+  background: var(--verde); /* só verde (05/12/2026: listra amarela retirada) */
 }
 .subtitulo {
   margin-top: 2.5rem;
@@ -410,7 +410,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 /* ---------- Abertura ---------- */
 .abertura {
   background:
-    linear-gradient(to bottom, transparent calc(100% - 8px), var(--verde) calc(100% - 8px) calc(100% - 4px), var(--amarelo) calc(100% - 4px)),
+    linear-gradient(to bottom, transparent calc(100% - 4px), var(--verde) calc(100% - 4px)), /* só a listra verde (05/12/2026) */
     var(--branco);
 }
 .abertura__interno {
@@ -520,7 +520,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 .secao[id] { scroll-margin-top: 0; }
 .secao--branca { background: var(--branco); }
 .secao--destaque { background: var(--verde); color: var(--branco); }
-.secao--destaque .secao__titulo::after { background: var(--amarelo); }
+.secao--destaque .secao__titulo::after { background: var(--branco); } /* no fundo verde, a listra verde não apareceria */
 .secao--destaque a:not(.botao) { color: var(--branco); }
 .secao--destaque .botao--primario { border-color: var(--texto); }
 .secao--destaque :focus-visible { outline-color: var(--branco); box-shadow: 0 0 0 5px var(--texto); }
