@@ -186,14 +186,14 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 
 ### 5.7 Dúvidas frequentes
 `details` e `summary`, acessíveis por teclado sem JavaScript:
-- **Quem pode participar?** As sessões são abertas a todo o público, com atenção especial às pessoas com deficiência visual e auditiva.
+- **Quem pode participar?** As sessões são abertas a todo o público. (Trecho "com atenção especial…" retirado em 05/12/2026.)
 - **O ingresso tem custo?** Não. A entrada é gratuita.
 - **Como retiro o ingresso?** Na bilheteria do Espaço Petrobras de Cinema, a partir das 10h, no dia da sessão.
+- **Como recebo a pipoca e o refrigerante?** Ao retirar o ingresso, você recebe um voucher para trocar na bombonière.
 - **Preciso fazer cadastro?** `[CONFIRMAR conforme a seção 0]`
 - **Preciso de aplicativo ou fone?** Não. Os recursos de acessibilidade estarão abertos para todo o público, direto na tela e no som da sala.
 - **A que horas devo chegar?** A retirada de ingressos começará às 10h, e a sessão começará às 11h.
 - **Qual é a classificação indicativa?** Cada filme tem a sua: veja na programação.
-- **Como recebo a pipoca e o refrigerante?** Ao retirar o ingresso, você recebe um voucher para trocar na bombonière.
 - **O cinema tem espaço para cadeira de rodas?** `[PREENCHER]`
 
 ### 5.8 Contato
