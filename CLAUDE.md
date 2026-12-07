@@ -44,6 +44,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Endereço da LP | **`iguale.com.br/sessoes-acessiveis/inclusivecinema/`**, hospedado pela Iguale (a página de Papaya está no ar desde 07/12/2026). Está no `canonical` e no Open Graph |
 | Página de Nosso Segredo independente | **igual à de Papaya** (07/12/2026): `cadastro/nosso-segredo/` e o obrigado com os mesmos itens `OCULTO-TEMPORARIO` (cabeçalho, atalho do menu, "Voltar", "Cancelar e voltar", links para a LP) |
 | Segmentação dos textos | **revisada em 07/12/2026**: um assunto por parágrafo (Sobre em 2 + 4 parágrafos, sem mudar as palavras aprovadas), menos repetição de "cadastro" na escolha de sessão, nas páginas de sessão, no obrigado e na dúvida; declaração de acessibilidade sem o vídeo convite |
+| Linhas de ônibus | **sem lista de linhas** (07/12/2026): fica o texto geral e o link da SPTrans; marcador retirado |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
@@ -182,7 +183,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 - "Espaço Petrobras de Cinema" · "Rua Augusta, 1475 – Consolação, São Paulo (SP)".
 - `h3` "Como chegar de transporte público", em lista:
   - **Metrô:** "a estação mais próxima é a Consolação (Linha 2-Verde), a cerca de 250 metros do cinema. A estação Paulista (Linha 4-Amarela) é ligada à Consolação por um corredor subterrâneo." (fonte: Radar 360; `[CONFIRMAR]` com o cinema)
-  - **Ônibus:** "várias linhas passam pela Avenida Paulista e pela Rua da Consolação, perto do cinema." + link "Consultar linhas e itinerários no site da SPTrans (abre em nova aba)" + `[CONFIRMAR: linhas que param mais perto do cinema]`
+  - **Ônibus:** "várias linhas passam pela Avenida Paulista e pela Rua da Consolação, perto do cinema." + link "Consultar linhas e itinerários no site da SPTrans (abre em nova aba)" (sem lista de linhas: decidido em 07/12/2026, porque as linhas mudam e o link da SPTrans fica sempre atualizado)
 - Link "Abrir o endereço no Google Maps (abre em nova aba)".
 - `h3` "Acessibilidade do local": `[PREENCHER: acesso, banheiro, elevador, espaços para cadeira de rodas por sala]`.
 
@@ -282,7 +283,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 |---|---|---|
 | Cartaz de Papaya em resolução maior | o recebido tem 463×662 px (já está na página); Nosso Segredo chegou em boa resolução | distribuidora |
 | Capacidade de cada sessão, cadeira de rodas | dados do cinema | cliente |
-| Acessibilidade do local; linhas de ônibus | dados do cinema | cliente |
+| Acessibilidade do local | dados do cinema | cliente |
 | Logos do Espaço Petrobras em SVG e negativo | arquivos | cliente |
 | Petrobras Sans | autorização de uso (arquivos já no projeto) | cliente |
 | Régua Rouanet em vetor e manual | arquivos | cliente |
