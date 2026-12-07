@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+
+# pacotes de entrega (gerados a partir do repositório)
+*.zip
