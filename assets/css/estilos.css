@@ -469,14 +469,38 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   font-size: 0.9375rem;
   font-weight: 700;
 }
-/* Cartaz ao lado das informações (pedido de 07/12/2026) */
-.destaque { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
-.destaque__rotulo, .destaque__esgotada, .destaque__acoes { grid-column: 1 / -1; justify-self: start; }
-.destaque__cartaz { display: block; }
-.destaque__cartaz img { display: block; width: 100%; height: auto; border-radius: var(--raio); }
-.destaque__info .destaque__filme { font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
-.destaque__esgotada { margin-top: 1rem; }
-@media (max-width: 22em) { .destaque { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1rem; } }
+/* Cartaz ao lado das informações (07/12/2026).
+   Box estreito: rótulo em cima, cartaz e dados lado a lado, botão embaixo na largura toda.
+   Box largo: o mesmo, com o rótulo ao lado do cartaz e o cartaz maior. */
+.abertura__destaque { container-type: inline-size; }
+.destaque {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-areas: "rotulo rotulo" "cartaz info" "esgotada esgotada" "acoes acoes";
+  gap: 0 1rem;
+  align-items: start;
+}
+.destaque__rotulo { grid-area: rotulo; justify-self: start; }
+.destaque__cartaz { grid-area: cartaz; display: block; }
+.destaque__cartaz img { display: block; width: 100%; height: auto; border-radius: var(--raio); box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+.destaque__info { grid-area: info; }
+.destaque__esgotada { grid-area: esgotada; justify-self: start; margin-top: 1rem; }
+.destaque__acoes { grid-area: acoes; }
+.destaque__acoes .botao { flex: 1 1 auto; justify-content: center; }
+.destaque__info .destaque__data { font-size: 0.9375rem; }
+.destaque__info .destaque__filme { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; margin-bottom: 0.375rem; }
+.destaque__info .destaque__ficha { font-size: 0.9375rem; margin-bottom: 0.625rem; }
+.destaque .destaque__classificacao { flex-wrap: nowrap; align-items: flex-start; font-size: 0.9375rem; }
+.destaque .destaque__classificacao .classificacao { margin-top: -0.2rem; }
+@container (min-width: 25rem) {
+  .destaque {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-areas: "cartaz rotulo" "cartaz info" "esgotada esgotada" "acoes acoes";
+    grid-template-rows: auto 1fr auto auto;
+    gap: 0 1.5rem;
+  }
+  .destaque__rotulo { margin-bottom: 0.75rem; }
+}
 .destaque__data { margin: 0 0 0.25rem; font-weight: 700; color: var(--texto-apoio); }
 .destaque__filme { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
 .destaque__ficha { color: var(--texto-apoio); margin-bottom: 0.75rem; }

@@ -225,7 +225,6 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Marcador | Onde trocar | Quem envia |
 |---|---|---|
 | Cartaz de Papaya em resolução maior (o recebido tem 463×662 px; no card fica bom, mas em tela de alta densidade perde nitidez) | `assets/img/filmes/papaya-*` (gerar 320 e 640 px de largura, WebP + JPG, e trocar o `srcset` em `index.html`) | distribuidora/produtora |
-| Classificação de Nosso Segredo (14 anos, a confirmar) | `index.html` (destaque, card e dúvidas) e `cadastro/index.html` | distribuidora |
 | Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
 | Sala de cada sessão, capacidade, espaços para cadeira de rodas | `index.html`, "Local" e dúvidas | cliente |
 | Acesso, banheiro acessível e elevador; linhas de ônibus mais próximas | `index.html`, "Local" | cliente |

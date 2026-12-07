@@ -154,7 +154,7 @@ HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main
 | 28/11/2026 (sábado) | Ana, En Passant | Fernanda Salgado | 2026 · animação para adultos · 1h30 | 12 anos |
 | 05/12/2026 (sábado) | Nem toda história de amor acaba em morte | Bruno Costa | 2022 · drama · 1h25 | 16 anos |
 | 12/12/2026 (sábado) | Papaya | Priscilla Kellen | 2026 · animação infantil · 1h15 | livre (confirmado pela Iguale em 05/12/2026; o release dizia 10 anos) |
-| 19/12/2026 (sábado) | Nosso Segredo | Grace Passô | 2026 · drama · 1h48 | 14 anos `[CONFIRMAR]` |
+| 19/12/2026 (sábado) | Nosso Segredo | Grace Passô | 2026 · drama · 1h48 | 14 anos (confirmado pela Iguale em 07/12/2026) |
 
 Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da página** (05/12/2026).
 
@@ -283,7 +283,6 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 |---|---|---|
 | Decisões da seção 0 | endereço da LP | Iguale e cliente |
 | Cartaz de Papaya em resolução maior | o recebido tem 463×662 px (já está na página); Nosso Segredo chegou em boa resolução | distribuidora |
-| Classificação de Nosso Segredo | confirmar 14 anos | distribuidora |
 | Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |
 | Acessibilidade do local; linhas de ônibus | dados do cinema | cliente |
 | Logos do Espaço Petrobras em SVG e negativo | arquivos | cliente |
