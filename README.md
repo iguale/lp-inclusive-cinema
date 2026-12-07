@@ -232,7 +232,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Régua Rouanet em vetor (SVG/PDF) ou PNG de 3200 px e manual de aplicação | `assets/img/logos/regua-rouanet-*` | cliente |
 | Controlador dos dados, compartilhamento, prazo de guarda e contato do encarregado | `privacidade/index.html` | jurídico |
 | Revisão do aceite e do aviso de privacidade | `cadastro/index.html` (aceite), `privacidade/index.html` | jurídico |
-| Contato para dúvidas (e-mail e/ou WhatsApp) | `index.html` (Contato), `acessibilidade/index.html`, `assets/js/inscricao.js` (constante `CONTATO`) | cliente |
+| Contato para dúvidas (e-mail e/ou WhatsApp) | `acessibilidade/index.html`, `assets/js/inscricao.js` (constante `CONTATO`) | cliente |
 | ID do Google Tag Manager | `assets/js/config.js` | Iguale |
 | Endpoint do back-end | `assets/js/config.js` | desenvolvedor |
 | Endereço final da página | `canonical`, `og:url`, `og:image` nas quatro páginas | Iguale e cliente |

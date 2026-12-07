@@ -46,6 +46,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Segmentação dos textos | **revisada em 07/12/2026**: um assunto por parágrafo (Sobre em 2 + 4 parágrafos, sem mudar as palavras aprovadas), menos repetição de "cadastro" na escolha de sessão, nas páginas de sessão, no obrigado e na dúvida; declaração de acessibilidade sem o vídeo convite |
 | Linhas de ônibus | **sem lista de linhas** (07/12/2026): fica o texto geral e o link da SPTrans; marcador retirado |
 | iCom | **não haverá iCom neste projeto** (07/12/2026): retirados o botão do Contato, o link do painel de acessibilidade em todas as páginas, o trecho da declaração de acessibilidade, `icomUrl` e `iniciarIcom`. A Libras na página fica com o VLibras |
+| Seção Contato | **retirada da LP** (07/12/2026). O marcador de contato fica só na declaração de acessibilidade e na mensagem de erro do formulário |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
@@ -201,8 +202,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 - **O cinema tem espaço para cadeira de rodas?** `[PREENCHER]`
 
 ### 5.8 Contato
-- "Ficou com alguma dúvida? Fale com a gente: `[PREENCHER: e-mail e/ou WhatsApp]`"
-- Sem botão do iCom (07/12/2026).
+- **Seção retirada** (07/12/2026). Sem botão do iCom (07/12/2026). O contato continua pendente só na declaração de acessibilidade ("Encontrou alguma barreira…") e na mensagem de erro do formulário.
 
 ### 5.9 Rodapé
 - **Régua oficial da Lei Rouanet** (`materiais/regua-logos-rouanet-2026.jpg`), aplicada como foi enviada, sem reordenar nem recolorir. Texto alternativo da imagem: "Tem patrocínio Petrobras. Tem Governo do Brasil. Lei Rouanet. Vale-Cultura. Apoio de mídia: Folha de S.Paulo. Patrocínio: Petrobras. Realização: Ministério da Cultura e Governo do Brasil – Do lado do povo brasileiro." `[PREENCHER: régua em SVG/PDF ou PNG 3200 px e manual de aplicação]`
@@ -290,7 +290,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Régua Rouanet em vetor e manual | arquivos | cliente |
 | Controlador, encarregado e prazo de guarda (LGPD) | dados jurídicos | jurídico |
 | Revisão do aceite e do aviso de privacidade | texto final | jurídico |
-| Contato para dúvidas | e-mail e/ou WhatsApp | cliente |
+| Contato (declaração de acessibilidade e erro do formulário) | e-mail e/ou WhatsApp | cliente |
 | ID do GTM | ID | Iguale |
 | Endpoint do back-end | URL | desenvolvedor |
 | Texto final do e-mail de confirmação | Anexo D | Iguale |
