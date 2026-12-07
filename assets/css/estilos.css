@@ -467,6 +467,14 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   font-size: 0.9375rem;
   font-weight: 700;
 }
+/* Cartaz ao lado das informações (pedido de 07/12/2026) */
+.destaque { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+.destaque__rotulo, .destaque__esgotada, .destaque__acoes { grid-column: 1 / -1; justify-self: start; }
+.destaque__cartaz { display: block; }
+.destaque__cartaz img { display: block; width: 100%; height: auto; border-radius: var(--raio); }
+.destaque__info .destaque__filme { font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
+.destaque__esgotada { margin-top: 1rem; }
+@media (max-width: 22em) { .destaque { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1rem; } }
 .destaque__data { margin: 0 0 0.25rem; font-weight: 700; color: var(--texto-apoio); }
 .destaque__filme { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
 .destaque__ficha { color: var(--texto-apoio); margin-bottom: 0.75rem; }
