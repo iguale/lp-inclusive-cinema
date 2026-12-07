@@ -27,7 +27,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 1. **Back-end e `endpoint`.** Sem eles, o formulário só simula o envio e nenhum cadastro é gravado (seções 2 e 3).
 2. **Endereço definitivo:** `iguale.com.br/sessoes-acessiveis/inclusivecinema/` (a página de Papaya já está no ar nele, 07/12/2026). Já está no `canonical`, `og:url` e `og:image` das páginas.
 3. **Aviso de privacidade** (`privacidade/`, link obrigatório do aceite): ainda com controlador, compartilhamento, prazo de guarda e encarregado `[PREENCHER]`, em revisão jurídica. O texto do aceite no formulário já é o final.
-4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Na página de Papaya só resta o link do iCom, que some ao preencher `icomUrl`. A página principal ainda tem cerca de 13 (contato, sala etc.).
+4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). A página de Papaya não tem mais marcadores visíveis. A página principal ainda tem cerca de 13 (contato, sala etc.).
 5. **Autorização de uso da fonte Petrobras Sans** pelo cliente (seção 4).
 
 ## 0. Checklist de publicação (para o desenvolvedor)
@@ -47,7 +47,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 - [ ] `endpoint`: URL real do back-end. Teste os retornos do contrato (201, 410, 422 e erro) antes de abrir para o público.
 - [ ] Conferir `sessoes`: datas, `inicio` e `esgotada`.
 - [ ] `inscricoesAbertas`: `true` enquanto houver cadastro; `false` para encerrar.
-- [ ] Preencher o que já estiver disponível: `icomUrl`, `gtmId` (o `youtubeId` não tem efeito: o vídeo convite saiu da página em 05/12/2026). Cada um, quando preenchido, faz sumir o marcador correspondente.
+- [ ] Preencher o que já estiver disponível: `gtmId` (o `youtubeId` não tem efeito: o vídeo convite saiu da página em 05/12/2026). Cada um, quando preenchido, faz sumir o marcador correspondente.
 - [ ] Deixar `hoje: ""` (só serve para testes).
 
 **Back-end**
@@ -92,7 +92,6 @@ Abra `http://localhost:8000/`. Todos os caminhos são relativos, então a págin
 | `endpoint` | URL do back-end que recebe os cadastros. `"mock"` simula as respostas | `"mock"` · `[PREENCHER]` |
 | `evento` | identificador enviado no campo `evento` | `"inclusive-cinema-2026"` |
 | `sessoes` | uma entrada por sessão, com a data `AAAA-MM-DD` como chave: `filme`, `inicio` (data e hora com fuso), `esgotada` e `youtubeId` (só o ID do vídeo convite) | 12/12 Papaya e 19/12 Nosso Segredo, nenhuma esgotada, sem vídeo |
-| `icomUrl` | link do atendimento em Libras pelo iCom | `""` · `[PREENCHER]` |
 | `gtmId` | ID do Google Tag Manager (`GTM-XXXXXXX`). Vazio = sem analytics | `""` · `[PREENCHER]` |
 | `inscricoesAbertas` | `false` esconde os botões de cadastro e o formulário e mostra "O cadastro está encerrado." | `true` |
 | `hoje` | só para testes: simula outra data e hora | `""` |
@@ -191,7 +190,7 @@ Proposta no Anexo D do `CLAUDE.md` `[CONFIRMAR]`. Envie em texto real, com vers�
 │   ├── css/estilos.css         # tema claro (cores do site do Espaço Petrobras)
 │   ├── fonts/                  # Petrobras Sans (Regular, Bold, ExtraBold), arquivos originais do site do cinema
 │   ├── js/config.js            # configuração (seção 2)
-│   ├── js/principal.js         # sessões automáticas, menu, vídeo em janela, cadastro aberto/encerrado, iCom, âncoras, GTM
+│   ├── js/principal.js         # sessões automáticas, menu, vídeo em janela, cadastro aberto/encerrado, âncoras, GTM
 │   ├── js/inscricao.js         # sessões no formulário, validação, envio, estados, modo de teste
 │   ├── js/barra-acessibilidade.js  # barra da Iguale Digital e painel "Acessibilidade" (igual ao de Crime Sem Castigo)
 │   ├── img/logos/              # Espaço Petrobras (horizontal, horizontal branco, empilhado), régua Rouanet (P&B e cor), Iguale
@@ -234,7 +233,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 | Controlador dos dados, compartilhamento, prazo de guarda e contato do encarregado | `privacidade/index.html` | jurídico |
 | Revisão do aceite e do aviso de privacidade | `cadastro/index.html` (aceite), `privacidade/index.html` | jurídico |
 | Contato para dúvidas (e-mail e/ou WhatsApp) | `index.html` (Contato), `acessibilidade/index.html`, `assets/js/inscricao.js` (constante `CONTATO`) | cliente |
-| Link do iCom; ID do Google Tag Manager | `assets/js/config.js` | Iguale |
+| ID do Google Tag Manager | `assets/js/config.js` | Iguale |
 | Endpoint do back-end | `assets/js/config.js` | desenvolvedor |
 | Endereço final da página | `canonical`, `og:url`, `og:image` nas quatro páginas | Iguale e cliente |
 | Favicon | `<head>` das quatro páginas (linha comentada) | Iguale |
@@ -250,7 +249,7 @@ Com Chromium (Playwright) e axe-core 4.10, em 04/12/2026, nas oito páginas (166
 - **Reflow:** sem rolagem horizontal em 320, 375, 640 (equivale a 1280 px com zoom de 200%), 768, 1024, 1280 e 1440 px.
 - **Sessões automáticas:** em 08/12, duas sessões com Papaya como próxima; em 12/12 às 11h, Papaya sai e Nosso Segredo vira a próxima (programação, destaque e formulário); em 19/12 às 11h, aviso de encerramento na página e no cadastro; na escolha do cadastro, a sessão passada some; na página de uma sessão passada, o formulário dá lugar ao aviso com link para as outras; o link antigo `cadastro/?sessao=` leva à página da sessão.
 - **Formulário:** página de cada sessão (h1 com o filme, sem caixas de sessão, envia `sessoes` só com a data dela), envio vazio (resumo com foco e 4 erros, `aria-invalid`, `aria-describedby`, link do resumo leva ao campo), regra "Não preciso" nos dois sentidos, telefone opcional mas validado se preenchido, botão "Enviando…" desabilitado, estados ok (com link para as outras sessões), esgotado (formulário some, link para as outras sessões), inválido (422) e erro, e o JSON conferido contra o contrato (sem CPF).
-- **Configuração:** `inscricoesAbertas: false` (também na escolha), `esgotada: true` (card, escolha sem botão e página da sessão com aviso, com axe), `icomUrl`, `youtubeId` (o `iframe` do `youtube-nocookie.com` só aparece depois do clique; Esc e "Fechar" devolvem o foco ao botão e param o vídeo).
+- **Configuração:** `inscricoesAbertas: false` (também na escolha), `esgotada: true` (card, escolha sem botão e página da sessão com aviso, com axe), `youtubeId` (o `iframe` do `youtube-nocookie.com` só aparece depois do clique; Esc e "Fechar" devolvem o foco ao botão e param o vídeo).
 - **Âncoras e teclado:** `#programacao`, `#como-participar` e `#duvidas` abertas pelo endereço param no lugar certo no celular; menu do celular com `aria-expanded` e Esc.
 - **Terminologia:** nenhuma ocorrência de "deficiente", "portador", "pessoas especiais", "linguagem de sinais", "MovieReading" ou "casa abre".
 - **Revisão visual:** computador, celular, escolha do cadastro, página de Papaya (computador e celular) e alto contraste.

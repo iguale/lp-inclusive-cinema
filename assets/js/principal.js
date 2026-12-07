@@ -1,6 +1,6 @@
 /*
  * Comportamentos comuns: sessões (passadas, esgotadas e próxima), menu no celular,
- * vídeos convite sob clique, cadastro aberto/encerrado, link do iCom,
+ * vídeos convite sob clique, cadastro aberto/encerrado,
  * <details> por âncora, correção da âncora inicial e Google Tag Manager.
  * Usado em todas as páginas; cada parte só age se o elemento existir.
  */
@@ -192,7 +192,7 @@
     document.querySelectorAll("[data-cadastro-encerrado]").forEach(function (el) { el.hidden = aberto; });
   }
 
-  /* ---------- Link do iCom ---------- */
+  /* ---------- Página de obrigado ---------- */
   /* Página de obrigado: mostra o e-mail que o formulário guardou na sessão do navegador
    * (sessionStorage, nunca no endereço) e apaga o dado logo depois de usar. */
   function preencherEmailConfirmado() {
@@ -205,14 +205,6 @@
     } catch (e) { /* sem sessionStorage: fica o texto genérico */ }
   }
 
-  function iniciarIcom() {
-    var url = (config.icomUrl || "").trim();
-    document.querySelectorAll("[data-icom]").forEach(function (link) {
-      if (url) link.href = url;
-      else link.hidden = true;
-    });
-    document.querySelectorAll("[data-icom-pendente]").forEach(function (m) { m.hidden = !!url; });
-  }
 
   /* ---------- Abre o <details> quando a âncora aponta para dentro dele ---------- */
   function abrirDetalhesDaAncora() {
@@ -260,7 +252,6 @@
     iniciarMenu();
     iniciarVideos();
     iniciarCadastro();
-    iniciarIcom();
     preencherEmailConfirmado();
     abrirDetalhesDaAncora();
     corrigirAncoraInicial();

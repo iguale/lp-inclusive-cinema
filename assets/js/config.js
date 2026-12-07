@@ -24,10 +24,6 @@ window.IC_CONFIG = {
     "2026-12-19": { filme: "Nosso Segredo", inicio: "2026-12-19T11:00:00-03:00", esgotada: false, youtubeId: "" }
   },
 
-  // Link do atendimento em Libras pelo iCom da Iguale.
-  // [PREENCHER: link do iCom da Iguale]
-  icomUrl: "",
-
   // ID do Google Tag Manager (por exemplo "GTM-XXXXXXX"). Vazio = sem analytics.
   // [PREENCHER: ID]
   gtmId: "",

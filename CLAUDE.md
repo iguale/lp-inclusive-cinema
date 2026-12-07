@@ -45,6 +45,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Página de Nosso Segredo independente | **igual à de Papaya** (07/12/2026): `cadastro/nosso-segredo/` e o obrigado com os mesmos itens `OCULTO-TEMPORARIO` (cabeçalho, atalho do menu, "Voltar", "Cancelar e voltar", links para a LP) |
 | Segmentação dos textos | **revisada em 07/12/2026**: um assunto por parágrafo (Sobre em 2 + 4 parágrafos, sem mudar as palavras aprovadas), menos repetição de "cadastro" na escolha de sessão, nas páginas de sessão, no obrigado e na dúvida; declaração de acessibilidade sem o vídeo convite |
 | Linhas de ônibus | **sem lista de linhas** (07/12/2026): fica o texto geral e o link da SPTrans; marcador retirado |
+| iCom | **não haverá iCom neste projeto** (07/12/2026): retirados o botão do Contato, o link do painel de acessibilidade em todas as páginas, o trecho da declaração de acessibilidade, `icomUrl` e `iniciarIcom`. A Libras na página fica com o VLibras |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
@@ -65,12 +66,12 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 
 - **Stack:** HTML5, CSS e JavaScript puro, sem framework e sem etapa de build. Funciona como arquivos estáticos dentro da pasta da LP, com caminhos relativos.
 - **Só front-end:** o back-end (gravação dos cadastros e e-mail de confirmação) fica com a equipe de desenvolvimento. O formulário envia para um endpoint configurável e segue o contrato da seção 7.
-- **Configuração em um lugar só:** `assets/js/config.js` reúne `endpoint`, a lista de sessões (data, filme, status), `youtubeId` (se houver vídeo), `icomUrl`, `gtmId` e `inscricoesAbertas`.
+- **Configuração em um lugar só:** `assets/js/config.js` reúne `endpoint`, a lista de sessões (data, filme, status), `youtubeId` (se houver vídeo), `gtmId` e `inscricoesAbertas`.
 - **Modo de teste:** com `endpoint: "mock"`, o formulário simula as respostas do servidor; `?simular=ok|esgotado|invalido|erro` escolhe qual. `?hoje=AAAA-MM-DDTHH:MM:SS-03:00` simula outra data (para testar a troca de sessões).
 - **Status das sessões automático:** a partir de `inicio` de cada sessão no `config.js`, a sessão que já começou some da programação, do destaque da abertura e do formulário, e a primeira futura ganha "Próxima sessão". Sem sessões pela frente, a página mostra o aviso de encerramento. Não é preciso editar o HTML (decisão da seção 0: sessões passadas não aparecem).
 - **Reaproveitar de `referencia/crime-sem-castigo/` (já testado com axe sem erros):**
   - barra de acessibilidade e painel "Acessibilidade" completo (tamanho do texto, espaçar o texto, fonte mais legível, guia de leitura, seis contrastes, destacar links, atalhos, "Restaurar tudo"), em `assets/js/barra-acessibilidade.js` e `id_a11y/id_a11y.css`;
-  - VLibras (snippet oficial) e botão do iCom: "Atendimento em Libras pelo iCom (abre em nova aba)" `[PREENCHER: link do iCom da Iguale]`;
+  - VLibras (snippet oficial). **Sem iCom neste projeto** (07/12/2026);
   - formulário acessível (`assets/js/inscricao.js`): validação ao enviar, resumo de erros com foco, `aria-invalid` + `aria-describedby`, regra do "Não preciso", campo-armadilha `site`, botão "Enviando…", estados de resposta;
   - janela de vídeo que só carrega o YouTube depois do clique (se houver vídeo);
   - correção de âncoras ao carregar (`corrigirAncoraInicial` em `principal.js`) e **sem `scroll-behavior: smooth`**;
@@ -201,7 +202,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 
 ### 5.8 Contato
 - "Ficou com alguma dúvida? Fale com a gente: `[PREENCHER: e-mail e/ou WhatsApp]`"
-- Botão do iCom.
+- Sem botão do iCom (07/12/2026).
 
 ### 5.9 Rodapé
 - **Régua oficial da Lei Rouanet** (`materiais/regua-logos-rouanet-2026.jpg`), aplicada como foi enviada, sem reordenar nem recolorir. Texto alternativo da imagem: "Tem patrocínio Petrobras. Tem Governo do Brasil. Lei Rouanet. Vale-Cultura. Apoio de mídia: Folha de S.Paulo. Patrocínio: Petrobras. Realização: Ministério da Cultura e Governo do Brasil – Do lado do povo brasileiro." `[PREENCHER: régua em SVG/PDF ou PNG 3200 px e manual de aplicação]`
@@ -290,7 +291,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Controlador, encarregado e prazo de guarda (LGPD) | dados jurídicos | jurídico |
 | Revisão do aceite e do aviso de privacidade | texto final | jurídico |
 | Contato para dúvidas | e-mail e/ou WhatsApp | cliente |
-| Link do iCom, ID do GTM | URL e ID | Iguale |
+| ID do GTM | ID | Iguale |
 | Endpoint do back-end | URL | desenvolvedor |
 | Texto final do e-mail de confirmação | Anexo D | Iguale |
 
