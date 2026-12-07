@@ -267,7 +267,8 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   text-decoration: none;
 }
 .marca__logo { width: 15rem; max-width: 100%; }
-.marca__projeto { font-family: var(--fonte-titulo); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--verde); }
+/* Nome do projeto com a mesma largura do logo (07/12/2026): o tamanho acompanha a largura do logo (15rem / 12rem) */
+.marca__projeto { font-family: var(--fonte-titulo); font-size: 1.61rem; line-height: 1.1; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--verde); }
 
 .menu__botao {
   display: inline-flex;
@@ -319,6 +320,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 @media (max-width: 55.99em) {
   .cabecalho { position: relative; }
   .marca__logo { width: 12rem; }
+  .marca__projeto { font-size: 1.29rem; }
   .js .menu__lista { display: none; }
   .js .menu__lista.menu__lista--aberta {
     position: absolute;
@@ -444,7 +446,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   border-radius: 999px;
   background: var(--branco);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 700; /* negrito em todos os selos (07/12/2026) */
 }
 .selo .icone { width: 1.6em; height: 1.6em; color: var(--verde); }
 .selo .icone--ad, .selo .icone--lse { width: 2.2em; }
