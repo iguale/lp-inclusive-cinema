@@ -27,7 +27,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | CPF | **não coletar** |
 | Telefone | **opcional** (validado só se preenchido) |
 | Classificação de Papaya | **livre** (confirmado em 05/12/2026; o release dizia 10 anos). Selo "L" na cor oficial |
-| Horário de retirada dos ingressos | **a partir das 10h** (confirmado em 04/12/2026, como no vídeo convite de Papaya; o release dizia 10h30) |
+| Horário de retirada dos ingressos | **a partir das 10h** (confirmado em 04/12/2026, como no vídeo convite de Papaya; o release dizia 10h30). Em 07/12/2026: fica fixo, com retirada às 10h e sessão às 11h, em "Como participar", nas dúvidas e nos cadastros; se alguma sessão mudar de horário, ajustar esses textos |
 | Texto do aceite | **texto final** em 04/12/2026 (Anexo C): "Li e entendi o aviso de privacidade…", cobre o dado de recursos e o cadastro de criança pelo responsável legal |
 | Fonte | **Petrobras Sans**, a do site do cinema, sempre que ficar bom (04/12/2026); corpo em Regular, não Light |
 | Endereço do formulário | `cadastro/<filme>/` por sessão; `cadastro/` lista as sessões |
@@ -38,11 +38,12 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Selos e recursos | ícone de ingresso em "Entrada gratuita" e de pipoca e refrigerante (desenhos próprios, `assets/img/icones/`); nos cards, cada recurso fica num box, no mesmo padrão dos selos da abertura (05/12/2026) |
 | Régua oficial | **versão colorida** (05/12/2026), `assets/img/logos/regua-rouanet-cor.*`. A preto e branco continua em `regua-rouanet-pb.*` |
 | Cabeçalho | "Inclusive Cinema" com a **mesma largura do logo** do Espaço Petrobras de Cinema logo acima (07/12/2026) |
-| Sigla LSE | **sempre "legenda para surdos e ensurdecidos (LSE)"**, com a sigla no fim, em todo o site, inclusive títulos, selos e metadados (07/12/2026) |
+| Sigla LSE | **sempre "legenda para surdos e ensurdecidos (LSE)"**, com a sigla no fim, em todo o site, inclusive títulos e metadados (07/12/2026). **Exceção: nos selos**, o texto fica sem "(LSE)", porque o ícone ao lado já mostra a sigla (07/12/2026) |
 | Selos | texto **em negrito** em todos os selos (abertura e cards) (07/12/2026) |
 | Crédito da Iguale | **logo da Iguale e "Acessibilidade: Iguale" retirados do rodapé** (07/12/2026). Fica só "Página desenvolvida pela Iguale Digital" na lista de links do rodapé |
 | Endereço da LP | **`iguale.com.br/sessoes-acessiveis/inclusivecinema/`**, hospedado pela Iguale (a página de Papaya está no ar desde 07/12/2026). Está no `canonical` e no Open Graph |
 | Página de Nosso Segredo independente | **igual à de Papaya** (07/12/2026): `cadastro/nosso-segredo/` e o obrigado com os mesmos itens `OCULTO-TEMPORARIO` (cabeçalho, atalho do menu, "Voltar", "Cancelar e voltar", links para a LP) |
+| Segmentação dos textos | **revisada em 07/12/2026**: um assunto por parágrafo (Sobre em 2 + 4 parágrafos, sem mudar as palavras aprovadas), menos repetição de "cadastro" na escolha de sessão, nas páginas de sessão, no obrigado e na dúvida; declaração de acessibilidade sem o vídeo convite |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
@@ -191,7 +192,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 - **O ingresso tem custo?** Não. A entrada é gratuita.
 - **Como retiro o ingresso?** Na bilheteria do Espaço Petrobras de Cinema, a partir das 10h, no dia da sessão.
 - **Como recebo a pipoca e o refrigerante?** Ao retirar o ingresso, você recebe um voucher para trocar na bombonière.
-- **Preciso fazer cadastro?** `[CONFIRMAR conforme a seção 0]`
+- **Preciso fazer cadastro?** "Sim. As vagas são limitadas, e o cadastro garante o seu lugar." + "Na programação, use o botão “Cadastrar para esta sessão” do filme que você quer ver. Cada sessão e cada pessoa precisam de um cadastro próprio, e você recebe um e-mail de confirmação." (07/12/2026)
 - **Preciso de aplicativo ou fone?** Não. Os recursos de acessibilidade estarão abertos para todo o público, direto na tela e no som da sala.
 - **A que horas devo chegar?** A retirada de ingressos começará às 10h, e a sessão começará às 11h.
 - **Qual é a classificação indicativa?** Cada filme tem a sua: veja na programação.
@@ -210,7 +211,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 
 **Escolha (`cadastro/index.html`):** `h1` "Cadastro para as sessões do Inclusive Cinema", texto "Cada sessão tem o seu próprio cadastro" e um cartão por sessão futura (filme, data, ficha, classificação, botão "Fazer cadastro"). Links antigos `cadastro/?sessao=AAAA-MM-DD` redirecionam para a página da sessão.
 
-**Página da sessão — topo:** "← Voltar para a página do Inclusive Cinema" (oculto em Papaya, seção 0) · sobretítulo "Inclusive Cinema · Espaço Petrobras de Cinema" · `h1` "Cadastro para a sessão acessível de {filme}" · resumo da sessão (data, filme, ficha, classificação e "Audiodescrição aberta no som da sala. Janela de Libras e legenda para surdos e ensurdecidos (LSE) na tela."; o link "Ver as outras sessões" está oculto) · dois parágrafos: "Faça o seu cadastro gratuito para esta sessão. As vagas são limitadas, e o cadastro garante o seu lugar." e "Cada pessoa faz o próprio cadastro, e você recebe um e-mail de confirmação." · "Campos marcados com * são obrigatórios." Se a sessão já começou ou esgotou, o formulário dá lugar ao aviso, com link para as sessões ainda abertas.
+**Página da sessão — topo:** "← Voltar para a página do Inclusive Cinema" (oculto em Papaya, seção 0) · sobretítulo "Inclusive Cinema · Espaço Petrobras de Cinema" · `h1` "Cadastro para a sessão acessível de {filme}" · resumo da sessão (data, filme, ficha, classificação e "Audiodescrição aberta no som da sala. Janela de Libras e legenda para surdos e ensurdecidos (LSE) na tela."; o link "Ver as outras sessões" está oculto) · dois parágrafos: "Faça o seu cadastro gratuito para esta sessão. As vagas são limitadas, e o cadastro garante o seu lugar." e "Cada pessoa precisa se cadastrar, e você recebe um e-mail de confirmação." · "Campos marcados com * são obrigatórios." Se a sessão já começou ou esgotou, o formulário dá lugar ao aviso, com link para as sessões ainda abertas.
 
 | Campo | Tipo | Regras |
 |---|---|---|
