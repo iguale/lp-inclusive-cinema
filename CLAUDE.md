@@ -163,7 +163,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
   - **AD · Audiodescrição:** "Narração em áudio na sala que descreve gestos, expressões, figurinos e cenários para pessoas cegas ou com baixa visão."
   - **LSE · Legenda para Surdos e Ensurdecidos:** "Transcrição na tela com diálogos, identificação de personagens, efeitos sonoros e trilha musical."
   - **Libras · Janela de Libras:** "Tradução simultânea em Língua Brasileira de Sinais por um intérprete na tela."
-- `h3` "No local": "Haverá uma equipe de recepção para o público e atendimento em Libras no cinema." (confirmado em 05/12/2026; **não haverá bate-papo**)
+- `h3` "No local": "Haverá uma equipe de recepção para o público e atendimento em Libras no cinema." (confirmado em 05/12/2026; **não haverá bate-papo**). Fica num box de destaque, com borda verde e ícone de acessibilidade (07/12/2026).
 
 ### 5.4 Como participar
 - `h2`: "Como participar"

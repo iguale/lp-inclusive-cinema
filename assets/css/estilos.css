@@ -132,8 +132,18 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   text-align: center;
 }
 .nota-pendente { margin-top: 1.5rem; }
-.no-local { margin-top: 2rem; }
-.no-local p { margin-bottom: 0; }
+/* "No local" em box de destaque (07/12/2026) */
+.no-local {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--verde);
+  border-left-width: 6px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+}
+.no-local .subtitulo { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 0.5rem; }
+.no-local .subtitulo .icone { width: 1.75rem; height: 1.75rem; color: var(--verde); }
+.no-local p { margin-bottom: 0; font-size: 1.0625rem; }
 
 /* ---------- Ícones (máscara pintada com a cor do texto) ---------- */
 .icone {
