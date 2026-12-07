@@ -41,13 +41,11 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Sigla LSE | **sempre "legenda para surdos e ensurdecidos (LSE)"**, com a sigla no fim, em todo o site, inclusive títulos, selos e metadados (07/12/2026) |
 | Selos | texto **em negrito** em todos os selos (abertura e cards) (07/12/2026) |
 | Crédito da Iguale | **logo da Iguale e "Acessibilidade: Iguale" retirados do rodapé** (07/12/2026). Fica só "Página desenvolvida pela Iguale Digital" na lista de links do rodapé |
+| Endereço da LP | **`iguale.com.br/sessoes-acessiveis/inclusivecinema/`**, hospedado pela Iguale (a página de Papaya está no ar desde 07/12/2026). Está no `canonical` e no Open Graph |
+| Página de Nosso Segredo independente | **igual à de Papaya** (07/12/2026): `cadastro/nosso-segredo/` e o obrigado com os mesmos itens `OCULTO-TEMPORARIO` (cabeçalho, atalho do menu, "Voltar", "Cancelar e voltar", links para a LP) |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
-**Ainda em aberto** (com o padrão usado na página):
-
-| Decisão | Padrão até a resposta |
-|---|---|
-| Endereço da LP e quem hospeda | `iguale.com.br/inclusivecinema` `[CONFIRMAR]` (está no `canonical` e no Open Graph das páginas) |
+**Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
 
 ## 1. Contexto
 
@@ -281,7 +279,6 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 
 | Marcador | O que falta | Quem envia |
 |---|---|---|
-| Decisões da seção 0 | endereço da LP | Iguale e cliente |
 | Cartaz de Papaya em resolução maior | o recebido tem 463×662 px (já está na página); Nosso Segredo chegou em boa resolução | distribuidora |
 | Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |
 | Acessibilidade do local; linhas de ônibus | dados do cinema | cliente |

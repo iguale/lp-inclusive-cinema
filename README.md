@@ -4,13 +4,13 @@ Página das sessões acessíveis e gratuitas do **Inclusive Cinema**, aos sábad
 
 | Página | Endereço provisório `[CONFIRMAR]` |
 |---|---|
-| Principal | `iguale.com.br/inclusivecinema/` |
-| Cadastro: escolha da sessão | `iguale.com.br/inclusivecinema/cadastro/` |
-| Cadastro: Papaya (12/12) | `iguale.com.br/inclusivecinema/cadastro/papaya/` |
-| Cadastro: Nosso Segredo (19/12) | `iguale.com.br/inclusivecinema/cadastro/nosso-segredo/` |
+| Principal | `iguale.com.br/sessoes-acessiveis/inclusivecinema/` |
+| Cadastro: escolha da sessão | `iguale.com.br/sessoes-acessiveis/inclusivecinema/cadastro/` |
+| Cadastro: Papaya (12/12) | `iguale.com.br/sessoes-acessiveis/inclusivecinema/cadastro/papaya/` |
+| Cadastro: Nosso Segredo (19/12) | `iguale.com.br/sessoes-acessiveis/inclusivecinema/cadastro/nosso-segredo/` |
 | Cadastro recebido (obrigado), uma por sessão | `.../cadastro/papaya/obrigado/` e `.../cadastro/nosso-segredo/obrigado/` (fora dos buscadores, `noindex`) |
-| Aviso de privacidade | `iguale.com.br/inclusivecinema/privacidade/` |
-| Declaração de acessibilidade | `iguale.com.br/inclusivecinema/acessibilidade/` |
+| Aviso de privacidade | `iguale.com.br/sessoes-acessiveis/inclusivecinema/privacidade/` |
+| Declaração de acessibilidade | `iguale.com.br/sessoes-acessiveis/inclusivecinema/acessibilidade/` |
 
 HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificações estão no `CLAUDE.md` (seção 0 com as decisões já tomadas). Base técnica e de acessibilidade: LP de *Crime Sem Castigo* (`iguale/lp-crimesemcastigo`, commit `929ceec`).
 
@@ -20,12 +20,12 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do repositório `iguale/lp-inclusive-cinema`. O pacote `.zip` traz a pasta `site/` (exatamente o que vai para o servidor) e este README.
 
-**O que está pronto:** as oito páginas (seis mais as duas de "cadastro recebido"), com acessibilidade testada (axe sem erros nos seis contrastes, telas de 320 a 1440 px, teclado, formulário, âncoras). A página de cadastro de **Papaya** funciona sozinha, sem vínculo com a principal (cabeçalho e links de volta ocultos, seção 0 do `CLAUDE.md`), e é a que está mais perto de ir ao ar.
+**O que está pronto:** as oito páginas (seis mais as duas de "cadastro recebido"), com acessibilidade testada (axe sem erros nos seis contrastes, telas de 320 a 1440 px, teclado, formulário, âncoras). As páginas de cadastro de **Papaya** (já no ar em `iguale.com.br/sessoes-acessiveis/inclusivecinema/cadastro/papaya/`) e de **Nosso Segredo** funcionam sozinhas, sem vínculo com a principal (cabeçalho e links de volta ocultos, seção 0 do `CLAUDE.md`). A de Nosso Segredo segue exatamente o padrão da de Papaya (07/12/2026).
 
 **O que impede abrir ao público** (o desenvolvedor resolve os dois primeiros; os outros dependem da Iguale e do cliente):
 
 1. **Back-end e `endpoint`.** Sem eles, o formulário só simula o envio e nenhum cadastro é gravado (seções 2 e 3).
-2. **Endereço definitivo.** Se não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image`.
+2. **Endereço definitivo:** `iguale.com.br/sessoes-acessiveis/inclusivecinema/` (a página de Papaya já está no ar nele, 07/12/2026). Já está no `canonical`, `og:url` e `og:image` das páginas.
 3. **Aviso de privacidade** (`privacidade/`, link obrigatório do aceite): ainda com controlador, compartilhamento, prazo de guarda e encarregado `[PREENCHER]`, em revisão jurídica. O texto do aceite no formulário já é o final.
 4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Na página de Papaya só resta o link do iCom, que some ao preencher `icomUrl`. A página principal ainda tem cerca de 13 (contato, sala etc.).
 5. **Autorização de uso da fonte Petrobras Sans** pelo cliente (seção 4).
@@ -40,7 +40,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 - [ ] O servidor precisa abrir o `index.html` de cada pasta (`cadastro/`, `privacidade/`, `acessibilidade/`) e redirecionar `/inclusivecinema` para `/inclusivecinema/` (com barra), senão os caminhos relativos quebram.
 - [ ] **Publicar só:** `index.html`, `cadastro/`, `privacidade/`, `acessibilidade/`, `assets/` e `id_a11y/`. **Não publicar:** `.git/`, `CLAUDE.md`, `README.md`, `LEIA-PRIMEIRO.md`, `materiais/`, `documentos/` (arquivos de trabalho, como o aviso de privacidade em Word para o jurídico). Opcionais (a página não carrega): os `.png`/`.jpg` de `assets/img/logos/` (servem para o e-mail de confirmação) e `regua-rouanet-cor.*`.
 - [ ] `assets/js/config.js` com cache curto (ou sem cache), para que trocas de configuração apareçam logo.
-- [ ] Se o endereço final não for `iguale.com.br/inclusivecinema/`, trocar `canonical`, `og:url` e `og:image` nas oito páginas.
+- [x] Endereço final `iguale.com.br/sessoes-acessiveis/inclusivecinema/` no `canonical`, `og:url` e `og:image` das páginas.
 
 **Configuração (`assets/js/config.js`, seção 2)**
 
@@ -99,7 +99,7 @@ Abra `http://localhost:8000/`. Todos os caminhos são relativos, então a págin
 
 ### Sessões automáticas
 
-> **Papaya independente por enquanto (04/12/2026):** em `cadastro/papaya/`, o cabeçalho (logo e menu), o atalho "Ir para o menu" e os links "Voltar" e "Cancelar e voltar" estão ocultos, comentados no HTML com a etiqueta `OCULTO-TEMPORARIO`. Para restaurar, procure a etiqueta e descomente. O `<form data-raiz>` mantém os links das mensagens apontando para a página principal.
+> **Papaya e Nosso Segredo independentes por enquanto (04/12 e 07/12/2026):** em `cadastro/papaya/` e `cadastro/nosso-segredo/` (e nas páginas de obrigado), o cabeçalho (logo e menu), o atalho "Ir para o menu" e os links "Voltar" e "Cancelar e voltar" estão ocultos, comentados no HTML com a etiqueta `OCULTO-TEMPORARIO`. Para restaurar, procure a etiqueta e descomente. O `<form data-raiz>` mantém os links das mensagens apontando para a página principal.
 
 **Cada sessão tem a sua página de cadastro** (decisão de 04/12/2026): `cadastro/papaya/` e `cadastro/nosso-segredo/`, cada uma com o `<form data-sessao="AAAA-MM-DD">` da sua sessão. `cadastro/` é a página de escolha, com um cartão por sessão que leva à página dela. Os botões "Cadastrar para esta sessão" da página principal levam direto à página da sessão; "Fazer cadastro" leva à escolha.
 
