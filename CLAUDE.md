@@ -47,6 +47,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Linhas de ônibus | **sem lista de linhas** (07/12/2026): fica o texto geral e o link da SPTrans; marcador retirado |
 | iCom | **não haverá iCom neste projeto** (07/12/2026): retirados o botão do Contato, o link do painel de acessibilidade em todas as páginas, o trecho da declaração de acessibilidade, `icomUrl` e `iniciarIcom`. A Libras na página fica com o VLibras |
 | Seção Contato | **retirada da LP** (07/12/2026). O marcador de contato fica só na declaração de acessibilidade e na mensagem de erro do formulário |
+| Acessibilidade do local | **preenchida com os dados do cinema** (07/12/2026): rampa, elevador da Sala 2, 4 lugares para cadeira de rodas (mais na lateral, se preciso) e banheiros acessíveis ao fundo do saguão |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
@@ -187,7 +188,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
   - **Metrô:** "a estação mais próxima é a Consolação (Linha 2-Verde), a cerca de 250 metros do cinema. A estação Paulista (Linha 4-Amarela) é ligada à Consolação por um corredor subterrâneo." (fonte: Radar 360; `[CONFIRMAR]` com o cinema)
   - **Ônibus:** "várias linhas passam pela Avenida Paulista e pela Rua da Consolação, perto do cinema." + link "Consultar linhas e itinerários no site da SPTrans (abre em nova aba)" (sem lista de linhas: decidido em 07/12/2026, porque as linhas mudam e o link da SPTrans fica sempre atualizado)
 - Link "Abrir o endereço no Google Maps (abre em nova aba)".
-- `h3` "Acessibilidade do local": `[PREENCHER: acesso, banheiro, elevador, espaços para cadeira de rodas por sala]`.
+- `h3` "Acessibilidade do local" (dados do cinema, 07/12/2026): **Entrada:** rampa na entrada do cinema e elevador para a Sala 2 · **Cadeira de rodas:** 4 lugares reservados na Sala 2 e espaço na lateral para mais cadeiras, se for preciso · **Banheiros acessíveis:** ao fundo do saguão, o feminino à esquerda de quem entra e o masculino à direita.
 
 ### 5.7 Dúvidas frequentes
 `details` e `summary`, acessíveis por teclado sem JavaScript:
@@ -199,7 +200,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 - **Preciso de aplicativo ou fone?** Não. Os recursos de acessibilidade estarão abertos para todo o público, direto na tela e no som da sala.
 - **A que horas devo chegar?** A retirada de ingressos começará às 10h, e a sessão começará às 11h.
 - **Qual é a classificação indicativa?** Cada filme tem a sua: veja na programação.
-- **O cinema tem espaço para cadeira de rodas?** `[PREENCHER]`
+- **O cinema tem espaço para cadeira de rodas?** "Sim. A Sala 2 tem 4 lugares reservados para pessoas em cadeira de rodas e espaço na lateral para mais cadeiras, se for preciso." + "A entrada do cinema tem rampa, e a sala tem acesso por elevador. Os banheiros acessíveis ficam ao fundo do saguão." (07/12/2026)
 
 ### 5.8 Contato
 - **Seção retirada** (07/12/2026). Sem botão do iCom (07/12/2026). O contato continua pendente só na declaração de acessibilidade ("Encontrou alguma barreira…") e na mensagem de erro do formulário.
@@ -283,8 +284,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Marcador | O que falta | Quem envia |
 |---|---|---|
 | Cartaz de Papaya em resolução maior | o recebido tem 463×662 px (já está na página); Nosso Segredo chegou em boa resolução | distribuidora |
-| Capacidade de cada sessão, cadeira de rodas | dados do cinema | cliente |
-| Acessibilidade do local | dados do cinema | cliente |
+| Capacidade de cada sessão (back-end) | dados do cinema | cliente |
 | Logos do Espaço Petrobras em SVG e negativo | arquivos | cliente |
 | Petrobras Sans | autorização de uso (arquivos já no projeto) | cliente |
 | Régua Rouanet em vetor e manual | arquivos | cliente |

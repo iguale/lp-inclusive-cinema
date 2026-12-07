@@ -27,7 +27,7 @@ Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do re
 1. **Back-end e `endpoint`.** Sem eles, o formulário só simula o envio e nenhum cadastro é gravado (seções 2 e 3).
 2. **Endereço definitivo:** `iguale.com.br/sessoes-acessiveis/inclusivecinema/` (a página de Papaya já está no ar nele, 07/12/2026). Já está no `canonical`, `og:url` e `og:image` das páginas.
 3. **Aviso de privacidade** (`privacidade/`, link obrigatório do aceite): ainda com controlador, compartilhamento, prazo de guarda e encarregado `[PREENCHER]`, em revisão jurídica. O texto do aceite no formulário já é o final.
-4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). A página de Papaya não tem mais marcadores visíveis. A página principal ainda tem cerca de 13 (contato, sala etc.).
+4. **Marcadores visíveis.** Tudo que falta aparece na página como `[PREENCHER]`/`[CONFIRMAR]` (lista na seção 5). Desde 07/12/2026, a página principal e as páginas de Papaya e Nosso Segredo não têm mais marcadores visíveis (o do favicon fica num comentário). Ainda há marcadores na política de privacidade (dados jurídicos), na declaração de acessibilidade (contato) e na mensagem de erro do formulário (contato).
 5. **Autorização de uso da fonte Petrobras Sans** pelo cliente (seção 4).
 
 ## 0. Checklist de publicação (para o desenvolvedor)
@@ -225,7 +225,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 |---|---|---|
 | Cartaz de Papaya em resolução maior (o recebido tem 463×662 px; no card fica bom, mas em tela de alta densidade perde nitidez) | `assets/img/filmes/papaya-*` (gerar 320 e 640 px de largura, WebP + JPG, e trocar o `srcset` em `index.html`) | distribuidora/produtora |
 | Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
-| Capacidade de cada sessão e espaços para cadeira de rodas (sala: Sala 2, confirmada em 07/12/2026) | `index.html`, "Local" e dúvidas | cliente |
+| Capacidade de cada sessão (para o controle de vagas do back-end; não aparece na página) | back-end | cliente |
 | Acesso, banheiro acessível e elevador | `index.html`, "Local" | cliente |
 | Logos do Espaço Petrobras em SVG e versão negativa oficial | `assets/img/logos/` | cliente |
 | Petrobras Sans: autorização de uso nesta página (os arquivos já estão em `assets/fonts/`) | `assets/css/estilos.css` (`@font-face`) | cliente |
