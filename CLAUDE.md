@@ -40,6 +40,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Cabeçalho | "Inclusive Cinema" com a **mesma largura do logo** do Espaço Petrobras de Cinema logo acima (07/12/2026) |
 | Sigla LSE | **sempre "legenda para surdos e ensurdecidos (LSE)"**, com a sigla no fim, em todo o site, inclusive títulos, selos e metadados (07/12/2026) |
 | Selos | texto **em negrito** em todos os selos (abertura e cards) (07/12/2026) |
+| Crédito da Iguale | **logo da Iguale e "Acessibilidade: Iguale" retirados do rodapé** (07/12/2026). Fica só "Página desenvolvida pela Iguale Digital" na lista de links do rodapé |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto** (com o padrão usado na página):
@@ -47,7 +48,6 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Decisão | Padrão até a resposta |
 |---|---|
 | Endereço da LP e quem hospeda | `iguale.com.br/inclusivecinema` `[CONFIRMAR]` (está no `canonical` e no Open Graph das páginas) |
-| Papel da Iguale e onde entra o logo | crédito "Acessibilidade: Iguale" no rodapé, fora da régua oficial `[CONFIRMAR]` |
 
 ## 1. Contexto
 
@@ -205,7 +205,7 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 
 ### 5.9 Rodapé
 - **Régua oficial da Lei Rouanet** (`materiais/regua-logos-rouanet-2026.jpg`), aplicada como foi enviada, sem reordenar nem recolorir. Texto alternativo da imagem: "Tem patrocínio Petrobras. Tem Governo do Brasil. Lei Rouanet. Vale-Cultura. Apoio de mídia: Folha de S.Paulo. Patrocínio: Petrobras. Realização: Ministério da Cultura e Governo do Brasil – Do lado do povo brasileiro." `[PREENCHER: régua em SVG/PDF ou PNG 3200 px e manual de aplicação]`
-- Crédito da Iguale fora da régua `[CONFIRMAR]`.
+- Sem logo nem crédito "Acessibilidade: Iguale" (retirados em 07/12/2026).
 - "Página desenvolvida pela Iguale Digital" · "Acessibilidade desta página" · "Política de privacidade" · "Voltar ao início da página".
 
 ## 6. Páginas de cadastro (`cadastro/<filme>/index.html`, uma por sessão)
@@ -281,7 +281,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 
 | Marcador | O que falta | Quem envia |
 |---|---|---|
-| Decisões da seção 0 | papel do cadastro, endereço, CPF, papel da Iguale | Iguale e cliente |
+| Decisões da seção 0 | endereço da LP | Iguale e cliente |
 | Cartaz de Papaya em resolução maior | o recebido tem 463×662 px (já está na página); Nosso Segredo chegou em boa resolução | distribuidora |
 | Classificação de Nosso Segredo | confirmar 14 anos | distribuidora |
 | Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |

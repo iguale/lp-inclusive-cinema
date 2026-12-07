@@ -789,8 +789,6 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
 .rodape__base a { color: var(--branco); }
 .rodape__marcas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
 .rodape__logo-epc { width: 16rem; max-width: 100%; }
-.rodape__iguale { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0; font-weight: 700; }
-.rodape__iguale img { width: 2.75rem; height: 2.75rem; }
 .rodape__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 1.5rem 0 0; margin: 1.5rem 0 0; list-style: none; border-top: 1px solid #434549; }
 .rodape__links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
