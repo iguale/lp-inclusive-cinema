@@ -226,7 +226,7 @@ Todos os marcadores aparecem na página, com borda tracejada, até serem trocado
 |---|---|---|
 | Cartaz de Papaya em resolução maior (o recebido tem 463×662 px; no card fica bom, mas em tela de alta densidade perde nitidez) | `assets/img/filmes/papaya-*` (gerar 320 e 640 px de largura, WebP + JPG, e trocar o `srcset` em `index.html`) | distribuidora/produtora |
 | Capacidade (número de vagas) de cada sessão, para o back-end controlar o limite | back-end | cliente |
-| Sala de cada sessão, capacidade, espaços para cadeira de rodas | `index.html`, "Local" e dúvidas | cliente |
+| Capacidade de cada sessão e espaços para cadeira de rodas (sala: Sala 2, confirmada em 07/12/2026) | `index.html`, "Local" e dúvidas | cliente |
 | Acesso, banheiro acessível e elevador; linhas de ônibus mais próximas | `index.html`, "Local" | cliente |
 | Logos do Espaço Petrobras em SVG e versão negativa oficial | `assets/img/logos/` | cliente |
 | Petrobras Sans: autorização de uso nesta página (os arquivos já estão em `assets/fonts/`) | `assets/css/estilos.css` (`@font-face`) | cliente |

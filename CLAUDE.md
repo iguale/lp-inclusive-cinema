@@ -51,7 +51,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 
 - **Projeto:** Inclusive Cinema, dedicado a democratizar a cultura com sessões gratuitas e acessíveis para pessoas com deficiência visual e auditiva.
 - **Apresentação:** "Ministério da Cultura e Petrobras apresentam".
-- **Local:** Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP) – CEP 01301-100. Sala de cada sessão: `[PREENCHER]`.
+- **Local:** Espaço Petrobras de Cinema – Rua Augusta, 1475 – Consolação, São Paulo (SP) – CEP 01301-100. Sala: **Sala 2** (confirmado em 07/12/2026), na seção Local e no endereço dos quadros do cadastro e do obrigado.
 - **Sessões:** quatro, sempre aos sábados, às 11h, de 28 de novembro a 19 de dezembro de 2026 (tabela na seção 5.2).
 - **Ingresso:** gratuito, com retirada a partir das 10h na bilheteria. Ao retirar o ingresso, a pessoa recebe um voucher para uma pipoca e um refrigerante na bombonière.
 - **Recursos:** acessibilidade **aberta** em todas as sessões: audiodescrição no som da sala, legenda para surdos e ensurdecidos (LSE) e janela de Libras na tela. **Não há aplicativo nem fone.** Não mencione MovieReading, aplicativo ou fone na página.
@@ -280,7 +280,7 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Marcador | O que falta | Quem envia |
 |---|---|---|
 | Cartaz de Papaya em resolução maior | o recebido tem 463×662 px (já está na página); Nosso Segredo chegou em boa resolução | distribuidora |
-| Sala de cada sessão, capacidade, cadeira de rodas | dados do cinema | cliente |
+| Capacidade de cada sessão, cadeira de rodas | dados do cinema | cliente |
 | Acessibilidade do local; linhas de ônibus | dados do cinema | cliente |
 | Logos do Espaço Petrobras em SVG e negativo | arquivos | cliente |
 | Petrobras Sans | autorização de uso (arquivos já no projeto) | cliente |
