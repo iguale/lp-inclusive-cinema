@@ -170,11 +170,11 @@ Todas às 11h; retirada de ingressos a partir das 10h. Elenco: **retirado da pá
 - "A entrada é gratuita."
 - "Retire seu ingresso na bilheteria do Espaço Petrobras de Cinema a partir das 10h, no dia da sessão."
 - "Ao retirar o ingresso, você recebe um voucher para uma pipoca e um refrigerante na bombonière."
-- Texto e botão do cadastro conforme a decisão da seção 0. Se `inscricoesAbertas` for `false`, o botão some e entra "O cadastro está encerrado."
+- Passo "Faça o cadastro": "A entrada é gratuita, mas as vagas são limitadas. Garanta o seu lugar com antecedência em cada sessão a que quiser assistir." (07/12/2026, sem repetir "cadastro"). Botão conforme a decisão da seção 0. Se `inscricoesAbertas` for `false`, o botão some e entra "O cadastro está encerrado."
 
 ### 5.5 Sobre
 - `h2`: "Sobre"
-- `h3` "Inclusive Cinema" e `h3` "Espaço Petrobras de Cinema", com os textos do Anexo B (montados a partir do release; `[CONFIRMAR: aprovação do cliente]`). Sem logo e sem link para o site do cinema nesse bloco (retirados em 05/12/2026).
+- `h3` "Inclusive Cinema" e `h3` "Espaço Petrobras de Cinema", com os textos do Anexo B (montados a partir do release; aprovados em 07/12/2026). Sem logo e sem link para o site do cinema nesse bloco (retirados em 05/12/2026).
 
 ### 5.6 Local
 - `h2`: "Local"
@@ -285,7 +285,6 @@ Tudo o que valia em Crime Sem Castigo continua valendo:
 | Logos do Espaço Petrobras em SVG e negativo | arquivos | cliente |
 | Petrobras Sans | autorização de uso (arquivos já no projeto) | cliente |
 | Régua Rouanet em vetor e manual | arquivos | cliente |
-| Aprovação dos textos "Sobre" | revisão | cliente |
 | Controlador, encarregado e prazo de guarda (LGPD) | dados jurídicos | jurídico |
 | Revisão do aceite e do aviso de privacidade | texto final | jurídico |
 | Contato para dúvidas | e-mail e/ou WhatsApp | cliente |
@@ -312,7 +311,7 @@ Decisões que mudaram no meio do caminho em Crime Sem Castigo e geraram retrabal
 - **Papaya:** Papaya é uma pequena semente de mamão que sonha em voar e viver livre, longe do destino que parece reservado a ela: tornar-se uma árvore como sua mãe. Na tentativa de não criar raízes, ela precisa se movimentar constantemente, embarcando em uma jornada com muitas cores e descobertas. Porém, ao descobrir um segredo da natureza que transforma sua maneira de enxergar o mundo, Papaya fica cara a cara com desafios que colocam seus sonhos à prova. Aos poucos, a sementinha descobre que suas raízes não representam uma prisão, mas podem ser caminhos capazes de conectar vidas e transformar profundamente o mundo ao seu redor.
 - **Nosso Segredo:** Uma família negra tenta reconstruir sua rotina após uma perda recente. Enquanto cada um foge do luto à sua maneira, o filho caçula guarda um segredo capaz de encarar as raízes de suas dores e, juntos, descobrirem um novo caminho.
 
-## Anexo B · Textos da seção "Sobre" (montados com frases do release; aprovação do cliente pendente)
+## Anexo B · Textos da seção "Sobre" (montados com frases do release; aprovados em 07/12/2026)
 
 **Inclusive Cinema**
 
