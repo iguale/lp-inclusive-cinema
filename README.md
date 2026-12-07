@@ -16,6 +16,22 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As especificaç
 
 ---
 
+## Atualização de 07/12/2026 (pacote `lp-inclusive-cinema-entrega-2026-12-07.zip`)
+
+A página de **Papaya já está no ar**. Este pacote substitui o anterior inteiro. Para publicar:
+
+1. **Não sobrescreva o seu `assets/js/config.js` sem conferir.** O do pacote vem com `endpoint: "mock"` (modo de teste). Se o servidor já usa a URL real do back-end, mantenha essa URL no `endpoint` do arquivo novo, senão os cadastros deixam de ser gravados. O `config.js` novo também não tem mais `icomUrl`.
+2. Suba a pasta `site/` inteira: as mudanças afetam todas as páginas, inclusive `cadastro/papaya/` e `cadastro/papaya/obrigado/`, e também `assets/js/principal.js` e `assets/css/estilos.css`.
+3. Limpe o cache do servidor ou da CDN (principalmente de `.js` e `.css`).
+
+**O que mudou desde 04/12:**
+- **Corrige o que está no ar em Papaya:** saiu o marcador "[PREENCHER: link do iCom]" do painel de acessibilidade. **Não haverá iCom neste projeto.**
+- A seção Contato saiu da página principal.
+- A seção Local ganhou os dados de acessibilidade do cinema: rampa, elevador da Sala 2, lugares para cadeira de rodas e banheiros acessíveis. Ganhou também a resposta da dúvida sobre cadeira de rodas. O marcador das linhas de ônibus saiu.
+- **Textos revisados:** um assunto por parágrafo e menos repetição de "cadastro". Nos selos, o texto não tem mais "(LSE)".
+- **Páginas novas:** a página de Nosso Segredo e as duas páginas de obrigado (`cadastro/<filme>/obrigado/`).
+- **Cartazes:** entraram os cartazes dos filmes.
+
 ## Entrega de 04/12/2026
 
 Versão fechada para publicação: branch `claude/funny-heisenberg-rvruaf` do repositório `iguale/lp-inclusive-cinema`. O pacote `.zip` traz a pasta `site/` (exatamente o que vai para o servidor) e este README.
