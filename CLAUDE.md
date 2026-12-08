@@ -49,7 +49,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | Seção Contato | **retirada da LP** (07/12/2026). O marcador de contato fica só na declaração de acessibilidade e na mensagem de erro do formulário |
 | Acessibilidade do local | **preenchida com os dados do cinema** (07/12/2026): rampa, elevador da Sala 2, 4 lugares para cadeira de rodas (mais na lateral, se preciso) e banheiros acessíveis ao fundo do saguão |
 | Sobretítulo da abertura | **"Ministério da Cultura e Petrobras apresentam" retirado** de cima do título (08/12/2026); os créditos ficam na régua oficial do rodapé |
-| Apresentação no cabeçalho | **"Ministério da Cultura e Petrobras apresentam" acima do logo do Espaço Petrobras de Cinema**, em negrito, com a mesma largura do logo (08/12/2026), em todas as páginas que têm cabeçalho (`.marca__apresenta`). Em Papaya e Nosso Segredo o cabeçalho segue `OCULTO-TEMPORARIO` |
+| Apresentação no cabeçalho | **"Ministério da Cultura e Petrobras apresentam" acima do logo do Espaço Petrobras de Cinema**, em negrito, com a mesma largura do logo e um pouco mais de espaço até ele (08/12/2026), em todas as páginas que têm cabeçalho (`.marca__apresenta`). Em Papaya e Nosso Segredo o cabeçalho segue `OCULTO-TEMPORARIO` |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
