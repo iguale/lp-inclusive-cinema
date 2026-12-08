@@ -48,6 +48,7 @@ Tudo marcado com `[PREENCHER]` ou `[CONFIRMAR]` ainda não foi definido. **Não 
 | iCom | **não haverá iCom neste projeto** (07/12/2026): retirados o botão do Contato, o link do painel de acessibilidade em todas as páginas, o trecho da declaração de acessibilidade, `icomUrl` e `iniciarIcom`. A Libras na página fica com o VLibras |
 | Seção Contato | **retirada da LP** (07/12/2026). O marcador de contato fica só na declaração de acessibilidade e na mensagem de erro do formulário |
 | Acessibilidade do local | **preenchida com os dados do cinema** (07/12/2026): rampa, elevador da Sala 2, 4 lugares para cadeira de rodas (mais na lateral, se preciso) e banheiros acessíveis ao fundo do saguão |
+| Sobretítulo da abertura | **"Ministério da Cultura e Petrobras apresentam" retirado** de cima do título (08/12/2026); os créditos ficam na régua oficial do rodapé |
 | Pendências de conteúdo | o projeto foi montado com `[PREENCHER]`/`[CONFIRMAR]` visíveis, sem esperar os insumos |
 
 **Ainda em aberto:** nenhuma decisão de estrutura (07/12/2026). Faltam só os dados de conteúdo da seção 10.
@@ -139,7 +140,7 @@ HTML semântico: `header`, `nav` com `aria-label="Navegação principal"`, `main
 **Menu (âncoras):** Programação · Acessibilidade · Como participar · Sobre · Local · Dúvidas. No celular, botão com `aria-expanded`.
 
 ### 5.1 Abertura
-- Sobretítulo: "Ministério da Cultura e Petrobras apresentam"
+- Sobretítulo "Ministério da Cultura e Petrobras apresentam": **retirado da abertura** (08/12/2026). Os créditos ficam na régua do rodapé
 - `h1`: "Inclusive Cinema"
 - Linha de serviço ("Sábados, às 11h · 28 de novembro a 19 de dezembro de 2026 · Espaço Petrobras de Cinema"): **retirada** a pedido (05/12/2026)
 - Texto: "Sessões gratuitas de filmes brasileiros com audiodescrição, legenda para surdos e ensurdecidos e janela de Libras abertas para todo o público, direto na tela e no som da sala."
