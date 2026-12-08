@@ -277,6 +277,8 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   text-decoration: none;
 }
 .marca__logo { width: 15rem; max-width: 100%; }
+/* Frase de apresentação acima do logo, com a mesma largura dele (08/12/2026): o tamanho acompanha a largura do logo (15rem / 12rem) */
+.marca__apresenta { font-family: var(--fonte-corpo); font-size: 0.745rem; line-height: 1.2; font-weight: 700; white-space: nowrap; color: var(--texto); }
 /* Nome do projeto com a mesma largura do logo (07/12/2026): o tamanho acompanha a largura do logo (15rem / 12rem) */
 .marca__projeto { font-family: var(--fonte-titulo); font-size: 1.61rem; line-height: 1.1; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--verde); }
 
@@ -331,6 +333,7 @@ main:focus-visible, section:focus-visible, nav:focus-visible, [tabindex="-1"]:fo
   .cabecalho { position: relative; }
   .marca__logo { width: 12rem; }
   .marca__projeto { font-size: 1.29rem; }
+  .marca__apresenta { font-size: 0.596rem; }
   .js .menu__lista { display: none; }
   .js .menu__lista.menu__lista--aberta {
     position: absolute;
